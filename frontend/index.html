@@ -133,4 +133,56 @@
 <footer><span>QIONGHANZIGO · 学中文</span><span>© 2026</span></footer>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="./app.js"></script>
+<script>
+/* Qionghanzigo navigation safety net.
+   Keeps page navigation working even if an optional UI module fails during boot. */
+(function () {
+  const validPages = ["home","learn","study","practice","notes","guide","profile"];
+  function showFallbackRoute() {
+    const raw = (location.hash || "#home").slice(1);
+    const name = raw.split("/")[0] || "home";
+    document.querySelectorAll("main .page").forEach(function (page) {
+      page.classList.remove("active");
+    });
+    const detail = document.getElementById("lessonDetail");
+    if (detail) detail.classList.remove("active");
+
+    if (name === "lesson" && detail) {
+      detail.classList.add("active");
+      return;
+    }
+
+    const page = document.getElementById(validPages.includes(name) ? name : "home");
+    if (page) page.classList.add("active");
+  }
+
+  function navigate() {
+    try {
+      if (typeof window.route === "function") {
+        window.route();
+        return;
+      }
+    } catch (error) {
+      console.error("Qionghanzigo route error:", error);
+    }
+    showFallbackRoute();
+  }
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest("a[data-route]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (!href.startsWith("#")) return;
+    event.preventDefault();
+    if (location.hash === href) {
+      navigate();
+    } else {
+      location.hash = href;
+    }
+  });
+
+  window.addEventListener("hashchange", navigate);
+  navigate();
+})();
+</script>
 </body></html>
