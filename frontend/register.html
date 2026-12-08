@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qionghanzigo — Tạo tài khoản</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head><body class="auth-body">
+<div class="auth-page">
+  <a class="auth-brand" href="./index.html"><span class="brand-mark">汉</span><span>QIONGHANZIGO</span></a>
+  <main class="auth-card">
+    <div class="auth-ornament">❀</div><span class="eyebrow">QIONGHANZIGO · ACCOUNT</span>
+    <h1>Bắt đầu<br>hành trình.</h1><p class="auth-lead">Tạo tài khoản trước, sau đó bạn sẽ được đưa tới trang tạo hồ sơ.</p>
+    <form id="registerForm" class="auth-form">
+      <label>Họ và tên<input id="name" maxlength="40" autocomplete="name" required></label>
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <label>Mật khẩu<input id="password" type="password" minlength="6" autocomplete="new-password" required></label>
+      <button class="btn btn-primary" type="submit">Tạo tài khoản <span>→</span></button>
+      <p id="message" class="auth-message"></p>
+    </form>
+    <div class="auth-switch">Đã có tài khoản? <a href="./login.html">Đăng nhập</a></div>
+  </main>
+  <p class="auth-foot">HSK 3.0 · Hiện đang hoàn thiện HSK 1</p>
+</div>
+<script>
+const AUTH_KEY="qionghanzigo_accounts_v1",SESSION_KEY="qionghanzigo_session_v1";
+const load=()=>JSON.parse(localStorage.getItem(AUTH_KEY)||"[]");
+document.querySelector("#registerForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=document.querySelector("#name").value.trim(),email=document.querySelector("#email").value.trim().toLowerCase(),password=document.querySelector("#password").value,m=document.querySelector("#message");
+ const a=load();
+ if(a.some(x=>x.email===email)){m.textContent="Email này đã được đăng ký.";return}
+ const u={name,email,password};a.push(u);localStorage.setItem(AUTH_KEY,JSON.stringify(a));localStorage.setItem(SESSION_KEY,JSON.stringify({email:u.email,name:u.name}));
+ location.href="./index.html#profile";
+};
+</script></body></html>
