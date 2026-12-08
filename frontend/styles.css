@@ -122,3 +122,60 @@ footer{border-color:var(--line)}
  .dashboard-stats{grid-template-columns:1fr}.dashboard-stats>div{min-height:75px}
  .guide-intro{padding:26px}.auth-card h1{font-size:37px}
 }
+/* Qionghanzigo — refined old-money academic identity */
+:root{
+ --bg:#F3E8CF;
+ --paper:#FBF6E9;
+ --ink:#34271F;
+ --muted:#766858;
+ --line:#D8C7A9;
+ --accent:#8B5E3C;
+ --accent-soft:#E7D5B8;
+ --dark:#4A3326;
+ --gold:#B58A45;
+ --tulip:#A95F55;
+}
+body{background:var(--bg);color:var(--ink)}
+.site-header{background:rgba(243,232,207,.96);border-color:var(--line)}
+.brand-mark{color:var(--accent)}
+.brand:after{content:"✿";font-size:14px;color:var(--tulip);margin-left:-5px;transform:translateY(-7px)}
+.main-nav a{color:#756555}.main-nav a:hover,.main-nav a.active{color:var(--ink);border-color:var(--gold)}
+.btn-primary{background:var(--dark);color:#FFF9EF;border-color:var(--dark)}
+.btn-primary:hover{background:#684736;border-color:#684736}
+.btn-secondary{background:#F8F0DE;border-color:var(--line);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--accent);background:#FDF7E9}
+.hero{position:relative}
+.hero:after{content:"🌷";position:absolute;right:43%;bottom:44px;font-size:31px;opacity:.72;filter:saturate(.65)}
+.hero-visual{background:#C7A980;border:1px solid #B99B70;box-shadow:inset 0 0 0 12px rgba(251,246,233,.22)}
+.hero-visual:before{background:linear-gradient(145deg,#E9D9B9,#A87B57)}
+.hero-image-word{color:#FFF7E9;text-shadow:0 8px 22px rgba(74,51,38,.18)}
+.editorial-section{border-color:var(--line)}
+.study-feature{border-color:var(--ink)}
+.study-feature:hover,.topic-list a:hover,.lesson-row:hover{background:rgba(255,250,238,.55)}
+.feature-progress div,.progress-bar,.xp-bar{background:#D9C9AC}
+.feature-progress i,.progress-bar i,.xp-bar i{background:var(--tulip)}
+.topic-list,.lesson-list,.practice-nav{border-color:var(--line)}
+.topic-list svg,.lesson-row svg,.icon-link{color:var(--accent)}
+.progress-panel{border-color:var(--ink)}
+.practice-source.active{border-color:var(--tulip)}
+.practice-source:hover,.mode-item:hover{background:#FAF1DE}
+.mode-item.active{background:#F9EED9}
+.mode-icon{border-color:var(--line);background:#FBF5E7;color:var(--accent)}
+.page-head{border-color:var(--line)}
+.profile-preview,.profile-form,.guide-intro,.guide-note,.quiz-card,.note-form,.note-entry,.lesson-step{background:rgba(251,246,233,.72);border-color:var(--line)}
+.profile-avatar{background:#E7D5B8;border-color:#C6AB82}
+.avatar-choices button.selected{border-color:var(--tulip);background:#F2DFD5;box-shadow:0 0 0 2px rgba(169,95,85,.12)}
+.level-choice button.selected{border-color:var(--gold);background:#F7EBD3}
+input,textarea{background:#FFF9ED;border-color:var(--line);color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(181,138,69,.12);outline:0}
+.guide-number,.guide-steps>article>span{color:var(--tulip)}
+.auth-body{background:var(--bg)}
+.auth-card{background:rgba(251,246,233,.94);border-color:var(--line);box-shadow:0 24px 70px rgba(76,54,37,.10)}
+.auth-ornament{color:var(--tulip)}
+.auth-brand .brand-mark{color:var(--accent)}
+.auth-message a,.auth-switch a{color:var(--accent);font-weight:600}
+.account-btn{border-color:var(--line);background:#F8F0DE}.account-primary{background:var(--dark);color:#FFF9EF;border-color:var(--dark)}
+.account-btn:hover{border-color:var(--gold)}
+.text-link{color:var(--accent);border-color:var(--gold)}
+footer{border-color:var(--line);color:var(--muted)}
+@media(max-width:900px){.main-nav{gap:14px}.hero{grid-template-columns:1fr}.hero-visual{height:390px}.hero:after{display:none}.lesson-layout,.practice-shell{grid-template-columns:1fr}.progress-panel{position:static}.site-header{padding:0 18px}main{padding:0 18px}}
