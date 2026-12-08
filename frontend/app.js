@@ -1,121 +1,24 @@
-const lessons=[
-["01","AI小语，你好！","Chào bạn!","12 từ mới"],
-["02","我叫李文","Tôi tên là Lý Văn","15 từ mới"],
-["03","我是中国人","Tôi là người Trung Quốc","22 từ mới"],
-["04","我有两个孩子","Tôi có hai người con","21 từ mới"],
-["05","今天我休息","Hôm nay tôi nghỉ","—"],
-["06","你的手机号是多少？","Số điện thoại của bạn là bao nhiêu?","—"],
-["07","我晚上六点半下班","Tôi tan làm lúc 6:30 tối","—"],
-["08","我爸爸也在医院工作","Bố tôi cũng làm việc ở bệnh viện","—"],
-["09","我明天上午在学校学习","Sáng mai tôi học ở trường","—"],
-["10","这儿的苹果真便宜！","Táo ở đây thật rẻ!","—"],
-["11","我读大学呢","Tôi đang học đại học","—"],
-["12","昨天下雪了","Hôm qua tuyết rơi","—"],
-["13","请给我一杯茶","Cho tôi một cốc trà","—"],
-["14","我看了一个电影","Tôi đã xem một bộ phim","—"],
-["15","大兴机场见！","Hẹn gặp ở sân bay Đại Hưng!","—"]
-];
-const quizzes=[
-["“你好” nghĩa là gì?",["Cảm ơn","Xin chào","Tạm biệt","Xin lỗi"],1],
-["“我” có nghĩa là gì?",["Bạn","Anh ấy","Tôi","Chúng tôi"],2],
-["Chọn câu đúng với “Tôi là người Trung Quốc.”",["我是中国人。","我有中国人。","我在中国人。","我是学生。"],0]
-];
-const $=s=>document.querySelector(s);
-const $$=s=>[...document.querySelectorAll(s)];
-
-function route(){
-  const key=location.hash.slice(1)||"home";
-  const valid=["home","learn","practice","speak","listen","fill","notes","about"];
-  const id=valid.includes(key)?key:"home";
-  $$(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-  $$("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===id));
-  $(".main-nav")?.classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
+const lessons=[["01","AI小语，你好！","Chào bạn!","12 từ mới"],["02","我叫李文","Tôi tên là Lý Văn","15 từ mới"],["03","我是中国人","Tôi là người Trung Quốc","22 từ mới"],["04","我有两个孩子","Tôi có hai người con","21 từ mới"],["05","今天我休息","Hôm nay tôi nghỉ","—"],["06","你的手机号是多少？","Số điện thoại của bạn là bao nhiêu?","—"],["07","我晚上六点半下班","Tôi tan làm lúc 6:30 tối","—"],["08","我爸爸也在医院工作","Bố tôi cũng làm việc ở bệnh viện","—"],["09","我明天上午在学校学习","Sáng mai tôi học ở trường","—"],["10","这儿的苹果真便宜！","Táo ở đây thật rẻ!","—"],["11","我读大学呢","Tôi đang học đại học","—"],["12","昨天下雪了","Hôm qua tuyết rơi","—"],["13","请给我一杯茶","Cho tôi một cốc trà","—"],["14","我看了一个电影","Tôi đã xem một bộ phim","—"],["15","大兴机场见！","Hẹn gặp ở sân bay Đại Hưng!","—"]];
+const topics={daily:{name:"Chào hỏi & làm quen",type:"GIAO TIẾP"},school:{name:"Trường học",type:"ĐỜI SỐNG"},time:{name:"Thời gian & lịch trình",type:"HẰNG NGÀY"},food:{name:"Đồ ăn & gọi món",type:"ĂN UỐNG"}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const valid=["home","learn","study","practice","notes","about"];let selectedTopic="daily",selectedMode="speak";
+function route(){let k=location.hash.slice(1)||"home";if(["speak","listen","fill"].includes(k))k="study";const id=valid.includes(k)?k:"home";$$(".page").forEach(p=>p.classList.toggle("active",p.id===id));$$("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===id));if(id==="study")renderStudy();$(".main-nav")?.classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+window.addEventListener("hashchange",route);$$("[data-route]").forEach(x=>x.addEventListener("click",()=>location.hash=x.dataset.route));
+$("#lessonList").innerHTML=lessons.map((l,i)=>`<a class="lesson-item" href="#learn"><span class="lesson-number">${l[0]}</span><div><h3>${l[1]}</h3><p>${l[2]} · ${l[3]}</p></div><span class="lesson-arrow">${i===0?"→":"·"}</span></a>`).join("");
+$("#todayLabel").textContent=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit"}).format(new Date());
+function speak(t,r=.8){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=r;const v=speechSynthesis.getVoices();u.voice=v.find(x=>/^zh-CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;speechSynthesis.speak(u)}
+function renderStudy(){const t=topics[selectedTopic];$("#studyTopicTitle").textContent=t.name;$("#topicFilter").innerHTML=Object.entries(topics).map(([k,v])=>`<button class="${k===selectedTopic?"active":""}" data-tf="${k}">${v.name}</button>`).join("");$$("[data-tf]").forEach(b=>b.onclick=()=>{selectedTopic=b.dataset.tf;renderStudy()});$$(".mode-card").forEach(b=>{b.classList.toggle("active",b.dataset.mode===selectedMode);b.onclick=()=>{selectedMode=b.dataset.mode;renderStudy()}});const p=$("#studyPanel");
+if(selectedMode==="speak")p.innerHTML=`<span class="panel-kicker">${t.type} · ${t.name}</span><h2 class="panel-title">你叫什么名字？</h2><p class="panel-sub">Nói một câu trả lời. Sau này phần này sẽ mở rộng thành hội thoại tự do với AI.</p><div class="panel-row"><button class="voice-btn" id="speakBtn">🎙 Bấm để nói</button><span id="speechStatus">Sẵn sàng luyện nói</span></div><p class="panel-result" id="panelResult"></p>`;
+if(selectedMode==="listen")p.innerHTML=`<span class="panel-kicker">${t.type} · nghe</span><h2 class="panel-title">我是中国人。</h2><p class="panel-sub">Nghe câu, rồi ghi lại những gì bạn nghe được.</p><div class="panel-row"><button class="voice-btn" id="playBtn">▶ Nghe</button><label style="font-size:10px;color:var(--muted)">Tốc độ <input id="rate" type="range" min=".55" max="1.1" step=".05" value=".8"></label></div><input class="study-input" id="listenAnswer" placeholder="Ghi lại câu bạn nghe được..."><div class="panel-result" id="listenResult"></div>`;
+if(selectedMode==="fill")p.innerHTML=`<span class="panel-kicker">${t.type} · ngữ cảnh</span><h2 class="panel-title">我 ___ 学生。</h2><p class="panel-sub">Chọn từ đã học phù hợp với câu.</p><div class="panel-options"><button data-fill="是">是</button><button data-fill="有">有</button><button data-fill="在">在</button></div><div class="panel-result" id="fillResult"></div>`;
+if($("#speakBtn"))$("#speakBtn").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("#speechStatus").textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";return}const r=new R();r.lang="zh-CN";r.interimResults=false;r.onresult=e=>{$("#panelResult").textContent="Bạn nói: "+e.results[0][0].transcript;$("#speechStatus").textContent="Đã nhận giọng nói"};r.onerror=()=>$("#speechStatus").textContent="Chưa nghe rõ. Thử lại nhé.";r.start();$("#speechStatus").textContent="Đang nghe…"};
+if($("#playBtn"))$("#playBtn").onclick=()=>speak("我是中国人。",+$("#rate").value);
+if($("#listenAnswer"))$("#listenAnswer").oninput=e=>$("#listenResult").textContent=e.target.value.trim()==="我是中国人。"?"✓ Chính xác.":e.target.value.trim()?"Đối chiếu với câu vừa nghe nhé.":"";
+$$("[data-fill]").forEach(b=>b.onclick=()=>$("#fillResult").textContent=b.dataset.fill==="是"?"✓ Đúng rồi!":"→ Thử lại nhé.");
 }
-window.addEventListener("hashchange",route);
-$$("[data-route]").forEach(el=>el.addEventListener("click",e=>{
-  const target=el.dataset.route;
-  if(target){location.hash=target}
-}));
-
-const lessonList=$("#lessonList");
-lessonList.innerHTML=lessons.map((l,i)=>`<a class="lesson-item" href="#learn"><span class="lesson-number">${l[0]}</span><div><h3>${l[1]}</h3><p>${l[2]} · ${l[3]}</p></div><span class="lesson-arrow">${i===0?"→":"·"}</span></a>`).join("");
-
-const today=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());
-$("#todayLabel").textContent=today;
-
-let quizIndex=0,quizAnswered=false;
-function renderQuiz(){
-  const q=quizzes[quizIndex];
-  $("#quizCount").textContent=`Câu ${quizIndex+1} / ${quizzes.length}`;
-  $("#quizBody").innerHTML=`<h2 class="quiz-question">${q[0]}</h2><div class="quiz-options">${q[1].map((o,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>`;
-  $("#quizResult").textContent="";
-  $("#nextQuiz").textContent="Chọn đáp án";
-  quizAnswered=false;
-  $$("#quizBody button").forEach(b=>b.onclick=()=>answerQuiz(Number(b.dataset.answer)));
-}
-function answerQuiz(choice){
-  if(quizAnswered)return;
-  quizAnswered=true;
-  const correct=quizzes[quizIndex][2];
-  $("#quizResult").textContent=choice===correct?"✓ Chính xác!":"→ Chưa đúng, thử nhớ lại nhé.";
-  $("#nextQuiz").textContent=quizIndex<quizzes.length-1?"Câu tiếp theo":"Làm lại";
-}
-$("#nextQuiz").onclick=()=>{
-  if(!quizAnswered){$("#quizResult").textContent="Chọn một đáp án trước nhé.";return}
-  quizIndex=quizIndex<quizzes.length-1?quizIndex+1:0;
-  renderQuiz();
-};
-renderQuiz();
-
-function speak(text,rate=.8){
-  if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ phát âm.");return}
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=rate;u.pitch=1;
-  const voices=speechSynthesis.getVoices();
-  u.voice=voices.find(v=>/^zh-CN/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang))||null;
-  speechSynthesis.speak(u);
-}
-$$("[data-speak]").forEach(b=>b.addEventListener("click",()=>speak(b.dataset.speak,Number($("#rate")?.value||.8))));
-
-const speakBtn=$("#speakBtn");
-const speechStatus=$("#speechStatus");
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){
-  const recognition=new SpeechRecognition();
-  recognition.lang="zh-CN";recognition.interimResults=false;recognition.maxAlternatives=1;
-  speakBtn.onclick=()=>{recognition.start();speakBtn.classList.add("listening");speechStatus.textContent="Đang nghe… hãy nói tiếng Trung.";};
-  recognition.onresult=e=>{
-    const text=e.results[0][0].transcript;
-    $("#chatWindow").insertAdjacentHTML("beforeend",`<div class="bubble"><strong>Bạn</strong><p>${text}</p></div>`);
-    speechStatus.textContent="Đã nhận: "+text;
-  };
-  recognition.onerror=()=>speechStatus.textContent="Chưa nghe rõ. Thử nói chậm hơn nhé.";
-  recognition.onend=()=>speakBtn.classList.remove("listening");
-}else{
-  speakBtn.disabled=true;speechStatus.textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";
-}
-
-$$(".fill-options button").forEach(b=>b.onclick=()=>{
-  $("#fillResult").textContent=b.textContent==="是"?"✓ Đúng rồi! “我是学生。”":"→ Chưa đúng. Câu đúng là “我是学生。”";
-});
-
-const NOTE_KEY="qionghanzigo_notes_v1";
-function loadNotes(){try{return JSON.parse(localStorage.getItem(NOTE_KEY)||"[]")}catch{return[]}}
-function saveNotes(notes){localStorage.setItem(NOTE_KEY,JSON.stringify(notes))}
-function renderNotes(){
-  const notes=loadNotes();
-  $("#notesList").innerHTML=notes.length?notes.map((n,i)=>`<article class="note"><div class="note-top"><div><span class="tag">Ghi chú</span><h3>${escapeHtml(n.title)}</h3></div><button class="delete-note" data-delete="${i}">Xóa</button></div><p>${escapeHtml(n.content)}</p><time>${n.date}</time></article>`).join(""):`<div class="note"><h3>Chưa có ghi chú nào.</h3><p>Viết xuống điều đầu tiên bạn muốn nhớ hôm nay nhé.</p></div>`;
-  $$("[data-delete]").forEach(b=>b.onclick=()=>{const n=loadNotes();n.splice(Number(b.dataset.delete),1);saveNotes(n);renderNotes()});
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
-$("#noteForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const notes=loadNotes();
-  notes.unshift({title:$("#noteTitle").value.trim(),content:$("#noteContent").value.trim(),date:new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeStyle:"short"}).format(new Date())});
-  saveNotes(notes);e.target.reset();renderNotes();
-});
-renderNotes();
-
-$("#menuBtn").onclick=()=>$(".main-nav").classList.toggle("open");
-route();
+const quizzes=[["“你好” nghĩa là gì?",["Cảm ơn","Xin chào","Tạm biệt","Xin lỗi"],1],["“我” có nghĩa là gì?",["Bạn","Anh ấy","Tôi","Chúng tôi"],2],["“Tôi là người Trung Quốc.”",["我是中国人。","我有中国人。","我在中国人。","我是学生。"],0]];let qi=0,qa=false;
+function renderQuiz(){const q=quizzes[qi];$("#quizCount").textContent=`Câu ${qi+1} / 3`;$("#quizBody").innerHTML=`<h2 class="quiz-question">${q[0]}</h2><div class="quiz-options">${q[1].map((o,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>`;$("#quizResult").textContent="";qa=false;$$("[data-answer]").forEach(b=>b.onclick=()=>{if(qa)return;qa=true;$("#quizResult").textContent=+b.dataset.answer===q[2]?"✓ Chính xác!":"→ Chưa đúng, thử nhớ lại nhé.";$("#nextQuiz").textContent=qi<2?"Câu tiếp theo":"Làm lại"})}
+$("#nextQuiz").onclick=()=>{if(!qa){$("#quizResult").textContent="Chọn một đáp án trước nhé.";return}qi=qi<2?qi+1:0;renderQuiz()};renderQuiz();
+const KEY="qionghanzigo_notes_v1";const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return[]}};const save=x=>localStorage.setItem(KEY,JSON.stringify(x));const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+function renderNotes(){const n=load();$("#notesList").innerHTML=n.length?n.map((x,i)=>`<article class="note"><div class="note-top"><div><span class="tag">Ghi chú</span><h3>${esc(x.title)}</h3></div><button class="delete-note" data-del="${i}">Xóa</button></div><p>${esc(x.content)}</p><time>${x.date}</time></article>`).join(""):`<div class="note"><h3>Chưa có ghi chú nào.</h3><p>Viết xuống điều đầu tiên bạn muốn nhớ hôm nay nhé.</p></div>`;$$("[data-del]").forEach(b=>b.onclick=()=>{const n=load();n.splice(+b.dataset.del,1);save(n);renderNotes()})}
+$("#noteForm").onsubmit=e=>{e.preventDefault();const n=load();n.unshift({title:$("#noteTitle").value.trim(),content:$("#noteContent").value.trim(),date:new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeStyle:"short"}).format(new Date())});save(n);e.target.reset();renderNotes()};renderNotes();$("#menuBtn").onclick=()=>$(".main-nav").classList.toggle("open");renderStudy();route();
