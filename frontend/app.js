@@ -81,7 +81,7 @@ function route(){
   if(nav) nav.classList.remove("open");
 }
 
-document.addEventListener("click",e=>{
+document.addEventListener("click",e=>{const topicLink=e.target.closest("a[data-topic]");if(topicLink){selectedTopic=topicLink.dataset.topic||selectedTopic;}
   const link=e.target.closest("a[data-route]");
   if(!link) return;
   const href=link.getAttribute("href")||"";
