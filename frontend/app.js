@@ -6,7 +6,7 @@ let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
 const speak=text=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.85;window.speechSynthesis.speak(u)};
 function renderLessons(){
  $("#lessonList").innerHTML=lessons.map((l,i)=>`<a class="lesson-row ${i===0?"current":""}" href="#lesson-${l[0]}" data-lesson="${l[0]}"><span class="lesson-index">${l[0]}</span><div><b>${l[1]}</b><small>${l[2]} · ${l[3]}</small></div><i data-lucide="arrow-up-right"></i></a>`).join("");
- $("[data-lesson]").forEach(a=>a.onclick=e=>{e.preventDefault();renderLessonDetail(a.dataset.lesson);location.hash="lesson/"+a.dataset.lesson+"/overview";});
+ $$("[data-lesson]").forEach(a=>a.onclick=e=>{e.preventDefault();renderLessonDetail(a.dataset.lesson);location.hash="lesson/"+a.dataset.lesson+"/overview";});
 }
 function renderLessonDetail(no){
  const l=lessons.find(x=>x[0]===no)||lessons[0];
@@ -24,9 +24,9 @@ function renderStudy(){
  if(selectedSource==="learned"){title="Từ đã học";desc="Ôn lại những từ đã gặp"}
  c.innerHTML=`<span class="section-label">${selectedSource==="lesson"?"Bài học":selectedSource==="topic"?"Chủ đề":"Ôn tập"}</span><h2>${title}</h2><p>${desc}</p>`;
  if(selectedSource==="topic")c.innerHTML+=`<div class="topic-select">${Object.entries(topics).map(([k,v])=>`<button class="${k===selectedTopic?"active":""}" data-tpick="${k}">${v.name}</button>`).join("")}</div>`;
- $$(".practice-source").forEach(b=>{b.classList.toggle("active",b.dataset.source===selectedSource);b.onclick=()=>{selectedSource=b.dataset.source;renderStudy()}});
- $$(".mode-item").forEach(b=>{b.classList.toggle("active",b.dataset.mode===selectedMode);b.onclick=()=>{selectedMode=b.dataset.mode;renderStudy()}});
- $$("[data-tpick]").forEach(b=>b.onclick=()=>{selectedTopic=b.dataset.tpick;renderStudy()});
+ $$$(".practice-source").forEach(b=>{b.classList.toggle("active",b.dataset.source===selectedSource);b.onclick=()=>{selectedSource=b.dataset.source;renderStudy()}});
+ $$$(".mode-item").forEach(b=>{b.classList.toggle("active",b.dataset.mode===selectedMode);b.onclick=()=>{selectedMode=b.dataset.mode;renderStudy()}});
+ $$$("[data-tpick]").forEach(b=>b.onclick=()=>{selectedTopic=b.dataset.tpick;renderStudy()});
  const p=$("#studyPanel");
  if(selectedMode==="vocab")p.innerHTML=`<div class="session-top"><div><span class="eyebrow">01 · TỪ VỰNG</span><h2>你好</h2><p>nǐ hǎo · xin chào</p></div><button class="audio-btn" id="vocabAudio" aria-label="Phát âm"><i data-lucide="volume-2"></i></button></div><div class="example"><span>Ví dụ</span><b>你好！我叫李文。</b><small>Xin chào! Tôi tên là Lý Văn.</small></div><div class="session-actions"><button class="btn btn-primary" id="knowBtn">Tôi nhớ</button><button class="btn btn-secondary" id="reviewBtn">Cần ôn lại</button><span id="sessionResult"></span></div>`;
  if(selectedMode==="listen")p.innerHTML=`<div class="session-top"><div><span class="eyebrow">02 · NGHE</span><h2>Nghe và chép</h2><p>Nghe câu tiếng Trung rồi viết lại.</p></div><button class="audio-btn" id="playBtn"><i data-lucide="play"></i></button></div><input class="study-input" id="listenAnswer" placeholder="Nhập câu tiếng Trung"><div class="session-actions"><button class="btn btn-primary" id="checkListen">Kiểm tra</button><span id="listenResult"></span></div>`;
@@ -37,22 +37,22 @@ function renderStudy(){
  if($("#reviewBtn"))$("#reviewBtn").onclick=()=>$("#sessionResult").textContent="Đã thêm vào lượt ôn.";
  if($("#playBtn"))$("#playBtn").onclick=()=>speak("我是中国人。");
  if($("#checkListen"))$("#checkListen").onclick=()=>$("#listenResult").textContent=$("#listenAnswer").value.trim()==="我是中国人。"?"Chính xác.":"Chưa khớp. Hãy nghe lại.";
- $$("[data-fill]").forEach(b=>b.onclick=()=>$("#fillResult").textContent=b.dataset.fill==="是"?"Chính xác.":"Chưa đúng.");
+ $$$("[data-fill]").forEach(b=>b.onclick=()=>$("#fillResult").textContent=b.dataset.fill==="是"?"Chính xác.":"Chưa đúng.");
  if($("#speakBtn"))$("#speakBtn").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("#panelResult").textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";return}const r=new R();r.lang="zh-CN";r.onresult=e=>$("#panelResult").textContent="Bạn nói: "+e.results[0][0].transcript;r.onerror=()=>$("#panelResult").textContent="Chưa nghe rõ.";r.start();$("#panelResult").textContent="Đang nghe…"};
  if(window.lucide)lucide.createIcons();
 }
 const quizzes=[["“你好” nghĩa là gì?",["Cảm ơn","Xin chào","Tạm biệt","Xin lỗi"],1],["“我” có nghĩa là gì?",["Bạn","Anh ấy","Tôi","Chúng tôi"],2],["“Tôi là người Trung Quốc.”",["我是中国人。","我有中国人。","我在中国人。","我是学生。"],0]];let qi=0,qa=false;
-function renderQuiz(){const q=quizzes[qi];$("#quizCount").textContent=`Câu ${qi+1} / 3`;$("#quizBody").innerHTML=`<h2>${q[0]}</h2><div class="quiz-options">${q[1].map((o,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)} · ${o}</button>`).join("")}</div>`;qa=false;$("#quizResult").textContent="";$("#nextQuiz").textContent="Chọn đáp án";$$("[data-answer]").forEach(b=>b.onclick=()=>{if(qa)return;qa=true;$("#quizResult").textContent=+b.dataset.answer===q[2]?"Chính xác.":"Chưa đúng.";$("#nextQuiz").textContent=qi<2?"Câu tiếp theo":"Làm lại"})}
+function renderQuiz(){const q=quizzes[qi];$("#quizCount").textContent=`Câu ${qi+1} / 3`;$("#quizBody").innerHTML=`<h2>${q[0]}</h2><div class="quiz-options">${q[1].map((o,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)} · ${o}</button>`).join("")}</div>`;qa=false;$("#quizResult").textContent="";$("#nextQuiz").textContent="Chọn đáp án";$$$("[data-answer]").forEach(b=>b.onclick=()=>{if(qa)return;qa=true;$("#quizResult").textContent=+b.dataset.answer===q[2]?"Chính xác.":"Chưa đúng.";$("#nextQuiz").textContent=qi<2?"Câu tiếp theo":"Làm lại"})}
 const VK="qionghanzigo_vocab_notes_v1",GK="qionghanzigo_grammar_notes_v1";const load=k=>JSON.parse(localStorage.getItem(k)||"[]"),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 let noteTab="vocab";
-function renderNotes(){const v=load(VK),g=load(GK),a=noteTab==="vocab"?v.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Từ vựng</span><h3>${esc(x.word)}</h3></div><button data-vdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)||"—"}</dd></div><div><dt>Bộ thủ</dt><dd>${esc(x.radical)||"—"}</dd></div></dl></article>`).join(""):g.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Ngữ pháp</span><h3>${esc(x.title)}</h3></div><button data-gdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Công thức</dt><dd>${esc(x.chinese)||"—"}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)||"—"}</dd></div><div><dt>Ý nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div></dl></article>`).join("");$("#structuredNotesList").innerHTML=a||`<div class="empty-note">Chưa có dữ liệu.</div>`;$$("[data-vdel]").forEach(b=>b.onclick=()=>{const x=load(VK);x.splice(+b.dataset.vdel,1);save(VK,x);renderNotes()});$$("[data-gdel]").forEach(b=>b.onclick=()=>{const x=load(GK);x.splice(+b.dataset.gdel,1);save(GK,x);renderNotes()});if(window.lucide)lucide.createIcons()}
+function renderNotes(){const v=load(VK),g=load(GK),a=noteTab==="vocab"?v.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Từ vựng</span><h3>${esc(x.word)}</h3></div><button data-vdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)||"—"}</dd></div><div><dt>Bộ thủ</dt><dd>${esc(x.radical)||"—"}</dd></div></dl></article>`).join(""):g.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Ngữ pháp</span><h3>${esc(x.title)}</h3></div><button data-gdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Công thức</dt><dd>${esc(x.chinese)||"—"}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)||"—"}</dd></div><div><dt>Ý nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div></dl></article>`).join("");$("#structuredNotesList").innerHTML=a||`<div class="empty-note">Chưa có dữ liệu.</div>`;$$$("[data-vdel]").forEach(b=>b.onclick=()=>{const x=load(VK);x.splice(+b.dataset.vdel,1);save(VK,x);renderNotes()});$$$("[data-gdel]").forEach(b=>b.onclick=()=>{const x=load(GK);x.splice(+b.dataset.gdel,1);save(GK,x);renderNotes()});if(window.lucide)lucide.createIcons()}
 function route(){
   const raw=(location.hash||"#home").slice(1);
   const parts=raw.split("/").filter(Boolean);
   const name=parts[0]||"home";
   const u=currentUser();
 
-  $("main .page").forEach(p=>p.classList.remove("active"));
+  $$("main .page").forEach(p=>p.classList.remove("active"));
   const detail=$("#lessonDetail");
   if(detail) detail.classList.remove("active");
 
@@ -74,7 +74,7 @@ function route(){
     if(name==="practice" && $("#quizBody")) renderQuiz();
   }
 
-  $("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===name));
+  $$("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===name));
   if(window.lucide) lucide.createIcons();
   window.scrollTo({top:0,behavior:"instant"});
   const nav=$("#mainNav");
@@ -94,7 +94,7 @@ document.addEventListener("click",e=>{
 window.addEventListener("hashchange",route);
 $("#menuBtn").onclick=()=>$("#mainNav").classList.toggle("open");
 $("#nextQuiz").onclick=()=>{if(!qa){$("#quizResult").textContent="Chọn một đáp án.";return}qi=qi<2?qi+1:0;renderQuiz()};
-$$("[data-note-tab]").forEach(b=>b.onclick=()=>{noteTab=b.dataset.noteTab;$$("[data-note-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#vocabForm").classList.toggle("hidden",noteTab!=="vocab");$("#grammarForm").classList.toggle("hidden",noteTab!=="grammar");renderNotes()});
+$$$("[data-note-tab]").forEach(b=>b.onclick=()=>{noteTab=b.dataset.noteTab;$$$("[data-note-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#vocabForm").classList.toggle("hidden",noteTab!=="vocab");$("#grammarForm").classList.toggle("hidden",noteTab!=="grammar");renderNotes()});
 $("#vocabForm").onsubmit=e=>{e.preventDefault();const x=load(VK);x.unshift({word:$("#vocabWord").value.trim(),pinyin:$("#vocabPinyin").value.trim(),meaning:$("#vocabMeaning").value.trim(),example:$("#vocabExample").value.trim(),usage:$("#vocabUsage").value.trim(),radical:$("#vocabRadical").value.trim()});save(VK,x);e.target.reset();renderNotes()};
 $("#grammarForm").onsubmit=e=>{e.preventDefault();const x=load(GK);x.unshift({title:$("#grammarTitle").value.trim(),pinyin:$("#grammarPinyin").value.trim(),chinese:$("#grammarChinese").value.trim(),meaning:$("#grammarMeaning").value.trim(),usage:$("#grammarUsage").value.trim(),example:$("#grammarExample").value.trim()});save(GK,x);e.target.reset();renderNotes()};
 const AUTH_KEY="qionghanzigo_accounts_v1";
@@ -152,8 +152,8 @@ function renderProfile(){
  }
  selectedAvatar=p?.avatar||"🐱"; selectedLevel=p?.level||"HSK 1";
  $("#profileDisplayName").value=p?.displayName||u.name||"";
- $(".avatar-choices button").forEach(b=>b.classList.toggle("selected",b.dataset.avatar===selectedAvatar));
- $(".level-choice button").forEach(b=>b.classList.toggle("selected",b.dataset.level===selectedLevel));
+ $$(".avatar-choices button").forEach(b=>b.classList.toggle("selected",b.dataset.avatar===selectedAvatar));
+ $$(".level-choice button").forEach(b=>b.classList.toggle("selected",b.dataset.level===selectedLevel));
  updateProfilePreview();
 }
 function updateProfilePreview(){
@@ -165,8 +165,8 @@ function updateProfilePreview(){
  const xp=p.xp||0,level=Math.floor(xp/100)+1,inside=xp%100;
  xpEl.textContent=xp+" XP";rankEl.textContent="Level "+level;bar.style.width=inside+"%";
 }
-$(".avatar-choices button").forEach(b=>b.onclick=()=>{selectedAvatar=b.dataset.avatar;$(".avatar-choices button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()});
-$(".level-choice button").forEach(b=>{if(!b.disabled)b.onclick=()=>{selectedLevel=b.dataset.level;$(".level-choice button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()}});
+$$(".avatar-choices button").forEach(b=>b.onclick=()=>{selectedAvatar=b.dataset.avatar;$$(".avatar-choices button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()});
+$$(".level-choice button").forEach(b=>{if(!b.disabled)b.onclick=()=>{selectedLevel=b.dataset.level;$$(".level-choice button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()}});
 if($("#profileDisplayName"))$("#profileDisplayName").oninput=updateProfilePreview;
 if($("#profileForm"))$("#profileForm").onsubmit=e=>{e.preventDefault();const u=currentUser();if(!u)return;const old=getProfile()||{};setProfile({displayName:$("#profileDisplayName").value.trim(),avatar:selectedAvatar,level:selectedLevel,xp:old.xp||0,createdAt:old.createdAt||new Date().toISOString()});const a=authLoad(),i=a.findIndex(x=>x.email===u.email);if(i>=0){a[i].name=$("#profileDisplayName").value.trim();localStorage.setItem(AUTH_KEY,JSON.stringify(a));setSession(a[i])}updateAccountUI();showToast("Hồ sơ đã được lưu.");location.hash="profile"};
 
