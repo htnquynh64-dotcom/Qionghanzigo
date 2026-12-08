@@ -382,3 +382,18 @@ footer{max-width:1320px;padding:30px 38px}
   .avatar-choices button{min-height:66px;font-size:29px}
   .practice-session,.quiz-card,.lesson-step{padding:25px}
 }
+
+
+/* Learning achievements — editorial profile */
+.profile-achievements{margin-top:1.6rem;padding-top:1.35rem;border-top:1px solid var(--line)}
+.profile-achievements .section-label{display:block;margin-bottom:1rem;letter-spacing:.12em}
+.achievement-vocab{display:flex;align-items:baseline;justify-content:space-between;padding:1rem 0;border-bottom:1px solid rgba(216,199,169,.65)}
+.achievement-vocab b{font:600 1.35rem/1.1 "Cormorant Garamond",serif;color:var(--dark)}
+.achievement-vocab small{color:var(--muted);font-size:.82rem}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;margin-top:1.1rem}
+.skill-grid>div{display:grid;grid-template-columns:1fr auto;gap:.35rem .7rem;align-items:center}
+.skill-grid span{font-size:.9rem;color:var(--ink)}
+.skill-grid b{font-size:.82rem;font-weight:600;color:var(--accent)}
+.skill-grid i{grid-column:1/-1;display:block;height:4px;background:var(--accent-soft);overflow:hidden}
+.skill-grid i em{display:block;width:0;height:100%;background:var(--gold);transition:width .35s ease}
+@media(max-width:700px){.skill-grid{grid-template-columns:1fr}.achievement-vocab{gap:.5rem;flex-direction:column}}
