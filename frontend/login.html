@@ -32,6 +32,6 @@ document.querySelector("#loginForm").onsubmit=e=>{
  const m=document.querySelector("#message");
  if(!u){m.textContent="Email hoặc mật khẩu chưa đúng.";return}
  localStorage.setItem(SESSION_KEY,JSON.stringify({email:u.email,name:u.name}));
- location.href="./index.html"+(next||"#home");
+ location.href="./index.html"+(next?decodeURIComponent(next):"#home");
 };
 </script></body></html>
