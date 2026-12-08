@@ -18,9 +18,9 @@
     <a href="#learn" data-route="learn">Bài học</a>
     <a href="#study" data-route="study">Luyện tập</a>
     <a href="#practice" data-route="practice">Minitest</a>
-    <a href="#notes" data-route="notes">Take Note</a><a href="#profile" data-route="profile">Hồ sơ</a>
+    <a href="#notes" data-route="notes">Take Note</a><a href="#guide" data-route="guide">Hướng dẫn</a><a href="#profile" data-route="profile">Hồ sơ</a>
   </nav>
-  <div class="account-actions"><button class="account-btn" id="loginBtn">Đăng nhập</button><button class="account-btn account-primary" id="registerBtn">Đăng ký</button></div>
+  <div class="account-actions"><a class="account-btn" href="./login.html">Đăng nhập</a><a class="account-btn account-primary" href="./register.html">Đăng ký</a></div>
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu"><i data-lucide="menu"></i></button>
 </header>
 
@@ -31,12 +31,22 @@
       <span class="eyebrow">HSK 3.0 · HSK 1</span>
       <h1>学中文</h1>
       <p class="hero-lead">Học tiếng Trung theo bài học, dữ liệu và tiến độ của bạn.</p>
-      <a class="btn btn-primary" href="#learn" data-route="learn">Tiếp tục học <i data-lucide="arrow-up-right"></i></a>
+      <div class="hero-actions"><a class="btn btn-primary" href="#learn" data-route="learn">Bắt đầu học <i data-lucide="arrow-up-right"></i></a><a class="btn btn-secondary" href="#guide" data-route="guide">Xem cách học <i data-lucide="book-open"></i></a></div>
     </div>
     <div class="hero-visual">
       <div class="hero-image-word">汉</div><span>01</span>
     </div>
   </div>
+
+  <section class="home-dashboard editorial-section">
+    <div class="dashboard-intro"><span class="section-label" id="homeGreeting">HSK 3.0 · HSK 1</span><h2>Hành trình học của bạn</h2><p>Học từng bài nhỏ, hoàn thành bài tập và tích lũy XP để lên cấp.</p></div>
+    <div class="dashboard-stats">
+      <div><span>Trình độ</span><strong id="homeLevel">HSK 1</strong><small>Đang mở</small></div>
+      <div><span>Level</span><strong id="homeRank">1</strong><small id="homeXp">0 XP</small></div>
+      <div><span>Bài học</span><strong id="homeLessonsDone">0 / 15</strong><small>đã hoàn thành</small></div>
+    </div>
+    <div class="dashboard-progress"><div><span>Tiến độ HSK 1</span><b id="homeProgressText">0%</b></div><div class="progress-track"><i id="homeProgressBar"></i></div></div>
+  </section>
 
   <section class="editorial-section">
     <div class="section-label">Hôm nay</div>
@@ -58,9 +68,21 @@
   </section>
 </section>
 
-<section id="login" class="page account-page"><div class="account-box"><span class="eyebrow">QIONGHANZIGO ACCOUNT</span><h1>Đăng nhập</h1><form id="loginForm"><label>Email<input type="email" id="loginEmail" required></label><label>Mật khẩu<input type="password" id="loginPassword" required></label><button class="btn btn-primary" type="submit">Đăng nhập</button></form><p id="loginMessage"></p><button class="switch-account" id="toRegister">Chưa có tài khoản? Đăng ký</button></div></section>
-<section id="register" class="page account-page"><div class="account-box"><span class="eyebrow">QIONGHANZIGO ACCOUNT</span><h1>Tạo tài khoản</h1><form id="registerForm"><label>Họ và tên<input id="registerName" required></label><label>Email<input type="email" id="registerEmail" required></label><label>Mật khẩu<input type="password" id="registerPassword" minlength="6" required></label><button class="btn btn-primary" type="submit">Tạo tài khoản</button></form><p id="registerMessage"></p><button class="switch-account" id="toLogin">Đã có tài khoản? Đăng nhập</button></div></section>
 <section id="profile" class="page profile-page"><div class="page-head"><span class="eyebrow">HỒ SƠ HỌC TẬP</span><h1>Tạo hồ sơ của bạn</h1><p class="page-note">Chọn một người bạn đồng hành, đặt tên và bắt đầu với HSK 1. Qionghanzigo đang hoàn thiện thêm các cấp độ khác.</p></div><div class="profile-layout"><div class="profile-preview"><div id="profileAvatarPreview" class="profile-avatar">🐱</div><strong id="profileNamePreview">Tên của bạn</strong><span id="profileLevelPreview">HSK 1 · Người mới bắt đầu</span><div class="xp-line"><span id="profileXp">0 XP</span><span id="profileRank">Level 1</span></div><div class="xp-bar"><i id="profileXpBar"></i></div></div><form id="profileForm" class="profile-form"><div><span class="section-label">01 · Avatar</span><div id="avatarChoices" class="avatar-choices"><button type="button" data-avatar="🐱" class="selected">🐱</button><button type="button" data-avatar="🐶">🐶</button><button type="button" data-avatar="🐰">🐰</button><button type="button" data-avatar="🦊">🦊</button><button type="button" data-avatar="🐻">🐻</button><button type="button" data-avatar="🐼">🐼</button><button type="button" data-avatar="🐹">🐹</button><button type="button" data-avatar="🐣">🐣</button></div></div><label>02 · Tên hiển thị<input id="profileDisplayName" maxlength="30" required placeholder="Ví dụ: Quỳnh"></label><div><span class="section-label">03 · Trình độ</span><div class="level-choice"><button type="button" class="selected" data-level="HSK 1"><b>HSK 1</b><small>Đang mở · 15 bài</small></button><button type="button" disabled data-level="HSK 2"><b>HSK 2</b><small>Sắp ra mắt</small></button><button type="button" disabled data-level="HSK 3"><b>HSK 3</b><small>Sắp ra mắt</small></button></div></div><div class="profile-actions"><button class="btn btn-primary" type="submit">Lưu hồ sơ <i data-lucide="check"></i></button><a href="#home" data-route="home" class="btn btn-secondary">Để sau</a></div><p id="profileMessage"></p></form></div></section>
+<section id="guide" class="page guide-page">
+  <div class="page-head"><span class="eyebrow">QIONGHANZIGO · GUIDE</span><h1>Hướng dẫn sử dụng</h1><p class="page-note">Một không gian học tiếng Trung theo HSK 3.0 — chậm rãi, có hệ thống và theo đúng tiến độ của bạn.</p></div>
+  <div class="guide-grid">
+    <article class="guide-intro"><span class="guide-number">01</span><h2>Bắt đầu từ hồ sơ</h2><p>Đăng ký tài khoản → tạo hồ sơ → chọn avatar, tên hiển thị và trình độ. Hiện tại Qionghanzigo chỉ mở <b>HSK 1</b>; HSK 2–3 sẽ được mở khi dữ liệu hoàn thiện.</p><a class="btn btn-primary" href="#profile" data-route="profile">Tạo hồ sơ <i data-lucide="arrow-right"></i></a></article>
+    <div class="guide-steps">
+      <article><span>02</span><div><h3>Học từng bài</h3><p>Mỗi bài được chia thành các trang nhỏ: Tổng quan → Từ vựng → Ngữ pháp → Nghe → Nói → Mini test.</p></div></article>
+      <article><span>03</span><div><h3>Luyện tập</h3><p>Vào Luyện tập để ôn từ, nghe – chép, điền câu và nói theo nội dung đã học.</p></div></article>
+      <article><span>04</span><div><h3>Tích lũy XP</h3><p>Hoàn thành các phần học và bài tập để nhận XP. XP tăng dần Level của tài khoản và được lưu lại.</p></div></article>
+      <article><span>05</span><div><h3>Take Note</h3><p>Lưu riêng từ vựng và ngữ pháp quan trọng để xem lại bất cứ lúc nào.</p></div></article>
+    </div>
+  </div>
+  <div class="guide-note"><i data-lucide="construction"></i><div><b>Qionghanzigo đang được hoàn thiện</b><p>Phiên bản hiện tại tập trung vào HSK 1. Dữ liệu bài học sẽ được nối dần từ nguồn giáo trình đã kiểm chứng; không tự bịa nội dung còn thiếu.</p></div></div>
+</section>
+
 <section id="learn" class="page">
   <div class="page-head"><span class="eyebrow">HSK 1</span><h1>Bài học</h1></div>
   <div class="lesson-layout"><aside class="progress-panel"><span>Tiến độ</span><strong>1 / 15</strong><div class="progress-bar"><i></i></div><small>Bài 01 đang mở</small></aside><div class="lesson-list" id="lessonList"></div></div>
