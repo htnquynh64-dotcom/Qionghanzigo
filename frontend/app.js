@@ -180,7 +180,8 @@ function renderHomeDashboard(){
  if(learnCount)learnCount.textContent=done+" / 15";
  if(learnBar)learnBar.style.width=pct+"%";
 }
-function showToast(message,type="success"){const old=$("#qToast");if(old)old.remove();const t=document.createElement("div");t.id="qToast";t.className="q-toast "+type;t.innerHTML="<i data-lucide=\""+(type==="error"?"circle-alert":"check")+""></i><span>"+esc(message)+"</span>";document.body.appendChild(t);if(window.lucide)lucide.createIcons();setTimeout(()=>t.classList.add("show"),20);setTimeout(()=>t.remove(),2600)}
+function showToast(message,type="success"){const old=$("#qToast");if(old)old.remove();const t=document.createElement("div");t.id="qToast";t.className="q-toast "+type;t.innerHTML='<i data-lucide="'+(type==="error"?"circle-alert":"check")+'"></i><span>'+esc(message)+"</span>";document.body.appendChild(t);if(window.lucide)lucide.createIcons();setTimeout(()=>t.classList.add("show"),20);setTimeout(()=>t.remove(),2600)}
+
 function updateAccountUI(){
  const u=currentUser(),actions=$(".account-actions"),greeting=$("#homeGreeting");
  if(greeting)greeting.textContent=u?"XIN CHÀO, "+u.name.toUpperCase()+" · HSK 3.0":"HSK 3.0 · HSK 1";
