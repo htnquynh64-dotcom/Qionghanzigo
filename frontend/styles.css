@@ -179,3 +179,206 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(
 .text-link{color:var(--accent);border-color:var(--gold)}
 footer{border-color:var(--line);color:var(--muted)}
 @media(max-width:900px){.main-nav{gap:14px}.hero{grid-template-columns:1fr}.hero-visual{height:390px}.hero:after{display:none}.lesson-layout,.practice-shell{grid-template-columns:1fr}.progress-panel{position:static}.site-header{padding:0 18px}main{padding:0 18px}}
+
+/* QIONGHANZIGO — editorial Vietnamese heritage / old-money refinement */
+:root{
+  --bg:#F4EBD8;
+  --paper:#FFF9EC;
+  --ink:#30231D;
+  --muted:#75675A;
+  --line:#CDBB9B;
+  --accent:#7B4A32;
+  --accent-soft:#E9D8B7;
+  --dark:#3B281F;
+  --gold:#A88342;
+  --tulip:#9C5A4D;
+  --lacquer:#6E2F2B;
+}
+body{
+  background:
+    radial-gradient(circle at 12% 8%,rgba(168,131,66,.07),transparent 25%),
+    radial-gradient(circle at 88% 80%,rgba(156,90,77,.055),transparent 28%),
+    var(--bg);
+  color:var(--ink);
+  font-size:14px;
+}
+.site-header{
+  max-width:1320px;
+  padding:0 38px;
+  background:rgba(244,235,216,.96);
+  border-bottom:1px solid var(--line);
+}
+.brand-name{font-size:13px;letter-spacing:.2em}
+.main-nav{gap:31px}
+.main-nav a{font-size:12px}
+main{max-width:1320px;padding:0 38px}
+.page{padding:82px 0 120px}
+.page-head{margin-bottom:54px;padding-bottom:28px}
+.page-head h1{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:clamp(48px,5vw,68px);
+  line-height:1.05;
+  letter-spacing:-.025em;
+}
+.hero h1,.study-feature h2,.page-head h1,.practice-context h2,.session-top h2,.lesson-module h2,.account-box h1,.profile-preview strong,.quiz-card h2,.note-head h3{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+}
+.hero h1{font-size:clamp(70px,8vw,118px)}
+h2{line-height:1.15}
+.btn{
+  padding:9px 14px;
+  min-height:38px;
+  border-radius:2px;
+  letter-spacing:.015em;
+}
+.btn-primary{background:var(--dark);border-color:var(--dark)}
+.btn-primary:hover{background:var(--lacquer);border-color:var(--lacquer)}
+.btn-secondary{border-color:var(--line);background:rgba(255,249,236,.45)}
+.btn-secondary:hover{border-color:var(--gold);background:#FBF1D9}
+.account-btn{padding:8px 12px}
+.hero-visual{
+  border:1px solid var(--line);
+  background:#D9C4A7;
+  box-shadow:14px 14px 0 rgba(123,74,50,.08);
+}
+.hero-visual:after{
+  content:"";
+  position:absolute;
+  inset:16px;
+  border:1px solid rgba(255,249,236,.7);
+  pointer-events:none;
+}
+.editorial-section{margin-top:76px}
+.study-feature{padding:30px 0;border-top:1.5px solid var(--ink)}
+.topic-list a{padding:21px 4px}
+.topic-list a:hover{padding-left:12px}
+.lesson-layout,.practice-shell,.notes-workspace{gap:72px}
+.lesson-list{border-top:1.5px solid var(--ink)}
+.lesson-row{padding:21px 5px}
+.lesson-row:hover{padding-left:14px}
+.progress-panel{padding:24px 0}
+.practice-nav{border-top:1.5px solid var(--ink)}
+.practice-source{padding:20px 5px}
+.practice-source:hover{padding-left:14px}
+.practice-session{
+  padding:38px;
+  min-height:330px;
+  border:1px solid var(--line);
+  border-top:2px solid var(--dark);
+  box-shadow:10px 10px 0 rgba(168,131,66,.07);
+}
+.mode-list{border-top:1.5px solid var(--ink)}
+.mode-item{padding:17px 5px}
+.mode-item:hover{padding-left:12px}
+.mode-icon{
+  background:#F0E2C4;
+  border:1px solid #D7C29B;
+}
+.quiz-card{
+  padding:38px;
+  border:1px solid var(--line);
+  border-top:2px solid var(--dark);
+  box-shadow:10px 10px 0 rgba(168,131,66,.07);
+}
+.quiz-options button{
+  min-height:52px;
+  border-color:var(--line);
+  background:rgba(255,249,236,.35);
+}
+.quiz-options button:hover{background:#F8EED8;border-color:var(--gold)}
+.notes-tabs{margin-bottom:32px}
+.notes-workspace{grid-template-columns:410px 1fr}
+.note-form{padding-top:23px}
+.form-grid{gap:14px}
+.form-grid input,.form-grid textarea{
+  padding:12px 13px;
+  background:rgba(255,249,236,.5);
+}
+.note-entry{padding:25px 4px}
+.note-entry dl>div{padding:9px 0}
+.profile-layout{grid-template-columns:360px 1fr;gap:82px}
+.profile-preview{
+  padding:42px;
+  border:1px solid var(--line);
+  border-top:2px solid var(--dark);
+  box-shadow:12px 12px 0 rgba(168,131,66,.08);
+}
+.profile-form{padding-top:25px}
+.avatar-choices{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(64px,1fr));
+  gap:13px;
+  max-width:650px;
+  margin-top:17px;
+  padding:18px;
+  border:1px solid var(--line);
+  background:rgba(255,249,236,.38);
+}
+.avatar-choices button{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  height:auto;
+  min-height:72px;
+  border-radius:50%;
+  border:1px solid #D3C19F;
+  background:linear-gradient(145deg,#FFF8E8,#EAD8B8);
+  box-shadow:inset 0 0 0 4px rgba(255,249,236,.72),0 4px 10px rgba(91,61,40,.06);
+  font-size:33px;
+  display:grid;
+  place-items:center;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.avatar-choices button span{display:block;line-height:1;transform:translateY(-1px)}
+.avatar-choices button:before,.avatar-choices button:after{
+  content:"";
+  position:absolute;
+  bottom:25%;
+  width:7px;height:4px;
+  border-radius:50%;
+  background:#C98278;
+  opacity:.72;
+}
+.avatar-choices button:before{left:19%}
+.avatar-choices button:after{right:19%}
+.avatar-choices button:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  box-shadow:inset 0 0 0 4px #FFF9EC,0 8px 18px rgba(91,61,40,.12);
+}
+.avatar-choices button.selected{
+  border-color:var(--lacquer);
+  box-shadow:inset 0 0 0 4px #FFF9EC,0 0 0 2px var(--gold),0 8px 18px rgba(91,61,40,.12);
+}
+.level-choice button{
+  min-height:88px;
+  padding:16px;
+  background:rgba(255,249,236,.28);
+}
+.level-choice button.selected{background:#F8EBCF;border-color:var(--gold)}
+.lesson-detail-grid{gap:76px}
+.lesson-module{padding:27px 4px}
+.lesson-step{
+  max-width:900px;
+  padding:42px;
+  border:1px solid var(--line);
+  border-top:2px solid var(--dark);
+  box-shadow:12px 12px 0 rgba(168,131,66,.07);
+}
+.lesson-mini-nav{max-width:900px}
+.guide-intro,.guide-steps article{
+  border-color:var(--line)!important;
+  background:rgba(255,249,236,.45)!important;
+}
+footer{max-width:1320px;padding:30px 38px}
+@media(max-width:850px){
+  main{padding:0 24px}
+  .site-header{padding:0 24px}
+  .avatar-choices{grid-template-columns:repeat(4,1fr)}
+  .profile-layout{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:560px){
+  .avatar-choices{grid-template-columns:repeat(3,1fr);padding:14px}
+  .avatar-choices button{min-height:66px;font-size:29px}
+  .practice-session,.quiz-card,.lesson-step{padding:25px}
+}
