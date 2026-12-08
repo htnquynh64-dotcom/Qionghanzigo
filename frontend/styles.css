@@ -512,3 +512,102 @@ body{
 .lesson-row{min-height:86px}
 .lesson-row b{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:20px}
 .lesson-row small{font-family:"Be Vietnam Pro",sans-serif}
+
+/* Lesson pages — spacious editorial composition, no overlapping cards */
+.lesson-detail{max-width:1320px;margin:0 auto;padding:0 38px 120px;min-height:calc(100vh - 78px)}
+.lesson-detail.page.active{display:block}
+.lesson-hero-head,.lesson-module-head{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:45px;align-items:end;padding:86px 0 32px;border-bottom:1px solid var(--line)}
+.lesson-hero-head h1,.lesson-module-head h1{font-size:clamp(48px,6vw,78px);line-height:1;margin:10px 0 8px;color:var(--ink)}
+.lesson-hero-head p,.lesson-module-head p{margin:0;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-size:12px}
+.lesson-stamp,.lesson-module-progress{justify-self:end;width:94px;height:94px;border:1px solid var(--gold);display:grid;place-items:center;align-content:center;position:relative}
+.lesson-stamp:before,.lesson-module-progress:before{content:"";position:absolute;inset:7px;border:1px solid var(--line)}
+.lesson-stamp span,.lesson-module-progress span{font:600 34px "Cormorant Garamond",serif;color:var(--accent)}
+.lesson-stamp small{font:600 7px "Be Vietnam Pro",sans-serif;letter-spacing:.16em;color:var(--muted)}
+.lesson-path{display:flex;gap:12px;align-items:center;padding:17px 0;color:var(--muted);font:500 10px "Be Vietnam Pro",sans-serif}
+.lesson-path b{color:var(--ink)}
+.lesson-overview-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:72px;padding:52px 0 20px}
+.lesson-intro{max-width:760px}
+.lesson-intro h2{font:600 35px/1.1 "Cormorant Garamond","Noto Serif SC",serif;margin:10px 0 12px}
+.lesson-intro>p{max-width:650px;color:var(--muted);font:14px/1.85 "Be Vietnam Pro",sans-serif}
+.lesson-route{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.lesson-route span{padding:8px 12px;border:1px solid var(--line);font:500 9px "Be Vietnam Pro",sans-serif;color:var(--muted);background:rgba(255,253,235,.45)}
+.lesson-route b{color:var(--accent);margin-right:6px}
+.lesson-progress-card{align-self:start;border-top:2px solid var(--dark);padding:21px 0 0}
+.lesson-progress-card strong{display:block;font:600 52px/1 "Cormorant Garamond",serif;color:var(--accent);margin:7px 0}
+.lesson-progress-card>div{height:3px;background:var(--accent-soft);margin:12px 0 8px}
+.lesson-progress-card>div i{display:block;height:100%;background:var(--accent)}
+.lesson-progress-card small{display:block;color:var(--muted);font:9px/1.5 "Be Vietnam Pro",sans-serif;margin-bottom:20px}
+.lesson-progress-card .btn{width:100%;justify-content:center}
+.lesson-section{padding:62px 0 10px;border-top:1px solid var(--line);margin-top:30px}
+.lesson-section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:25px}
+.lesson-section-head h2{font:600 38px/1 "Cormorant Garamond","Noto Serif SC",serif;margin:7px 0 0}
+.lesson-section-head>span{font:10px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.vocab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.vocab-card{position:relative;min-height:176px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,253,235,.38);text-align:left;padding:24px 20px;display:flex;flex-direction:column;align-items:flex-start;transition:.2s}
+.vocab-card:hover,.vocab-card.seen{background:#FFFACD;transform:translateY(-2px)}
+.vocab-card .vocab-num{font:9px "Be Vietnam Pro",sans-serif;color:var(--gold);letter-spacing:.12em;margin-bottom:auto}
+.vocab-card strong{font:600 32px "Noto Serif SC",serif;color:var(--ink);line-height:1.1}
+.vocab-card span:not(.vocab-num){font:12px "Cormorant Garamond",serif;color:var(--accent);margin-top:7px}
+.vocab-card small{font:10px "Be Vietnam Pro",sans-serif;color:var(--muted);margin-top:4px}
+.vocab-card em{font:8px "Be Vietnam Pro",sans-serif;font-style:normal;color:#92704B;margin-top:12px}
+.vocab-card svg{position:absolute;right:18px;bottom:18px;color:var(--accent)}
+.text-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.text-card{background:rgba(255,253,235,.52);border:1px solid var(--line);border-top:2px solid var(--dark);padding:25px;min-height:285px;display:flex;flex-direction:column}
+.text-number{font:600 9px "Be Vietnam Pro",sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+.dialogue{flex:1}
+.dialogue p{display:grid;grid-template-columns:80px 1fr;gap:10px;margin:0;padding:10px 0;border-bottom:1px dashed rgba(141,73,0,.18)}
+.dialogue p:last-child{border-bottom:0}
+.dialogue b{font:600 9px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.dialogue span{font:500 20px/1.3 "Noto Serif SC",serif;color:var(--ink)}
+.text-audio{border:1px solid var(--line);background:#FAF3C7;color:var(--accent);padding:10px 12px;display:flex;align-items:center;gap:8px;justify-content:center;font:600 9px "Be Vietnam Pro",sans-serif}
+.text-audio:hover{border-color:var(--accent);background:#FFFACD}
+.lesson-modules{border-top:1px solid var(--ink)}
+.lesson-modules a{display:grid;grid-template-columns:55px 1fr 20px;gap:18px;align-items:center;padding:19px 5px;border-bottom:1px solid var(--line);transition:.2s}
+.lesson-modules a:hover{padding-left:14px;background:#FAF3C7}
+.lesson-modules a>b{font:500 10px "Be Vietnam Pro",sans-serif;color:var(--gold)}
+.lesson-modules a strong{display:block;font:600 22px "Cormorant Garamond",serif}
+.lesson-modules a small{display:block;font:9px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.lesson-modules svg{color:var(--accent)}
+.lesson-coming{border:1px dashed var(--line);padding:28px;color:var(--muted);font:11px/1.8 "Be Vietnam Pro",sans-serif}
+.lesson-module-head{padding-top:72px}
+.lesson-mini-nav{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:8px;overflow:auto}
+.lesson-mini-nav a{padding:13px 16px;white-space:nowrap;font:600 9px "Be Vietnam Pro",sans-serif;color:var(--muted);border-bottom:2px solid transparent}
+.lesson-mini-nav a:hover,.lesson-mini-nav a.active{color:var(--accent);border-color:var(--gold);background:rgba(250,243,199,.55)}
+.lesson-module-body{padding:45px 0 20px;max-width:980px}
+.module-vocab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.module-word{position:relative;text-align:left;border:0;background:var(--paper);min-height:145px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.module-word:hover,.module-word.heard{background:#FFFACD}
+.module-word>span{font:9px "Be Vietnam Pro",sans-serif;color:var(--gold);margin-bottom:auto}
+.module-word>strong{font:600 30px "Noto Serif SC",serif}
+.module-word>small{font:10px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.module-word svg{position:absolute;right:17px;bottom:17px;color:var(--accent)}
+.module-tip{margin-top:20px;border-left:2px solid var(--gold);background:#FAF3C7;padding:14px 16px;color:var(--muted);font:10px/1.7 "Be Vietnam Pro",sans-serif}
+.module-tip b{color:var(--ink)}
+.grammar-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grammar-board article{padding:27px;background:rgba(255,253,235,.55);border:1px solid var(--line);min-height:230px}
+.grammar-board span{font:9px "Be Vietnam Pro",sans-serif;color:var(--gold)}
+.grammar-board h3{font:600 24px "Cormorant Garamond",serif;margin:10px 0}
+.grammar-board b{display:block;font:500 18px/1.5 "Noto Serif SC",serif}
+.grammar-board p{font:11px/1.8 "Be Vietnam Pro",sans-serif;color:var(--muted);margin-top:15px}
+.module-listen,.module-speak,.module-test,.module-overview{padding:38px;border:1px solid var(--line);background:rgba(255,253,235,.5);max-width:780px}
+.listen-quote{font:600 31px/1.5 "Noto Serif SC",serif;margin-bottom:24px}
+.module-listen label{display:grid;gap:7px;margin-top:24px;font:600 9px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.module-listen input{padding:13px;border:1px solid var(--line);background:var(--paper)}
+.module-listen>button:last-of-type{margin-top:12px}
+.module-listen p,.module-speak p{font:11px/1.7 "Be Vietnam Pro",sans-serif;color:var(--accent);margin-top:14px}
+.module-speak{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.module-speak h2{font:600 38px "Cormorant Garamond",serif;margin:8px 0}
+.module-speak p{color:var(--muted)}
+.module-overview{display:grid;grid-template-columns:180px 1fr;gap:35px}
+.module-overview h2{font:600 38px "Cormorant Garamond",serif;margin:0 0 10px}
+.module-overview p{font:11px/1.8 "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.module-time{border-right:1px solid var(--line);padding-right:25px}
+.module-time span{display:block;font:8px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.module-time strong{display:block;font:500 25px "Cormorant Garamond",serif;color:var(--accent);margin-top:6px}
+.lesson-step-footer{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:22px 0 70px;margin-top:18px}
+@media(max-width:900px){
+ .lesson-detail{padding:0 24px 80px}.lesson-overview-grid{grid-template-columns:1fr;gap:30px}.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.text-list{grid-template-columns:1fr}.lesson-progress-card{max-width:330px}.module-vocab-grid,.grammar-board{grid-template-columns:1fr 1fr}.lesson-hero-head,.lesson-module-head{grid-template-columns:1fr 82px}.lesson-stamp,.lesson-module-progress{width:76px;height:76px}
+}
+@media(max-width:560px){
+ .lesson-detail{padding:0 18px 70px}.lesson-hero-head,.lesson-module-head{display:block;padding-top:48px}.lesson-stamp,.lesson-module-progress{display:none}.lesson-section-head{align-items:start}.vocab-grid,.module-vocab-grid,.grammar-board{grid-template-columns:1fr}.lesson-section-head h2{font-size:31px}.dialogue p{grid-template-columns:66px 1fr}.dialogue span{font-size:17px}.module-speak,.module-overview{display:block}.module-time{border-right:0;border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:20px}.lesson-step-footer{padding-bottom:40px}
+}
