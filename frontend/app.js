@@ -4,13 +4,6 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const valid=["home","learn","study","practice","notes","login","register","profile","lesson"];
 let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
 const speak=text=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.85;window.speechSynthesis.speak(u)};
-function route(){
- const id=(location.hash||"#home").slice(1);const target=valid.includes(id)?id:"home";
- $$(".page").forEach(p=>p.classList.toggle("active",p.id===target));
- $$("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===target));
- $("#mainNav").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
-}
 function renderLessons(){
  $("#lessonList").innerHTML=lessons.map((l,i)=>`<a class="lesson-row ${i===0?"current":""}" href="#lesson-${l[0]}" data-lesson="${l[0]}"><span class="lesson-index">${l[0]}</span><div><b>${l[1]}</b><small>${l[2]} · ${l[3]}</small></div><i data-lucide="arrow-up-right"></i></a>`).join("");
  $("[data-lesson]").forEach(a=>a.onclick=e=>{e.preventDefault();renderLessonDetail(a.dataset.lesson);location.hash="lesson/"+a.dataset.lesson+"/overview";});
@@ -22,7 +15,7 @@ function renderLessonDetail(no){
  $("#startLesson").onclick=()=>location.hash="lesson/"+no+"/vocab";
 }
 
-function addXP(amount,lessonNo){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"🐱",level:"HSK 1",xp:0};p.xp=(p.xp||0)+amount;const progress=getProgress(),u=currentUser();if(u){progress[u.email]=progress[u.email]||{};progress[u.email][lessonNo]={status:"learning",xp:p.xp,updatedAt:new Date().toISOString()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}setProfile(p);updateProfilePreview();showToast("+"+amount+" XP · Tiến độ đã lưu.")}
+function addXP(amount,lessonNo){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"🐱",level:"HSK 1",xp:0};p.xp=(p.xp||0)+amount;const progress=getProgress(),u=currentUser();if(u){progress[u.email]=progress[u.email]||{};progress[u.email][lessonNo]={status:lessonNo&&amount===30?"completed":"learning",xp:p.xp,updatedAt:new Date().toISOString()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}setProfile(p);updateProfilePreview();showToast("+"+amount+" XP · Tiến độ đã lưu.")}
 function renderLessonModule(no,part){const l=lessons.find(x=>x[0]===no)||lessons[0],titles={overview:"Tổng quan",vocab:"Từ vựng",grammar:"Ngữ pháp",listen:"Luyện nghe",speak:"Luyện nói",test:"Mini test"},data={overview:["Bắt đầu bài học","Đi từng phần ngắn, hoàn thành từng bước để tích lũy XP.","Hôm nay hãy hoàn thành từ vựng trước, sau đó chuyển sang ngữ pháp và luyện tập.","Bắt đầu từ vựng","vocab"],vocab:["Từ vựng",l[3]+" · phần học riêng","Học từ mới, nghe phát âm và đánh dấu những từ bạn đã nhớ.","Hoàn thành phần từ vựng","grammar"],grammar:["Ngữ pháp","Cấu trúc trọng tâm của bài","Ôn công thức, cách dùng và ví dụ. Nội dung chi tiết sẽ được nối trực tiếp từ dữ liệu HSK đã kiểm chứng.","Hoàn thành ngữ pháp","listen"],listen:["Luyện nghe","Nghe câu ngắn theo bài","Nghe → chép lại → kiểm tra. Mỗi lượt hoàn thành sẽ được lưu vào tiến độ.","Hoàn thành luyện nghe","speak"],speak:["Luyện nói","Phản xạ bằng câu đã học","Nói theo mẫu và kiểm tra phản xạ. Phần nhận diện giọng nói sẽ dùng trình duyệt khi khả dụng.","Hoàn thành luyện nói","test"],test:["Mini test","Kiểm tra nhanh cuối bài","Hoàn thành mini test để nhận XP và mở bài tiếp theo.","Hoàn thành bài học",null]}[part]||null;$("#lessonDetailContent").innerHTML=`<div class="page-head"><span class="eyebrow">HSK 1 · BÀI ${l[0]} · ${titles[part]}</span><h1>${data[0]}</h1><p class="page-note">${data[1]}</p></div><div class="lesson-step"><div class="lesson-step-copy"><span class="section-label">BƯỚC ${part==="overview"?"00":({vocab:"01",grammar:"02",listen:"03",speak:"04",test:"05"}[part])}</span><p>${data[2]}</p></div><div class="lesson-step-actions"><button class="btn btn-primary" id="completeLessonStep">${data[3]} <i data-lucide="arrow-right"></i></button><a class="btn btn-secondary" href="#learn">Quay lại bài học</a></div></div><div class="lesson-mini-nav">${["overview","vocab","grammar","listen","speak","test"].map(k=>`<a class="${k===part?"active":""}" href="#lesson/${l[0]}/${k}">${titles[k]}</a>`).join("")}</div>`;if(window.lucide)lucide.createIcons();$("#completeLessonStep").onclick=()=>{if(part==="overview"){location.hash=`#lesson/${l[0]}/vocab`;return}addXP(part==="test"?30:10,l[0]);if(data[4])location.hash=`#lesson/${l[0]}/${data[4]}`;else{const next=lessons.find(x=>x[0]===String(Number(l[0])+1).padStart(2,"0"));location.hash=next?`#lesson/${next[0]}/overview`:"#home"}}}
 function renderStudy(){
  const c=$("#practiceContext");let title,desc;
@@ -68,14 +61,34 @@ const getSession=()=>JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
 const setSession=u=>localStorage.setItem(SESSION_KEY,JSON.stringify({email:u.email,name:u.name}));
 const getProgress=()=>JSON.parse(localStorage.getItem(PROGRESS_KEY)||"{}");
 const currentUser=()=>getSession();
-const getProfile=()=>JSON.parse(localStorage.getItem(PROFILE_KEY)||"null");
-const setProfile=p=>localStorage.setItem(PROFILE_KEY,JSON.stringify(p));
+const profileKey=()=>{const u=currentUser();return u?PROFILE_KEY+"_"+u.email:PROFILE_KEY};
+const getProfile=()=>JSON.parse(localStorage.getItem(profileKey())||"null");
+const setProfile=p=>localStorage.setItem(profileKey(),JSON.stringify(p));
+function renderHomeDashboard(){
+ const u=currentUser(),p=getProfile()||{},progress=getProgress();
+ const email=u?.email, records=email?(progress[email]||{}):{};
+ const done=Object.values(records).filter(x=>x.status==="completed").length;
+ const xp=p.xp||0,level=Math.floor(xp/100)+1,pct=Math.round((done/15)*100);
+ const levelEl=$("#homeLevel"),rankEl=$("#homeRank"),xpEl=$("#homeXp"),doneEl=$("#homeLessonsDone"),pctEl=$("#homeProgressText"),bar=$("#homeProgressBar");
+ if(levelEl)levelEl.textContent=p.level||"HSK 1";
+ if(rankEl)rankEl.textContent=level;
+ if(xpEl)xpEl.textContent=xp+" XP";
+ if(doneEl)doneEl.textContent=done+" / 15";
+ if(pctEl)pctEl.textContent=pct+"%";
+ if(bar)bar.style.width=pct+"%";
+}
 function showToast(message,type="success"){const old=$("#qToast");if(old)old.remove();const t=document.createElement("div");t.id="qToast";t.className="q-toast "+type;t.innerHTML="<i data-lucide=\""+(type==="error"?"circle-alert":"check")+""></i><span>"+esc(message)+"</span>";document.body.appendChild(t);if(window.lucide)lucide.createIcons();setTimeout(()=>t.classList.add("show"),20);setTimeout(()=>t.remove(),2600)}
-function updateAccountUI(){const u=currentUser(),actions=$(".account-actions");const greeting=$("#homeGreeting");if(greeting)greeting.textContent=u?"XIN CHÀO, "+u.name.toUpperCase()+" · HSK 3.0":"HSK 3.0 · HSK 1";if(!actions)return;actions.innerHTML=u?("<span class=\"user-name\"><i data-lucide=\"user-round\"></i>"+esc(u.name)+"</span><button class=\"account-btn account-primary\" id=\"logoutBtn\">Đăng xuất</button>"):("<button class=\"account-btn\" id=\"loginBtn\">Đăng nhập</button><button class=\"account-btn account-primary\" id=\"registerBtn\">Đăng ký</button>");if($("#loginBtn"))$("#loginBtn").onclick=()=>location.hash="login";if($("#registerBtn"))$("#registerBtn").onclick=()=>location.hash="register";if($("#logoutBtn"))$("#logoutBtn").onclick=()=>{localStorage.removeItem(SESSION_KEY);showToast("Đã đăng xuất.");location.hash="home";updateAccountUI()};if(window.lucide)lucide.createIcons()}
-function protectedRoute(target){const protectedPages=["learn","study","practice","notes","profile","lesson"];if(protectedPages.includes(target)&&!currentUser()){showToast("Vui lòng đăng nhập để tiếp tục.","error");location.hash="login";return true}return false}
-function route(){const raw=(location.hash||"#home").slice(1),parts=raw.split("/"),id=parts[0],target=valid.includes(id)?id:"home";if(protectedRoute(target))return;$$(".page").forEach(p=>p.classList.toggle("active",p.id===target));$$("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===target));$("#mainNav").classList.remove("open");updateAccountUI();if(target==="lesson")renderLessonModule(parts[1]||"01",parts[2]||"overview");if(target==="profile")renderProfile();window.scrollTo({top:0,behavior:"smooth"})}
-$("#toRegister").onclick=()=>location.hash="register";$("#toLogin").onclick=()=>location.hash="login";
-$("#registerForm").onsubmit=e=>{e.preventDefault();const a=authLoad(),name=$("#registerName").value.trim(),email=$("#registerEmail").value.trim().toLowerCase(),password=$("#registerPassword").value;if(a.some(x=>x.email===email)){$("#registerMessage").textContent="Email đã được đăng ký.";return}const u={name,email,password};a.push(u);localStorage.setItem(AUTH_KEY,JSON.stringify(a));setSession(u);showToast("Tài khoản đã được tạo.");location.hash="home"};
+function updateAccountUI(){
+ const u=currentUser(),actions=$(".account-actions"),greeting=$("#homeGreeting");
+ if(greeting)greeting.textContent=u?"XIN CHÀO, "+u.name.toUpperCase()+" · HSK 3.0":"HSK 3.0 · HSK 1";
+ if(!actions)return;
+ actions.innerHTML=u
+ ?("<a class=\"user-name\" href=\"#profile\" data-route=\"profile\"><i data-lucide=\"user-round\"></i>"+esc(u.name)+"</a><button class=\"account-btn account-primary\" id=\"logoutBtn\">Đăng xuất</button>")
+ :("<a class=\"account-btn\" href=\"./login.html\">Đăng nhập</a><a class=\"account-btn account-primary\" href=\"./register.html\">Đăng ký</a>");
+ if($("#logoutBtn"))$("#logoutBtn").onclick=()=>{localStorage.removeItem(SESSION_KEY);showToast("Đã đăng xuất.");location.hash="home";updateAccountUI();};
+ if(window.lucide)lucide.createIcons();
+}
+
 let selectedAvatar="🐱",selectedLevel="HSK 1";
 function renderProfile(){
  const p=getProfile(),u=currentUser();
@@ -88,15 +101,24 @@ function renderProfile(){
 }
 function updateProfilePreview(){
  const p=getProfile()||{}, name=$("#profileDisplayName")?.value.trim()||p.displayName||currentUser()?.name||"Bạn";
- $("#profileAvatarPreview").textContent=selectedAvatar;$("#profileNamePreview").textContent=name;
- $("#profileLevelPreview").textContent=selectedLevel+" · Người mới bắt đầu";
+ const avatar=$("#profileAvatarPreview"),nameEl=$("#profileNamePreview"),levelEl=$("#profileLevelPreview"),xpEl=$("#profileXp"),rankEl=$("#profileRank"),bar=$("#profileXpBar");
+ if(!avatar)return;
+ avatar.textContent=selectedAvatar;nameEl.textContent=name;
+ levelEl.textContent=selectedLevel+" · Người mới bắt đầu";
  const xp=p.xp||0,level=Math.floor(xp/100)+1,inside=xp%100;
- $("#profileXp").textContent=xp+" XP";$("#profileRank").textContent="Level "+level;$("#profileXpBar").style.width=inside+"%";
+ xpEl.textContent=xp+" XP";rankEl.textContent="Level "+level;bar.style.width=inside+"%";
 }
 $(".avatar-choices button").forEach(b=>b.onclick=()=>{selectedAvatar=b.dataset.avatar;$(".avatar-choices button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()});
 $(".level-choice button").forEach(b=>{if(!b.disabled)b.onclick=()=>{selectedLevel=b.dataset.level;$(".level-choice button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()}});
-$("#profileDisplayName").oninput=updateProfilePreview;
-$("#profileForm").onsubmit=e=>{e.preventDefault();const u=currentUser();if(!u)return;const old=getProfile()||{};setProfile({displayName:$("#profileDisplayName").value.trim(),avatar:selectedAvatar,level:selectedLevel,xp:old.xp||0,createdAt:old.createdAt||new Date().toISOString()});const a=authLoad(),i=a.findIndex(x=>x.email===u.email);if(i>=0){a[i].name=$("#profileDisplayName").value.trim();localStorage.setItem(AUTH_KEY,JSON.stringify(a));setSession(a[i])}updateAccountUI();showToast("Hồ sơ đã được lưu.");location.hash="home"};
-$("#loginForm").onsubmit=e=>{e.preventDefault();const a=authLoad(),email=$("#loginEmail").value.trim().toLowerCase(),p=$("#loginPassword").value,u=a.find(x=>x.email===email&&x.password===p);if(!u){$("#loginMessage").textContent="Email hoặc mật khẩu chưa đúng.";return}setSession(u);$("#loginMessage").textContent="";showToast("Xin chào, "+u.name+".");location.hash="home";updateAccountUI()};
+if($("#profileDisplayName"))$("#profileDisplayName").oninput=updateProfilePreview;
+if($("#profileForm"))$("#profileForm").onsubmit=e=>{e.preventDefault();const u=currentUser();if(!u)return;const old=getProfile()||{};setProfile({displayName:$("#profileDisplayName").value.trim(),avatar:selectedAvatar,level:selectedLevel,xp:old.xp||0,createdAt:old.createdAt||new Date().toISOString()});const a=authLoad(),i=a.findIndex(x=>x.email===u.email);if(i>=0){a[i].name=$("#profileDisplayName").value.trim();localStorage.setItem(AUTH_KEY,JSON.stringify(a));setSession(a[i])}updateAccountUI();showToast("Hồ sơ đã được lưu.");location.hash="home"};
+
 window.addEventListener("hashchange",route);
-renderLessons();renderQuiz();renderNotes();renderStudy();updateAccountUI();renderProfile();route();if(window.lucide)lucide.createIcons();
+if($("#lessonList"))renderLessons();
+if($("#quizBody"))renderQuiz();
+if($("#structuredNotesList"))renderNotes();
+if($("#studyPanel"))renderStudy();
+updateAccountUI();
+if($("#profileForm"))renderProfile();
+route();
+if(window.lucide)lucide.createIcons();
