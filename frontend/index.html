@@ -20,6 +20,7 @@
     <a href="#practice" data-route="practice">Minitest</a>
     <a href="#notes" data-route="notes">Take Note</a>
   </nav>
+  <div class="account-actions"><button class="account-btn" id="loginBtn">Đăng nhập</button><button class="account-btn account-primary" id="registerBtn">Đăng ký</button></div>
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu"><i data-lucide="menu"></i></button>
 </header>
 
@@ -57,6 +58,8 @@
   </section>
 </section>
 
+<section id="login" class="page account-page"><div class="account-box"><span class="eyebrow">QIONGHANZIGO ACCOUNT</span><h1>Đăng nhập</h1><form id="loginForm"><label>Email<input type="email" id="loginEmail" required></label><label>Mật khẩu<input type="password" id="loginPassword" required></label><button class="btn btn-primary" type="submit">Đăng nhập</button></form><p id="loginMessage"></p><button class="switch-account" id="toRegister">Chưa có tài khoản? Đăng ký</button></div></section>
+<section id="register" class="page account-page"><div class="account-box"><span class="eyebrow">QIONGHANZIGO ACCOUNT</span><h1>Tạo tài khoản</h1><form id="registerForm"><label>Họ và tên<input id="registerName" required></label><label>Email<input type="email" id="registerEmail" required></label><label>Mật khẩu<input type="password" id="registerPassword" minlength="6" required></label><button class="btn btn-primary" type="submit">Tạo tài khoản</button></form><p id="registerMessage"></p><button class="switch-account" id="toLogin">Đã có tài khoản? Đăng nhập</button></div></section>
 <section id="learn" class="page">
   <div class="page-head"><span class="eyebrow">HSK 1</span><h1>Bài học</h1></div>
   <div class="lesson-layout"><aside class="progress-panel"><span>Tiến độ</span><strong>1 / 15</strong><div class="progress-bar"><i></i></div><small>Bài 01 đang mở</small></aside><div class="lesson-list" id="lessonList"></div></div>
@@ -103,6 +106,7 @@
   </div>
 </section>
 </main>
+<div id="lessonDetail" class="page lesson-detail"><div id="lessonDetailContent"></div></div>
 <footer><span>QIONGHANZIGO · 学中文</span><span>© 2026</span></footer>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="./app.js"></script>
