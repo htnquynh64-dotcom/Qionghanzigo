@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFACD" />
+  <meta name="description" content="Qionghanzigo — học tiếng Trung HSK 3.0 theo từng ngày." />
+  <title>Qionghanzigo — 学中文，每一天</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" data-route="home" aria-label="Qionghanzigo">
+      <span class="brand-mark">汉</span>
+      <span><strong>Qionghanzigo</strong><small>学中文 · 每一天</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#home" data-route="home">Trang chủ</a>
+      <a href="#learn" data-route="learn">Học tập</a>
+      <a href="#practice" data-route="practice">Ôn luyện</a>
+      <a href="#speak" data-route="speak">Trò chuyện</a>
+      <a href="#listen" data-route="listen">Luyện nghe</a>
+      <a href="#fill" data-route="fill">Điền từ</a>
+      <a href="#notes" data-route="notes" class="nav-note">Take Note</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">HSK 3.0 · HSK 1</span>
+          <h1>今天学什么？<br><em>Hôm nay mình học gì?</em></h1>
+          <p>Một góc học tiếng Trung nhẹ nhàng, rõ ràng và đủ nhỏ để bạn có thể bắt đầu ngay hôm nay.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#learn" data-route="learn">Bắt đầu học <span>→</span></a>
+            <a class="btn btn-ghost" href="#notes" data-route="notes">Mở Take Note</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="leaf leaf-a"></div><div class="leaf leaf-b"></div>
+          <div class="paper">
+            <span>你好</span><small>nǐ hǎo</small>
+          </div>
+          <div class="stamp">01<br><small>DAY</small></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">Lộ trình hôm nay</span><h2>Chỉ cần 20 phút.</h2></div>
+        <span class="date-pill" id="todayLabel"></span>
+      </div>
+      <div class="daily-grid">
+        <article class="daily-card featured"><span class="card-no">01</span><div><span class="tag">Bài 01</span><h3>AI小语，你好！</h3><p>Học từ mới · đọc câu · nghe phát âm</p></div><button class="round-arrow" data-route="learn">→</button></article>
+        <article class="daily-card"><span class="card-no">02</span><div><span class="tag">Ôn luyện</span><h3>5 từ vựng</h3><p>Nhớ lại trước khi học mới</p></div><button class="round-arrow" data-route="practice">→</button></article>
+        <article class="daily-card"><span class="card-no">03</span><div><span class="tag">Take Note</span><h3>Ghi lại một điều</h3><p>Điều hôm nay bạn chưa nhớ</p></div><button class="round-arrow" data-route="notes">→</button></article>
+      </div>
+
+      <div class="quote-card"><span>“</span><p>慢慢来，比较快。<br><small>Cứ từ từ, rồi sẽ nhanh.</small></p><span>”</span></div>
+    </section>
+
+    <section id="learn" class="page">
+      <div class="page-intro"><span class="eyebrow">Học tập</span><h1>Học theo từng bài</h1><p>Không cần học hết một lúc. Mỗi bài là một bước nhỏ.</p></div>
+      <div class="lesson-layout">
+        <aside class="lesson-sidebar"><span class="eyebrow">HSK 1</span><h3>15 bài học</h3><div class="progress-line"><i style="width:7%"></i></div><p>1 / 15 bài đã mở</p></aside>
+        <div class="lesson-list" id="lessonList"></div>
+      </div>
+    </section>
+
+    <section id="practice" class="page">
+      <div class="page-intro"><span class="eyebrow">Ôn luyện</span><h1>Minitest hôm nay</h1><p>Kiểm tra nhanh để biết mình còn nhớ gì.</p></div>
+      <div class="quiz-card">
+        <div class="quiz-meta"><span id="quizCount">Câu 1 / 3</span><span class="tag">HSK 1</span></div>
+        <div id="quizBody"></div>
+        <div class="quiz-actions"><button class="btn btn-primary" id="nextQuiz">Chọn đáp án</button><span id="quizResult"></span></div>
+      </div>
+    </section>
+
+    <section id="speak" class="page">
+      <div class="page-intro"><span class="eyebrow">Trò chuyện</span><h1>Nói một câu nhé.</h1><p>Luyện phản xạ bằng giọng nói của chính bạn. Bản prototype dùng tính năng có sẵn của trình duyệt.</p></div>
+      <div class="conversation">
+        <div class="chat-window" id="chatWindow">
+          <div class="bubble bot"><strong>小语</strong><p>你好！你叫什么名字？</p><button class="sound-btn" data-speak="你好！你叫什么名字？">🔊 Nghe</button></div>
+          <div class="bubble hint">Gợi ý: “我叫 + tên của bạn.”</div>
+        </div>
+        <div class="voice-controls"><button class="voice-btn" id="speakBtn">🎙 Bấm để nói</button><span id="speechStatus">Sẵn sàng luyện nói</span></div>
+      </div>
+    </section>
+
+    <section id="listen" class="page">
+      <div class="page-intro"><span class="eyebrow">Luyện nghe</span><h1>Nghe · nhìn · nhắc lại</h1><p>Nghe câu tiếng Trung rồi tự đọc lại. Tốc độ có thể điều chỉnh.</p></div>
+      <div class="listen-card">
+        <div class="listen-phrase"><span class="hanzi">我是中国人。</span><span class="pinyin">Wǒ shì Zhōngguó rén.</span></div>
+        <div class="audio-row"><button class="sound-btn large" data-speak="我是中国人。">▶ Phát âm</button><label>Tốc độ <input id="rate" type="range" min=".55" max="1.1" step=".05" value=".8"></label></div>
+      </div>
+    </section>
+
+    <section id="fill" class="page">
+      <div class="page-intro"><span class="eyebrow">Điền từ</span><h1>Điền từ vào chỗ trống</h1><p>Nhớ từ qua ngữ cảnh thay vì chỉ nhìn danh sách.</p></div>
+      <div class="fill-card">
+        <div class="fill-progress">01 · 03</div>
+        <h2>我 ___ 学生。</h2>
+        <p class="pinyin">Wǒ ___ xuéshēng.</p>
+        <div class="fill-options" id="fillOptions"><button>是</button><button>有</button><button>在</button></div>
+        <p id="fillResult" class="result-text"></p>
+      </div>
+    </section>
+
+    <section id="notes" class="page">
+      <div class="page-intro"><span class="eyebrow">Take Note</span><h1>Góc ghi chú của bạn</h1><p>Ghi lại từ mới, câu khó hoặc bất cứ điều gì bạn muốn nhớ. Dữ liệu prototype được lưu ngay trên trình duyệt.</p></div>
+      <div class="notes-layout">
+        <form class="note-form" id="noteForm">
+          <label>Tiêu đề<input id="noteTitle" placeholder="Ví dụ: Từ mình hay quên" required></label>
+          <label>Nội dung<textarea id="noteContent" rows="8" placeholder="今天……" required></textarea></label>
+          <button class="btn btn-primary" type="submit">＋ Lưu ghi chú</button>
+        </form>
+        <div class="notes-list" id="notesList"></div>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="page-intro"><span class="eyebrow">Qionghanzigo</span><h1>Một nơi để học tiếng Trung thật lâu.</h1><p>Qionghanzigo được xây theo hướng học từng chút một: dữ liệu có nguồn, bài học có cấu trúc, luyện tập đủ nhẹ để duy trì mỗi ngày.</p></div>
+      <div class="info-grid"><article><span>01</span><h3>Học có lộ trình</h3><p>Từ vựng, bài học, ngữ pháp và luyện tập được nối với nhau.</p></article><article><span>02</span><h3>Dữ liệu có kiểm chứng</h3><p>Nội dung HSK được đối chiếu với nguồn học liệu trước khi đưa vào hệ thống.</p></article><article><span>03</span><h3>AI là lớp hỗ trợ</h3><p>AI sẽ được bổ sung sau khi nền tảng dữ liệu và trải nghiệm học ổn định.</p></article></div>
+      <div class="policy-note"><strong>Chính sách & dữ liệu</strong><p>Qionghanzigo ưu tiên nội dung do dự án tự xây dựng và chỉ sử dụng dữ liệu bên ngoài theo giấy phép phù hợp. Không đăng tải nguyên văn giáo trình có bản quyền nếu chưa có quyền sử dụng.</p></div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Qionghanzigo</span><span>学中文，每一天。</span><a href="#about" data-route="about">Về Qionghanzigo</a></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
