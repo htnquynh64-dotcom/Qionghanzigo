@@ -16,7 +16,7 @@ function renderLessonDetail(no){
 }
 
 function addXP(amount,lessonNo){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"🐱",level:"HSK 1",xp:0};p.xp=(p.xp||0)+amount;const progress=getProgress(),u=currentUser();if(u){progress[u.email]=progress[u.email]||{};progress[u.email][lessonNo]={status:lessonNo&&amount===30?"completed":"learning",xp:p.xp,updatedAt:new Date().toISOString()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}setProfile(p);updateProfilePreview();showToast("+"+amount+" XP · Tiến độ đã lưu.")}
-function renderLessonModule(no,part){const l=lessons.find(x=>x[0]===no)||lessons[0],titles={overview:"Tổng quan",vocab:"Từ vựng",grammar:"Ngữ pháp",listen:"Luyện nghe",speak:"Luyện nói",test:"Mini test"},data={overview:["Bắt đầu bài học","Đi từng phần ngắn, hoàn thành từng bước để tích lũy XP.","Hôm nay hãy hoàn thành từ vựng trước, sau đó chuyển sang ngữ pháp và luyện tập.","Bắt đầu từ vựng","vocab"],vocab:["Từ vựng",l[3]+" · phần học riêng","Học từ mới, nghe phát âm và đánh dấu những từ bạn đã nhớ.","Hoàn thành phần từ vựng","grammar"],grammar:["Ngữ pháp","Cấu trúc trọng tâm của bài","Ôn công thức, cách dùng và ví dụ. Nội dung chi tiết sẽ được nối trực tiếp từ dữ liệu HSK đã kiểm chứng.","Hoàn thành ngữ pháp","listen"],listen:["Luyện nghe","Nghe câu ngắn theo bài","Nghe → chép lại → kiểm tra. Mỗi lượt hoàn thành sẽ được lưu vào tiến độ.","Hoàn thành luyện nghe","speak"],speak:["Luyện nói","Phản xạ bằng câu đã học","Nói theo mẫu và kiểm tra phản xạ. Phần nhận diện giọng nói sẽ dùng trình duyệt khi khả dụng.","Hoàn thành luyện nói","test"],test:["Mini test","Kiểm tra nhanh cuối bài","Hoàn thành mini test để nhận XP và mở bài tiếp theo.","Hoàn thành bài học",null]}[part]||null;$("#lessonDetailContent").innerHTML=`<div class="page-head"><span class="eyebrow">HSK 1 · BÀI ${l[0]} · ${titles[part]}</span><h1>${data[0]}</h1><p class="page-note">${data[1]}</p></div><div class="lesson-step"><div class="lesson-step-copy"><span class="section-label">BƯỚC ${part==="overview"?"00":({vocab:"01",grammar:"02",listen:"03",speak:"04",test:"05"}[part])}</span><p>${data[2]}</p></div><div class="lesson-step-actions"><button class="btn btn-primary" id="completeLessonStep">${data[3]} <i data-lucide="arrow-right"></i></button><a class="btn btn-secondary" href="#learn">Quay lại bài học</a></div></div><div class="lesson-mini-nav">${["overview","vocab","grammar","listen","speak","test"].map(k=>`<a class="${k===part?"active":""}" href="#lesson/${l[0]}/${k}">${titles[k]}</a>`).join("")}</div>`;if(window.lucide)lucide.createIcons();$("#completeLessonStep").onclick=()=>{if(part==="overview"){location.hash=`#lesson/${l[0]}/vocab`;return}addXP(part==="test"?30:10,l[0]);if(data[4])location.hash=`#lesson/${l[0]}/${data[4]}`;else{const next=lessons.find(x=>x[0]===String(Number(l[0])+1).padStart(2,"0"));location.hash=next?`#lesson/${next[0]}/overview`:"#home"}}}
+function renderLessonModule(no,part){const l=lessons.find(x=>x[0]===no)||lessons[0],titles={overview:"Tổng quan",vocab:"Từ vựng",grammar:"Ngữ pháp",listen:"Luyện nghe",speak:"Luyện nói",test:"Mini test"},data={overview:["Bắt đầu bài học","Đi từng phần ngắn, hoàn thành từng bước để tích lũy XP.","Hôm nay hãy hoàn thành từ vựng trước, sau đó chuyển sang ngữ pháp và luyện tập.","Bắt đầu từ vựng","vocab"],vocab:["Từ vựng",l[3]+" · phần học riêng","Học từ mới, nghe phát âm và đánh dấu những từ bạn đã nhớ.","Hoàn thành phần từ vựng","grammar"],grammar:["Ngữ pháp","Cấu trúc trọng tâm của bài","Ôn công thức, cách dùng và ví dụ. Nội dung chi tiết sẽ được nối trực tiếp từ dữ liệu HSK đã kiểm chứng.","Hoàn thành ngữ pháp","listen"],listen:["Luyện nghe","Nghe câu ngắn theo bài","Nghe → chép lại → kiểm tra. Mỗi lượt hoàn thành sẽ được lưu vào tiến độ.","Hoàn thành luyện nghe","speak"],speak:["Luyện nói","Phản xạ bằng câu đã học","Nói theo mẫu và kiểm tra phản xạ. Phần nhận diện giọng nói sẽ dùng trình duyệt khi khả dụng.","Hoàn thành luyện nói","test"],test:["Mini test","Kiểm tra nhanh cuối bài","Hoàn thành mini test để nhận XP và mở bài tiếp theo.","Hoàn thành bài học",null]}[part]||null;$("#lessonDetailContent").innerHTML=`<div class="page-head"><span class="eyebrow">HSK 1 · BÀI ${l[0]} · ${titles[part]}</span><h1>${data[0]}</h1><p class="page-note">${data[1]}</p></div><div class="lesson-step"><div class="lesson-step-copy"><span class="section-label">BƯỚC ${part==="overview"?"00":({vocab:"01",grammar:"02",listen:"03",speak:"04",test:"05"}[part])}</span><p>${data[2]}</p></div><div class="lesson-step-actions"><button class="btn btn-primary" id="completeLessonStep">${data[3]} <i data-lucide="arrow-right"></i></button><a class="btn btn-secondary" href="#learn">Quay lại bài học</a></div></div><div class="lesson-mini-nav">${["overview","vocab","grammar","listen","speak","test"].map(k=>`<a class="${k===part?"active":""}" href="#lesson/${l[0]}/${k}">${titles[k]}</a>`).join("")}</div>`;if(window.lucide)lucide.createIcons();$("#completeLessonStep").onclick=()=>{if(part==="overview"){location.hash=`lesson/${l[0]}/vocab`;return}addXP(part==="test"?30:10,l[0]);if(data[4])location.hash=`lesson/${l[0]}/${data[4]}`;else{const next=lessons.find(x=>x[0]===String(Number(l[0])+1).padStart(2,"0"));location.hash=next?`lesson/${next[0]}/overview`:"home"}}}
 function renderStudy(){
  const c=$("#practiceContext");let title,desc;
  if(selectedSource==="lesson"){title="Bài 01 · AI小语，你好！";desc="12 từ mới · HSK 1"}
@@ -50,14 +50,7 @@ function route(){
   const raw=(location.hash||"#home").slice(1);
   const parts=raw.split("/").filter(Boolean);
   const name=parts[0]||"home";
-  const protectedRoutes=["learn","study","practice","notes","profile","lesson"];
   const u=currentUser();
-
-  if(protectedRoutes.includes(name) && !u){
-    const next=encodeURIComponent(location.hash||"#home");
-    location.href="./login.html?next="+next;
-    return;
-  }
 
   $("main .page").forEach(p=>p.classList.remove("active"));
   const detail=$("#lessonDetail");
@@ -144,7 +137,13 @@ function updateAccountUI(){
 let selectedAvatar="🐱",selectedLevel="HSK 1";
 function renderProfile(){
  const p=getProfile(),u=currentUser();
- if(!u)return;
+ if(!u){
+   selectedAvatar="🐱"; selectedLevel="HSK 1";
+   if($("#profileDisplayName")) $("#profileDisplayName").value="";
+   if($("#profileMessage")) $("#profileMessage").innerHTML='Bạn cần <a href="./login.html?next=%23profile">đăng nhập</a> hoặc <a href="./register.html">đăng ký</a> để lưu hồ sơ.';
+   updateProfilePreview();
+   return;
+ }
  selectedAvatar=p?.avatar||"🐱"; selectedLevel=p?.level||"HSK 1";
  $("#profileDisplayName").value=p?.displayName||u.name||"";
  $(".avatar-choices button").forEach(b=>b.classList.toggle("selected",b.dataset.avatar===selectedAvatar));
