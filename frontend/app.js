@@ -1,7 +1,7 @@
 const lessons=[["01","AI小语，你好！","Chào bạn!","12 từ mới"],["02","我叫李文","Tôi tên là Lý Văn","15 từ mới"],["03","我是中国人","Tôi là người Trung Quốc","22 từ mới"],["04","我有两个孩子","Tôi có hai người con","21 từ mới"],["05","今天我休息","Hôm nay tôi nghỉ","—"],["06","你的手机号是多少？","Số điện thoại của bạn là bao nhiêu?","—"],["07","我晚上六点半下班","Tôi tan làm lúc 6:30 tối","—"],["08","我爸爸也在医院工作","Bố tôi cũng làm việc ở bệnh viện","—"],["09","我明天上午在学校学习","Sáng mai tôi học ở trường","—"],["10","这儿的苹果真便宜！","Táo ở đây thật rẻ!","—"],["11","我读大学呢","Tôi đang học đại học","—"],["12","昨天下雪了","Hôm qua tuyết rơi","—"],["13","请给我一杯茶","Cho tôi một cốc trà","—"],["14","我看了一个电影","Tôi đã xem một bộ phim","—"],["15","大兴机场见！","Hẹn gặp ở sân bay Đại Hưng!","—"]];
 const topics={daily:{name:"Chào hỏi & làm quen",type:"Giao tiếp"},school:{name:"Trường học",type:"Đời sống"},time:{name:"Thời gian & lịch trình",type:"Hằng ngày"},food:{name:"Đồ ăn & gọi món",type:"Ăn uống"}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const valid=["home","learn","study","practice","notes"];
+const valid=["home","learn","study","practice","notes","login","register","lesson"];
 let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
 const speak=text=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.85;window.speechSynthesis.speak(u)};
 function route(){
@@ -12,8 +12,16 @@ function route(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderLessons(){
- $("#lessonList").innerHTML=lessons.map((l,i)=>`<a class="lesson-row ${i===0?"current":""}" href="#study" data-route="study"><span class="lesson-index">${l[0]}</span><div><b>${l[1]}</b><small>${l[2]} · ${l[3]}</small></div><i data-lucide="arrow-up-right"></i></a>`).join("");
+ $("#lessonList").innerHTML=lessons.map((l,i)=>`<a class="lesson-row ${i===0?"current":""}" href="#lesson-${l[0]}" data-lesson="${l[0]}"><span class="lesson-index">${l[0]}</span><div><b>${l[1]}</b><small>${l[2]} · ${l[3]}</small></div><i data-lucide="arrow-up-right"></i></a>`).join("");
+ $("[data-lesson]").forEach(a=>a.onclick=e=>{e.preventDefault();renderLessonDetail(a.dataset.lesson);location.hash="lesson";});
 }
+function renderLessonDetail(no){
+ const l=lessons.find(x=>x[0]===no)||lessons[0];
+ $("#lessonDetailContent").innerHTML=`<div class="page-head"><span class="eyebrow">HSK 1 · BÀI ${l[0]}</span><h1>${l[1]}</h1></div><div class="lesson-detail-grid"><aside><span class="section-label">Bài học</span><strong>${l[3]}</strong><button class="btn btn-primary" id="startLesson">Bắt đầu bài</button></aside><div class="lesson-overview"><div class="lesson-module"><span>01</span><h2>Từ vựng</h2><p>Từ mới và ví dụ theo bài.</p><a href="#study" data-route="study">Học từ vựng <i data-lucide="arrow-up-right"></i></a></div><div class="lesson-module"><span>02</span><h2>Ngữ pháp</h2><p>Cấu trúc và cách dùng.</p><a href="#study" data-route="study">Học ngữ pháp <i data-lucide="arrow-up-right"></i></a></div><div class="lesson-module"><span>03</span><h2>Nghe</h2><p>Nghe và nhận diện câu.</p><a href="#study" data-route="study">Luyện nghe <i data-lucide="arrow-up-right"></i></a></div><div class="lesson-module"><span>04</span><h2>Nói</h2><p>Phản xạ bằng ngôn ngữ đã học.</p><a href="#study" data-route="study">Luyện nói <i data-lucide="arrow-up-right"></i></a></div></div></div>`;
+ if(window.lucide)lucide.createIcons();
+ $("#startLesson").onclick=()=>location.hash="study";
+}
+
 function renderStudy(){
  const c=$("#practiceContext");let title,desc;
  if(selectedSource==="lesson"){title="Bài 01 · AI小语，你好！";desc="12 từ mới · HSK 1"}
@@ -49,4 +57,10 @@ $("#nextQuiz").onclick=()=>{if(!qa){$("#quizResult").textContent="Chọn một �
 $$("[data-note-tab]").forEach(b=>b.onclick=()=>{noteTab=b.dataset.noteTab;$$("[data-note-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#vocabForm").classList.toggle("hidden",noteTab!=="vocab");$("#grammarForm").classList.toggle("hidden",noteTab!=="grammar");renderNotes()});
 $("#vocabForm").onsubmit=e=>{e.preventDefault();const x=load(VK);x.unshift({word:$("#vocabWord").value.trim(),pinyin:$("#vocabPinyin").value.trim(),meaning:$("#vocabMeaning").value.trim(),example:$("#vocabExample").value.trim(),usage:$("#vocabUsage").value.trim(),radical:$("#vocabRadical").value.trim()});save(VK,x);e.target.reset();renderNotes()};
 $("#grammarForm").onsubmit=e=>{e.preventDefault();const x=load(GK);x.unshift({title:$("#grammarTitle").value.trim(),pinyin:$("#grammarPinyin").value.trim(),chinese:$("#grammarChinese").value.trim(),meaning:$("#grammarMeaning").value.trim(),usage:$("#grammarUsage").value.trim(),example:$("#grammarExample").value.trim()});save(GK,x);e.target.reset();renderNotes()};
+const AUTH_KEY="qionghanzigo_accounts_v1";
+const authLoad=()=>JSON.parse(localStorage.getItem(AUTH_KEY)||"[]");
+$("#loginBtn").onclick=()=>location.hash="login";$("#registerBtn").onclick=()=>location.hash="register";
+$("#toRegister").onclick=()=>location.hash="register";$("#toLogin").onclick=()=>location.hash="login";
+$("#registerForm").onsubmit=e=>{e.preventDefault();const a=authLoad(),email=$("#registerEmail").value.trim().toLowerCase();if(a.some(x=>x.email===email)){ $("#registerMessage").textContent="Email đã được đăng ký.";return}a.push({name:$("#registerName").value.trim(),email,password:$("#registerPassword").value});localStorage.setItem(AUTH_KEY,JSON.stringify(a));$("#registerMessage").textContent="Tạo tài khoản thành công.";setTimeout(()=>location.hash="login",500)};
+$("#loginForm").onsubmit=e=>{e.preventDefault();const a=authLoad(),email=$("#loginEmail").value.trim().toLowerCase(),p=$("#loginPassword").value;const u=a.find(x=>x.email===email&&x.password===p);$("#loginMessage").textContent=u?`Xin chào, ${u.name}.`:"Email hoặc mật khẩu chưa đúng."};
 renderLessons();renderQuiz();renderNotes();renderStudy();route();if(window.lucide)lucide.createIcons();
