@@ -166,7 +166,7 @@ function updateProfilePreview(){
  xpEl.textContent=xp+" XP";rankEl.textContent="Level "+level;bar.style.width=inside+"%";
 }
 $$(".avatar-choices button").forEach(b=>b.onclick=()=>{selectedAvatar=b.dataset.avatar;$$(".avatar-choices button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()});
-$$(".level-choice button").forEach(b=>{if(!b.disabled)b.onclick=()=>{selectedLevel=b.dataset.level;$$(".level-choice button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()}});
+$(".level-choice button").forEach(b=>{b.onclick=()=>{if(b.dataset.level!=="HSK 1"){showToast("HSK 2 và HSK 3 đang được hoàn thiện.","error");return}selectedLevel=b.dataset.level;$(".level-choice button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()}});
 if($("#profileDisplayName"))$("#profileDisplayName").oninput=updateProfilePreview;
 if($("#profileForm"))$("#profileForm").onsubmit=e=>{e.preventDefault();const u=currentUser();if(!u)return;const old=getProfile()||{};setProfile({displayName:$("#profileDisplayName").value.trim(),avatar:selectedAvatar,level:selectedLevel,xp:old.xp||0,createdAt:old.createdAt||new Date().toISOString()});const a=authLoad(),i=a.findIndex(x=>x.email===u.email);if(i>=0){a[i].name=$("#profileDisplayName").value.trim();localStorage.setItem(AUTH_KEY,JSON.stringify(a));setSession(a[i])}updateAccountUI();showToast("Hồ sơ đã được lưu.");location.hash="profile"};
 
