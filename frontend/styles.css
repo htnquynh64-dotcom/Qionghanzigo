@@ -443,3 +443,72 @@ input:focus,textarea:focus,select:focus{border-color:#8D4900;box-shadow:0 0 0 3p
 .profile-achievements{border-top-color:#E0CE79}
 .skill-grid i{background:#F0E3A0}
 .skill-grid i em{background:#8D4900}
+
+/* Qionghanzigo — new visual direction: warm tulip garden + refined editorial typography */
+:root{
+  --bg:#FFF8D9;
+  --paper:#FFFDEB;
+  --paper-2:#FAF3C7;
+  --ink:#532800;
+  --muted:#74502F;
+  --line:#E5D38B;
+  --accent:#8D4900;
+  --accent-soft:#F3E7A6;
+  --dark:#532800;
+  --gold:#B8862F;
+  --tulip:#C58A16;
+}
+body{
+  font-family:"Cormorant Garamond","Be Vietnam Pro",sans-serif;
+  font-size:15px;
+  background:radial-gradient(circle at 18% 12%,rgba(255,255,224,.95),transparent 30%),var(--bg);
+}
+.brand{gap:11px}
+.brand-mark{position:relative;width:30px;height:32px;display:inline-block}
+.brand-stem{position:absolute;left:14px;top:10px;width:2px;height:21px;background:#668044;transform:rotate(2deg)}
+.brand-petal{position:absolute;display:block;background:linear-gradient(145deg,#E0A72B,#9D5A00);border-radius:75% 75% 45% 45%;transform-origin:bottom center}
+.brand-petal.p1{width:10px;height:19px;left:9px;top:0;transform:rotate(-18deg)}
+.brand-petal.p2{width:10px;height:21px;left:13px;top:-2px}
+.brand-petal.p3{width:10px;height:19px;left:17px;top:0;transform:rotate(18deg)}
+.brand-name{font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.18em;color:var(--ink)}
+.main-nav a{font-family:"Be Vietnam Pro",sans-serif;font-size:11px;letter-spacing:.01em}
+.hero{min-height:700px;grid-template-columns:.78fr 1.22fr;gap:70px}
+.hero h1{font-family:"Noto Serif SC","Cormorant Garamond",serif;font-size:clamp(70px,8vw,118px);letter-spacing:-.06em}
+.hero-lead{font-family:"Cormorant Garamond","Be Vietnam Pro",serif;font-size:20px;line-height:1.35;color:#6E4B2B}
+.hero-visual{
+  height:600px;
+  border:1px solid #D8BF77;
+  border-radius:2px;
+  background:#E8C96A;
+  box-shadow:18px 20px 0 rgba(141,73,0,.08);
+}
+.hero-visual:before{display:none}
+.tulip-painting{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#F9D987 0%,#F7D67B 27%,#D9B85D 45%,#73824B 65%,#465B36 100%)}
+.tulip-painting:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 18%,rgba(255,252,218,.9),transparent 22%),linear-gradient(180deg,rgba(255,239,176,.25),transparent 45%);mix-blend-mode:screen}
+.painting-sun{position:absolute;width:150px;height:150px;border-radius:50%;left:12%;top:10%;background:radial-gradient(circle,#FFF5B8 0,#FFE69A 34%,rgba(255,230,154,.2) 70%,transparent 72%);filter:blur(1px)}
+.painting-haze{position:absolute;left:-5%;right:-5%;top:34%;height:34%;background:linear-gradient(180deg,rgba(255,238,177,.5),rgba(218,193,114,.05));filter:blur(8px)}
+.painting-lake{position:absolute;left:0;right:0;top:43%;height:24%;background:repeating-linear-gradient(180deg,rgba(248,226,156,.65) 0 3px,rgba(120,122,72,.12) 4px 8px);opacity:.8;transform:perspective(500px) rotateX(4deg)}
+.painting-bridge{position:absolute;width:36%;height:12%;left:8%;top:47%;border:3px solid rgba(79,65,39,.58);border-bottom:0;border-radius:60% 60% 0 0;box-shadow:0 13px 0 -9px rgba(79,65,39,.52)}
+.painting-pavilion{position:absolute;right:7%;top:18%;width:23%;height:24%;filter:drop-shadow(0 8px 5px rgba(49,42,22,.2))}
+.painting-pavilion:before{content:"";position:absolute;left:8%;right:8%;top:14%;height:16%;background:#5D4324;transform:skewX(-22deg);border-radius:50% 50% 0 0}
+.painting-pavilion span,.painting-pavilion b,.painting-pavilion em{position:absolute;bottom:0;width:7%;height:63%;background:#66451F;display:block}
+.painting-pavilion span{left:16%}.painting-pavilion b{left:47%}.painting-pavilion em{right:16%}
+.tulip{position:absolute;bottom:8%;width:8px;height:30%;background:linear-gradient(90deg,#456335,#77904A);transform-origin:bottom;border-radius:8px}
+.tulip:before{content:"";position:absolute;left:50%;top:-16px;width:42px;height:38px;background:linear-gradient(145deg,#F8D15A,#C78510);border-radius:55% 55% 45% 45%;transform:translateX(-50%);box-shadow:inset 8px -2px 0 rgba(255,234,140,.5)}
+.tulip:after{content:"";position:absolute;left:-13px;bottom:4px;width:25px;height:9px;background:#6E873D;border-radius:100% 0 100% 0;transform:rotate(-24deg)}
+.t01{left:5%;height:30%;transform:rotate(-7deg)}.t02{left:13%;height:45%;transform:rotate(5deg)}.t03{left:20%;height:24%;transform:rotate(-4deg)}.t04{left:28%;height:52%;transform:rotate(6deg)}.t05{left:36%;height:34%;transform:rotate(-8deg)}.t06{left:43%;height:47%;transform:rotate(5deg)}.t07{left:51%;height:29%;transform:rotate(-5deg)}.t08{left:58%;height:54%;transform:rotate(6deg)}.t09{left:65%;height:38%;transform:rotate(-7deg)}.t10{left:72%;height:49%;transform:rotate(4deg)}.t11{left:79%;height:32%;transform:rotate(-6deg)}.t12{left:87%;height:45%;transform:rotate(6deg)}.t13{left:24%;height:38%;transform:scale(.72)}.t14{left:47%;height:42%;transform:scale(.68)}.t15{left:69%;height:36%;transform:scale(.72)}.t16{left:92%;height:30%;transform:scale(.65)}
+.painting-caption{position:absolute;left:24px;bottom:21px;color:#FFFBE5;z-index:5;text-shadow:0 2px 8px rgba(53,43,19,.4);letter-spacing:.12em}
+.painting-caption b{display:block;font:600 12px "Cormorant Garamond",serif}.painting-caption small{font:500 8px "Be Vietnam Pro",sans-serif;letter-spacing:.18em}
+.hero-visual>span{z-index:5;color:#FFFBE5}
+.hero-visual:after{inset:14px;border-color:rgba(255,249,220,.7)}
+.editorial-section{margin-top:82px}
+.section-label,.eyebrow{font-family:"Be Vietnam Pro",sans-serif;color:var(--accent)}
+.page-head h1,.lesson-hero-head h1,.lesson-module-head h1{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-weight:600;letter-spacing:-.025em}
+.page-head h1{font-size:clamp(52px,5vw,72px)}
+.study-feature h2,.lesson-module h2,.practice-context h2,.session-top h2,.quiz-card h2,.note-head h3{font-family:"Cormorant Garamond","Noto Serif SC",serif}
+.study-feature h2{font-size:34px}
+.page{padding-top:88px}
+.lesson-layout{grid-template-columns:240px minmax(0,1fr);gap:70px}
+.lesson-row{min-height:86px}
+.lesson-row b{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:20px}
+.lesson-row small{font-family:"Be Vietnam Pro",sans-serif}
