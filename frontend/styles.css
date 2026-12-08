@@ -397,3 +397,49 @@ footer{max-width:1320px;padding:30px 38px}
 .skill-grid i{grid-column:1/-1;display:block;height:4px;background:var(--accent-soft);overflow:hidden}
 .skill-grid i em{display:block;width:0;height:100%;background:var(--gold);transition:width .35s ease}
 @media(max-width:700px){.skill-grid{grid-template-columns:1fr}.achievement-vocab{gap:.5rem;flex-direction:column}}
+
+
+/* Qionghanzigo warm yellow + deep coffee palette */
+:root{
+  --bg:#FFFACD;
+  --paper:#FFFFE0;
+  --paper-2:#FAFAD2;
+  --ink:#532800;
+  --muted:#6E3700;
+  --line:#E6D58A;
+  --accent:#8D4900;
+  --accent-soft:#F4E8A8;
+  --dark:#532800;
+  --gold:#B8862F;
+  --tulip:#8D4900;
+}
+body{background:var(--bg);color:var(--ink)}
+.site-header,.site-footer{background:var(--paper)}
+.site-header{border-bottom-color:var(--line)}
+.site-footer{border-top-color:var(--line)}
+.page,.hero,.panel,.lesson-detail,.lesson-step,.note-entry,.guide-note,.auth-card,.profile-card,.practice-panel,.quiz-panel{
+  background:var(--paper);
+  border-color:var(--line);
+}
+.btn-primary,.account-primary{background:#6E3700;color:#FFFFE0;border-color:#6E3700}
+.btn-primary:hover,.account-primary:hover{background:#532800;border-color:#532800}
+.btn-secondary{background:#FAFAD2;color:#6E3700;border-color:#D8C36A}
+.btn-secondary:hover{background:#FFFACD;border-color:#8D4900}
+a{color:#6E3700}
+.nav-link:hover,.nav-link.active{color:#8D4900}
+.progress-bar,.xp-bar{background:#F0E3A0}
+.progress-bar i,.xp-bar i{background:#8D4900}
+.section-label,.eyebrow{color:#8D4900}
+.lesson-row:hover,.lesson-row.current{background:#FAFAD2;border-color:#D8C36A}
+.lesson-module,.topic-select button,.mode-item,.practice-source,.answer-grid button,.quiz-options button{
+  background:#FAFAD2;border-color:#E0CE79;color:#532800;
+}
+.lesson-module:hover,.topic-select button:hover,.mode-item:hover,.practice-source:hover,.answer-grid button:hover,.quiz-options button:hover{
+  background:#FFFACD;border-color:#8D4900;
+}
+input,textarea,select{background:#FFFFE0;color:#532800;border-color:#D8C36A}
+input:focus,textarea:focus,select:focus{border-color:#8D4900;box-shadow:0 0 0 3px rgba(141,73,0,.10)}
+.audio-btn,.voice-btn{background:#FAFAD2;color:#6E3700;border-color:#D8C36A}
+.profile-achievements{border-top-color:#E0CE79}
+.skill-grid i{background:#F0E3A0}
+.skill-grid i em{background:#8D4900}
