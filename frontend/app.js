@@ -121,6 +121,12 @@ function renderHomeDashboard(){
  if(doneEl)doneEl.textContent=done+" / 15";
  if(pctEl)pctEl.textContent=pct+"%";
  if(bar)bar.style.width=pct+"%";
+ const todayText=$("#todayLessonProgressText"),todayBar=$("#todayLessonProgressBar");
+ if(todayText)todayText.textContent=done>0?"Đã học":"0%";
+ if(todayBar)todayBar.style.width=done>0?"100%":"0%";
+ const learnCount=$("#learnProgressCount"),learnBar=$("#learnProgressBar");
+ if(learnCount)learnCount.textContent=done+" / 15";
+ if(learnBar)learnBar.style.width=pct+"%";
 }
 function showToast(message,type="success"){const old=$("#qToast");if(old)old.remove();const t=document.createElement("div");t.id="qToast";t.className="q-toast "+type;t.innerHTML="<i data-lucide=\""+(type==="error"?"circle-alert":"check")+""></i><span>"+esc(message)+"</span>";document.body.appendChild(t);if(window.lucide)lucide.createIcons();setTimeout(()=>t.classList.add("show"),20);setTimeout(()=>t.remove(),2600)}
 function updateAccountUI(){
