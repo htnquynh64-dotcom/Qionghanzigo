@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qionghanzigo — Đăng nhập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head><body class="auth-body">
+<div class="auth-page">
+  <a class="auth-brand" href="./index.html"><span class="brand-mark">汉</span><span>QIONGHANZIGO</span></a>
+  <main class="auth-card">
+    <div class="auth-ornament">✦</div><span class="eyebrow">QIONGHANZIGO · ACCOUNT</span>
+    <h1>Chào mừng<br>trở lại.</h1><p class="auth-lead">Tiếp tục hành trình học tiếng Trung của bạn.</p>
+    <form id="loginForm" class="auth-form">
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary" type="submit">Đăng nhập <span>→</span></button>
+      <p id="message" class="auth-message"></p>
+    </form>
+    <div class="auth-switch">Chưa có tài khoản? <a href="./register.html">Tạo tài khoản</a></div>
+  </main>
+  <p class="auth-foot">HSK 3.0 · Hiện đang hoàn thiện HSK 1</p>
+</div>
+<script>
+const AUTH_KEY="qionghanzigo_accounts_v1",SESSION_KEY="qionghanzigo_session_v1";
+const load=()=>JSON.parse(localStorage.getItem(AUTH_KEY)||"[]");
+const next=new URLSearchParams(location.search).get("next");
+document.querySelector("#loginForm").onsubmit=e=>{
+ e.preventDefault();
+ const email=document.querySelector("#email").value.trim().toLowerCase(),password=document.querySelector("#password").value;
+ const u=load().find(x=>x.email===email&&x.password===password);
+ const m=document.querySelector("#message");
+ if(!u){m.textContent="Email hoặc mật khẩu chưa đúng.";return}
+ localStorage.setItem(SESSION_KEY,JSON.stringify({email:u.email,name:u.name}));
+ location.href="./index.html"+(next||"#home");
+};
+</script></body></html>
