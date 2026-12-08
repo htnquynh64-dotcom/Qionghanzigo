@@ -1,7 +1,7 @@
 const lessons=[["01","AI小语，你好！","Chào bạn!","12 từ mới"],["02","我叫李文","Tôi tên là Lý Văn","15 từ mới"],["03","我是中国人","Tôi là người Trung Quốc","22 từ mới"],["04","我有两个孩子","Tôi có hai người con","21 từ mới"],["05","今天我休息","Hôm nay tôi nghỉ","—"],["06","你的手机号是多少？","Số điện thoại của bạn là bao nhiêu?","—"],["07","我晚上六点半下班","Tôi tan làm lúc 6:30 tối","—"],["08","我爸爸也在医院工作","Bố tôi cũng làm việc ở bệnh viện","—"],["09","我明天上午在学校学习","Sáng mai tôi học ở trường","—"],["10","这儿的苹果真便宜！","Táo ở đây thật rẻ!","—"],["11","我读大学呢","Tôi đang học đại học","—"],["12","昨天下雪了","Hôm qua tuyết rơi","—"],["13","请给我一杯茶","Cho tôi một cốc trà","—"],["14","我看了一个电影","Tôi đã xem một bộ phim","—"],["15","大兴机场见！","Hẹn gặp ở sân bay Đại Hưng!","—"]];
 const topics={daily:{name:"Chào hỏi & làm quen",type:"Giao tiếp"},school:{name:"Trường học",type:"Đời sống"},time:{name:"Thời gian & lịch trình",type:"Hằng ngày"},food:{name:"Đồ ăn & gọi món",type:"Ăn uống"}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const valid=["home","learn","study","practice","notes","login","register","profile","lesson"];
+const valid=["home","learn","study","practice","notes","guide","profile","lesson"];
 let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
 const speak=text=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.85;window.speechSynthesis.speak(u)};
 function renderLessons(){
