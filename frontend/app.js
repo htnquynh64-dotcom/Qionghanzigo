@@ -1,50 +1,52 @@
 const lessons=[["01","AI小语，你好！","Chào bạn!","12 từ mới"],["02","我叫李文","Tôi tên là Lý Văn","15 từ mới"],["03","我是中国人","Tôi là người Trung Quốc","22 từ mới"],["04","我有两个孩子","Tôi có hai người con","21 từ mới"],["05","今天我休息","Hôm nay tôi nghỉ","—"],["06","你的手机号是多少？","Số điện thoại của bạn là bao nhiêu?","—"],["07","我晚上六点半下班","Tôi tan làm lúc 6:30 tối","—"],["08","我爸爸也在医院工作","Bố tôi cũng làm việc ở bệnh viện","—"],["09","我明天上午在学校学习","Sáng mai tôi học ở trường","—"],["10","这儿的苹果真便宜！","Táo ở đây thật rẻ!","—"],["11","我读大学呢","Tôi đang học đại học","—"],["12","昨天下雪了","Hôm qua tuyết rơi","—"],["13","请给我一杯茶","Cho tôi một cốc trà","—"],["14","我看了一个电影","Tôi đã xem một bộ phim","—"],["15","大兴机场见！","Hẹn gặp ở sân bay Đại Hưng!","—"]];
-const topics={daily:{name:"Chào hỏi & làm quen",type:"GIAO TIẾP"},school:{name:"Trường học",type:"ĐỜI SỐNG"},time:{name:"Thời gian & lịch trình",type:"HẰNG NGÀY"},food:{name:"Đồ ăn & gọi món",type:"ĂN UỐNG"}};
+const topics={daily:{name:"Chào hỏi & làm quen",type:"Giao tiếp"},school:{name:"Trường học",type:"Đời sống"},time:{name:"Thời gian & lịch trình",type:"Hằng ngày"},food:{name:"Đồ ăn & gọi món",type:"Ăn uống"}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const valid=["home","learn","study","practice","notes","about"];let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
+const valid=["home","learn","study","practice","notes"];
+let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
+const speak=text=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.85;window.speechSynthesis.speak(u)};
+function route(){
+ const id=(location.hash||"#home").slice(1);const target=valid.includes(id)?id:"home";
+ $$(".page").forEach(p=>p.classList.toggle("active",p.id===target));
+ $$("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===target));
+ $("#mainNav").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderLessons(){
+ $("#lessonList").innerHTML=lessons.map((l,i)=>`<a class="lesson-row ${i===0?"current":""}" href="#study" data-route="study"><span class="lesson-index">${l[0]}</span><div><b>${l[1]}</b><small>${l[2]} · ${l[3]}</small></div><i data-lucide="arrow-up-right"></i></a>`).join("");
+}
 function renderStudy(){
-  const context=$("#practiceContext");
-  let label=selectedSource==="lesson"?"ĐANG HỌC":selectedSource==="topic"?"CHỦ ĐỀ":"ÔN TỪ ĐÃ HỌC";
-  let title=selectedSource==="lesson"?"Bài 01 · AI小语，你好！":selectedSource==="topic"?topics[selectedTopic].name:"Tất cả từ đã học";
-  let desc=selectedSource==="lesson"?"12 từ mới · nội dung đã học trong bài":selectedSource==="topic"?"Chỉ dùng những từ đã được mở khóa trong chủ đề.":"Ưu tiên những từ chưa nhớ chắc hoặc cần ôn lại.";
-  context.innerHTML="<span class=\"context-label\">"+label+"</span><div><strong>"+(selectedSource==="lesson"?"HSK 1":"Qionghanzigo")+"</strong><h3>"+title+"</h3><p>"+desc+"</p></div>";
-  if(selectedSource==="topic"){context.innerHTML+="<div class=\"topic-pills\">"+Object.entries(topics).map(([k,v])=>"<button class=\""+(k===selectedTopic?"active":"")+" \" data-tpick=\""+k+"\">"+v.name+"</button>").join("")+"</div>";}
-  $$("[data-tpick]").forEach(x=>x.onclick=()=>{selectedTopic=x.dataset.tpick;renderStudy()});
-  $$("[data-source]").forEach(x=>{x.classList.toggle("active",x.dataset.source===selectedSource);x.onclick=()=>{selectedSource=x.dataset.source;renderStudy()}});
-  $$("[data-mode]").forEach(x=>{x.classList.toggle("active",x.dataset.mode===selectedMode);x.onclick=()=>{selectedMode=x.dataset.mode;renderStudy()}});
-  const p=$("#studyPanel");
-  if(selectedMode==="vocab")p.innerHTML="<div class=\"session-top\"><div><span class=\"session-kicker\">LUYỆN 01 · TỪ VỰNG</span><h2>你好</h2><p>nǐ hǎo · xin chào</p></div><button class=\"audio-circle\" id=\"vocabAudio\">🔊</button></div><div class=\"session-example\"><span>Ví dụ</span><strong>你好！我叫李文。</strong><small>Xin chào! Tôi tên là Lý Văn.</small></div><div class=\"session-actions\"><button class=\"btn btn-primary\" id=\"knowBtn\">Tôi nhớ</button><button class=\"btn btn-light\" id=\"reviewBtn\">Cần ôn lại</button><span id=\"sessionResult\"></span></div>";
-  if(selectedMode==="listen")p.innerHTML="<div class=\"session-top\"><div><span class=\"session-kicker\">LUYỆN 02 · NGHE & CHÉP</span><h2>Nghe một câu</h2><p>Nghe 2 lần nếu cần, sau đó tự viết lại.</p></div><button class=\"audio-circle\" id=\"playBtn\">▶</button></div><input class=\"study-input\" id=\"listenAnswer\" placeholder=\"Viết câu tiếng Trung bạn nghe được...\"><div class=\"session-actions\"><button class=\"btn btn-primary\" id=\"checkListen\">Kiểm tra</button><span id=\"listenResult\"></span></div>";
-  if(selectedMode==="fill")p.innerHTML="<div class=\"session-top\"><div><span class=\"session-kicker\">LUYỆN 03 · ĐIỀN VÀO CÂU</span><h2>我 ___ 中国人。</h2><p>Chọn từ đã học phù hợp với ngữ cảnh.</p></div></div><div class=\"answer-grid\"><button data-fill=\"是\">是</button><button data-fill=\"有\">有</button><button data-fill=\"在\">在</button></div><div class=\"session-result\" id=\"fillResult\"></div>";
-  if(selectedMode==="speak")p.innerHTML="<div class=\"session-top\"><div><span class=\"session-kicker\">LUYỆN 04 · NÓI THEO TÌNH HUỐNG</span><h2>你叫什么名字？</h2><p>Trả lời bằng một câu hoàn chỉnh dùng từ của Bài 01.</p></div><button class=\"voice-btn\" id=\"speakBtn\">🎙 Bấm để nói</button></div><div class=\"speak-tip\">Gợi ý: <strong>我叫 + tên.</strong></div><div class=\"session-result\" id=\"panelResult\"></div>";
-  if($("#vocabAudio"))$("#vocabAudio").onclick=()=>speak("你好。");
-  if($("#knowBtn"))$("#knowBtn").onclick=()=>$("#sessionResult").textContent="✓ Đã ghi nhận. Từ này sẽ giảm tần suất ôn.";
-  if($("#reviewBtn"))$("#reviewBtn").onclick=()=>$("#sessionResult").textContent="↻ Đã đánh dấu cần ôn lại.";
-  if($("#playBtn"))$("#playBtn").onclick=()=>speak("我是中国人。");
-  if($("#checkListen"))$("#checkListen").onclick=()=>$("#listenResult").textContent=$("#listenAnswer").value.trim()==="我是中国人。"?"✓ Chính xác.":"→ Chưa khớp. Nghe lại và thử lần nữa.";
-  $$("[data-fill]").forEach(x=>x.onclick=()=>$("#fillResult").textContent=x.dataset.fill==="是"?"✓ Đúng.":"→ Chưa đúng. Hãy nhìn lại cấu trúc câu.");
-  if($("#speakBtn"))$("#speakBtn").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("#panelResult").textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";return}const r=new R();r.lang="zh-CN";r.interimResults=false;r.onresult=e=>$("#panelResult").textContent="Bạn nói: "+e.results[0][0].transcript;r.onerror=()=>$("#panelResult").textContent="Chưa nghe rõ. Thử lại nhé.";r.start();$("#panelResult").textContent="Đang nghe…"};
+ const c=$("#practiceContext");let title,desc;
+ if(selectedSource==="lesson"){title="Bài 01 · AI小语，你好！";desc="12 từ mới · HSK 1"}
+ if(selectedSource==="topic"){title=topics[selectedTopic].name;desc=topics[selectedTopic].type}
+ if(selectedSource==="learned"){title="Từ đã học";desc="Ôn lại những từ đã gặp"}
+ c.innerHTML=`<span class="section-label">${selectedSource==="lesson"?"Bài học":selectedSource==="topic"?"Chủ đề":"Ôn tập"}</span><h2>${title}</h2><p>${desc}</p>`;
+ if(selectedSource==="topic")c.innerHTML+=`<div class="topic-select">${Object.entries(topics).map(([k,v])=>`<button class="${k===selectedTopic?"active":""}" data-tpick="${k}">${v.name}</button>`).join("")}</div>`;
+ $$(".practice-source").forEach(b=>{b.classList.toggle("active",b.dataset.source===selectedSource);b.onclick=()=>{selectedSource=b.dataset.source;renderStudy()}});
+ $$(".mode-item").forEach(b=>{b.classList.toggle("active",b.dataset.mode===selectedMode);b.onclick=()=>{selectedMode=b.dataset.mode;renderStudy()}});
+ $$("[data-tpick]").forEach(b=>b.onclick=()=>{selectedTopic=b.dataset.tpick;renderStudy()});
+ const p=$("#studyPanel");
+ if(selectedMode==="vocab")p.innerHTML=`<div class="session-top"><div><span class="eyebrow">01 · TỪ VỰNG</span><h2>你好</h2><p>nǐ hǎo · xin chào</p></div><button class="audio-btn" id="vocabAudio" aria-label="Phát âm"><i data-lucide="volume-2"></i></button></div><div class="example"><span>Ví dụ</span><b>你好！我叫李文。</b><small>Xin chào! Tôi tên là Lý Văn.</small></div><div class="session-actions"><button class="btn btn-primary" id="knowBtn">Tôi nhớ</button><button class="btn btn-secondary" id="reviewBtn">Cần ôn lại</button><span id="sessionResult"></span></div>`;
+ if(selectedMode==="listen")p.innerHTML=`<div class="session-top"><div><span class="eyebrow">02 · NGHE</span><h2>Nghe và chép</h2><p>Nghe câu tiếng Trung rồi viết lại.</p></div><button class="audio-btn" id="playBtn"><i data-lucide="play"></i></button></div><input class="study-input" id="listenAnswer" placeholder="Nhập câu tiếng Trung"><div class="session-actions"><button class="btn btn-primary" id="checkListen">Kiểm tra</button><span id="listenResult"></span></div>`;
+ if(selectedMode==="fill")p.innerHTML=`<div class="session-top"><div><span class="eyebrow">03 · NGỮ CẢNH</span><h2>我 ___ 中国人。</h2><p>Chọn từ phù hợp.</p></div></div><div class="answer-grid"><button data-fill="是">是</button><button data-fill="有">有</button><button data-fill="在">在</button></div><div class="session-result" id="fillResult"></div>`;
+ if(selectedMode==="speak")p.innerHTML=`<div class="session-top"><div><span class="eyebrow">04 · NÓI</span><h2>你叫什么名字？</h2><p>Trả lời bằng câu đã học.</p></div><button class="voice-btn" id="speakBtn"><i data-lucide="mic-2"></i> Bắt đầu</button></div><div class="speak-tip">Gợi ý: <b>我叫 + tên.</b></div><div class="session-result" id="panelResult"></div>`;
+ if($("#vocabAudio"))$("#vocabAudio").onclick=()=>speak("你好");
+ if($("#knowBtn"))$("#knowBtn").onclick=()=>$("#sessionResult").textContent="Đã ghi nhận.";
+ if($("#reviewBtn"))$("#reviewBtn").onclick=()=>$("#sessionResult").textContent="Đã thêm vào lượt ôn.";
+ if($("#playBtn"))$("#playBtn").onclick=()=>speak("我是中国人。");
+ if($("#checkListen"))$("#checkListen").onclick=()=>$("#listenResult").textContent=$("#listenAnswer").value.trim()==="我是中国人。"?"Chính xác.":"Chưa khớp. Hãy nghe lại.";
+ $$("[data-fill]").forEach(b=>b.onclick=()=>$("#fillResult").textContent=b.dataset.fill==="是"?"Chính xác.":"Chưa đúng.");
+ if($("#speakBtn"))$("#speakBtn").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("#panelResult").textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";return}const r=new R();r.lang="zh-CN";r.onresult=e=>$("#panelResult").textContent="Bạn nói: "+e.results[0][0].transcript;r.onerror=()=>$("#panelResult").textContent="Chưa nghe rõ.";r.start();$("#panelResult").textContent="Đang nghe…"};
+ if(window.lucide)lucide.createIcons();
 }
 const quizzes=[["“你好” nghĩa là gì?",["Cảm ơn","Xin chào","Tạm biệt","Xin lỗi"],1],["“我” có nghĩa là gì?",["Bạn","Anh ấy","Tôi","Chúng tôi"],2],["“Tôi là người Trung Quốc.”",["我是中国人。","我有中国人。","我在中国人。","我是学生。"],0]];let qi=0,qa=false;
-function renderQuiz(){const q=quizzes[qi];$("#quizCount").textContent=`Câu ${qi+1} / 3`;$("#quizBody").innerHTML=`<h2 class="quiz-question">${q[0]}</h2><div class="quiz-options">${q[1].map((o,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>`;$("#quizResult").textContent="";qa=false;$$("[data-answer]").forEach(b=>b.onclick=()=>{if(qa)return;qa=true;$("#quizResult").textContent=+b.dataset.answer===q[2]?"✓ Chính xác!":"→ Chưa đúng, thử nhớ lại nhé.";$("#nextQuiz").textContent=qi<2?"Câu tiếp theo":"Làm lại"})}
-$("#nextQuiz").onclick=()=>{if(!qa){$("#quizResult").textContent="Chọn một đáp án trước nhé.";return}qi=qi<2?qi+1:0;renderQuiz()};renderQuiz();
-const VOCAB_KEY="qionghanzigo_vocab_notes_v1",GRAMMAR_KEY="qionghanzigo_grammar_notes_v1";
-const loadStore=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return[]}};
-const saveStore=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+function renderQuiz(){const q=quizzes[qi];$("#quizCount").textContent=`Câu ${qi+1} / 3`;$("#quizBody").innerHTML=`<h2>${q[0]}</h2><div class="quiz-options">${q[1].map((o,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)} · ${o}</button>`).join("")}</div>`;qa=false;$("#quizResult").textContent="";$("#nextQuiz").textContent="Chọn đáp án";$$("[data-answer]").forEach(b=>b.onclick=()=>{if(qa)return;qa=true;$("#quizResult").textContent=+b.dataset.answer===q[2]?"Chính xác.":"Chưa đúng.";$("#nextQuiz").textContent=qi<2?"Câu tiếp theo":"Làm lại"})}
+const VK="qionghanzigo_vocab_notes_v1",GK="qionghanzigo_grammar_notes_v1";const load=k=>JSON.parse(localStorage.getItem(k)||"[]"),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 let noteTab="vocab";
-function renderStructuredNotes(){
-  const vocab=loadStore(VOCAB_KEY),grammar=loadStore(GRAMMAR_KEY);
-  const list=$("#structuredNotesList");
-  const items=noteTab==="vocab"
-    ? vocab.map((x,i)=>`<article class="structured-note vocab-note"><div class="structured-note-head"><div><span class="tag">Từ vựng</span><h3>${esc(x.word)}</h3></div><button class="delete-note" data-vdel="${i}">Xóa</button></div><div class="vocab-table"><div><span>Từ vựng</span><b>${esc(x.word)}</b></div><div><span>Nghĩa</span><b>${esc(x.meaning)}</b></div><div><span>Pinyin</span><b>${esc(x.pinyin)}</b></div><div><span>Ví dụ</span><b>${esc(x.example)||"—"}</b></div><div><span>Cách dùng / ngữ cảnh</span><b>${esc(x.usage)||"—"}</b></div><div><span>Bộ thủ</span><b>${esc(x.radical)||"—"}</b></div></div><time>${x.date}</time></article>`).join("")
-    : grammar.map((x,i)=>`<article class="structured-note grammar-note"><div class="structured-note-head"><div><span class="tag">Ngữ pháp</span><h3>${esc(x.title)}</h3></div><button class="delete-note" data-gdel="${i}">Xóa</button></div><div class="grammar-table"><div><span>Tiếng Trung / công thức</span><b>${esc(x.chinese)||"—"}</b></div><div><span>Pinyin</span><b>${esc(x.pinyin)||"—"}</b></div><div><span>Nghĩa / ý nghĩa</span><b>${esc(x.meaning)}</b></div><div><span>Cách dùng ngữ pháp</span><b>${esc(x.usage)}</b></div><div><span>Ví dụ</span><b>${esc(x.example)||"—"}</b></div></div><time>${x.date}</time></article>`).join("");
-  list.innerHTML=items||`<div class="note empty-note"><h3>Chưa có ${noteTab==="vocab"?"từ vựng":"ngữ pháp"} nào.</h3><p>Thêm mục đầu tiên ở biểu mẫu bên trái.</p></div>`;
-  $$("[data-vdel]").forEach(b=>b.onclick=()=>{const a=loadStore(VOCAB_KEY);a.splice(+b.dataset.vdel,1);saveStore(VOCAB_KEY,a);renderStructuredNotes()});
-  $$("[data-gdel]").forEach(b=>b.onclick=()=>{const a=loadStore(GRAMMAR_KEY);a.splice(+b.dataset.gdel,1);saveStore(GRAMMAR_KEY,a);renderStructuredNotes()});
-}
-$$("[data-note-tab]").forEach(b=>b.onclick=()=>{noteTab=b.dataset.noteTab;$$("[data-note-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#vocabForm").classList.toggle("hidden",noteTab!=="vocab");$("#grammarForm").classList.toggle("hidden",noteTab!=="grammar");renderStructuredNotes()});
-$("#vocabForm").onsubmit=e=>{e.preventDefault();const a=loadStore(VOCAB_KEY);a.unshift({word:$("#vocabWord").value.trim(),pinyin:$("#vocabPinyin").value.trim(),meaning:$("#vocabMeaning").value.trim(),example:$("#vocabExample").value.trim(),usage:$("#vocabUsage").value.trim(),radical:$("#vocabRadical").value.trim(),date:new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeStyle:"short"}).format(new Date())});saveStore(VOCAB_KEY,a);e.target.reset();renderStructuredNotes()};
-$("#grammarForm").onsubmit=e=>{e.preventDefault();const a=loadStore(GRAMMAR_KEY);a.unshift({title:$("#grammarTitle").value.trim(),pinyin:$("#grammarPinyin").value.trim(),chinese:$("#grammarChinese").value.trim(),meaning:$("#grammarMeaning").value.trim(),usage:$("#grammarUsage").value.trim(),example:$("#grammarExample").value.trim(),date:new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeStyle:"short"}).format(new Date())});saveStore(GRAMMAR_KEY,a);e.target.reset();renderStructuredNotes()};
-renderStructuredNotes();
-$("#menuBtn").onclick=()=>$(".main-nav").classList.toggle("open");renderStudy();route();
+function renderNotes(){const v=load(VK),g=load(GK),a=noteTab==="vocab"?v.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Từ vựng</span><h3>${esc(x.word)}</h3></div><button data-vdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)||"—"}</dd></div><div><dt>Bộ thủ</dt><dd>${esc(x.radical)||"—"}</dd></div></dl></article>`).join(""):g.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Ngữ pháp</span><h3>${esc(x.title)}</h3></div><button data-gdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Công thức</dt><dd>${esc(x.chinese)||"—"}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)||"—"}</dd></div><div><dt>Ý nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div></dl></article>`).join("");$("#structuredNotesList").innerHTML=a||`<div class="empty-note">Chưa có dữ liệu.</div>`;$$("[data-vdel]").forEach(b=>b.onclick=()=>{const x=load(VK);x.splice(+b.dataset.vdel,1);save(VK,x);renderNotes()});$$("[data-gdel]").forEach(b=>b.onclick=()=>{const x=load(GK);x.splice(+b.dataset.gdel,1);save(GK,x);renderNotes()});if(window.lucide)lucide.createIcons()}
+$$("[data-route]").forEach(a=>a.addEventListener("click",()=>setTimeout(route,0)));window.addEventListener("hashchange",route);
+$("#menuBtn").onclick=()=>$("#mainNav").classList.toggle("open");
+$("#nextQuiz").onclick=()=>{if(!qa){$("#quizResult").textContent="Chọn một đáp án.";return}qi=qi<2?qi+1:0;renderQuiz()};
+$$("[data-note-tab]").forEach(b=>b.onclick=()=>{noteTab=b.dataset.noteTab;$$("[data-note-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#vocabForm").classList.toggle("hidden",noteTab!=="vocab");$("#grammarForm").classList.toggle("hidden",noteTab!=="grammar");renderNotes()});
+$("#vocabForm").onsubmit=e=>{e.preventDefault();const x=load(VK);x.unshift({word:$("#vocabWord").value.trim(),pinyin:$("#vocabPinyin").value.trim(),meaning:$("#vocabMeaning").value.trim(),example:$("#vocabExample").value.trim(),usage:$("#vocabUsage").value.trim(),radical:$("#vocabRadical").value.trim()});save(VK,x);e.target.reset();renderNotes()};
+$("#grammarForm").onsubmit=e=>{e.preventDefault();const x=load(GK);x.unshift({title:$("#grammarTitle").value.trim(),pinyin:$("#grammarPinyin").value.trim(),chinese:$("#grammarChinese").value.trim(),meaning:$("#grammarMeaning").value.trim(),usage:$("#grammarUsage").value.trim(),example:$("#grammarExample").value.trim()});save(GK,x);e.target.reset();renderNotes()};
+renderLessons();renderQuiz();renderNotes();renderStudy();route();if(window.lucide)lucide.createIcons();
