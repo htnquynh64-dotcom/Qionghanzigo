@@ -46,7 +46,59 @@ function renderQuiz(){const q=quizzes[qi];$("#quizCount").textContent=`Câu ${qi
 const VK="qionghanzigo_vocab_notes_v1",GK="qionghanzigo_grammar_notes_v1";const load=k=>JSON.parse(localStorage.getItem(k)||"[]"),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 let noteTab="vocab";
 function renderNotes(){const v=load(VK),g=load(GK),a=noteTab==="vocab"?v.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Từ vựng</span><h3>${esc(x.word)}</h3></div><button data-vdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)||"—"}</dd></div><div><dt>Bộ thủ</dt><dd>${esc(x.radical)||"—"}</dd></div></dl></article>`).join(""):g.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Ngữ pháp</span><h3>${esc(x.title)}</h3></div><button data-gdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Công thức</dt><dd>${esc(x.chinese)||"—"}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)||"—"}</dd></div><div><dt>Ý nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div></dl></article>`).join("");$("#structuredNotesList").innerHTML=a||`<div class="empty-note">Chưa có dữ liệu.</div>`;$$("[data-vdel]").forEach(b=>b.onclick=()=>{const x=load(VK);x.splice(+b.dataset.vdel,1);save(VK,x);renderNotes()});$$("[data-gdel]").forEach(b=>b.onclick=()=>{const x=load(GK);x.splice(+b.dataset.gdel,1);save(GK,x);renderNotes()});if(window.lucide)lucide.createIcons()}
-$$("[data-route]").forEach(a=>a.addEventListener("click",()=>setTimeout(route,0)));window.addEventListener("hashchange",route);
+function route(){
+  const raw=(location.hash||"#home").slice(1);
+  const parts=raw.split("/").filter(Boolean);
+  const name=parts[0]||"home";
+  const protectedRoutes=["learn","study","practice","notes","profile","lesson"];
+  const u=currentUser();
+
+  if(protectedRoutes.includes(name) && !u){
+    const next=encodeURIComponent(location.hash||"#home");
+    location.href="./login.html?next="+next;
+    return;
+  }
+
+  $("main .page").forEach(p=>p.classList.remove("active"));
+  const detail=$("#lessonDetail");
+  if(detail) detail.classList.remove("active");
+
+  if(name==="lesson"){
+    const no=lessons.some(x=>x[0]===parts[1])?parts[1]:"01";
+    const part=["overview","vocab","grammar","listen","speak","test"].includes(parts[2])?parts[2]:"overview";
+    if(detail){
+      detail.classList.add("active");
+      renderLessonModule(no,part);
+    }
+  }else{
+    const page=$("#"+(valid.includes(name)?name:"home"));
+    if(page) page.classList.add("active");
+    if(name==="home") renderHomeDashboard();
+    if(name==="learn" && $("#lessonList")) renderLessons();
+    if(name==="profile" && $("#profileForm")) renderProfile();
+    if(name==="notes" && $("#structuredNotesList")) renderNotes();
+    if(name==="study" && $("#studyPanel")) renderStudy();
+    if(name==="practice" && $("#quizBody")) renderQuiz();
+  }
+
+  $("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===name));
+  if(window.lucide) lucide.createIcons();
+  window.scrollTo({top:0,behavior:"instant"});
+  const nav=$("#mainNav");
+  if(nav) nav.classList.remove("open");
+}
+
+document.addEventListener("click",e=>{
+  const link=e.target.closest("a[data-route]");
+  if(!link) return;
+  const href=link.getAttribute("href")||"";
+  if(href.startsWith("#")){
+    e.preventDefault();
+    if(location.hash!==href) location.hash=href;
+    else route();
+  }
+});
+window.addEventListener("hashchange",route);
 $("#menuBtn").onclick=()=>$("#mainNav").classList.toggle("open");
 $("#nextQuiz").onclick=()=>{if(!qa){$("#quizResult").textContent="Chọn một đáp án.";return}qi=qi<2?qi+1:0;renderQuiz()};
 $$("[data-note-tab]").forEach(b=>b.onclick=()=>{noteTab=b.dataset.noteTab;$$("[data-note-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#vocabForm").classList.toggle("hidden",noteTab!=="vocab");$("#grammarForm").classList.toggle("hidden",noteTab!=="grammar");renderNotes()});
