@@ -1032,3 +1032,66 @@ footer{border-left:0!important;border-right:0!important;border-bottom:0!importan
  .notes-page .note-entry{padding:24px 10px}
  .lesson-detail,.practice-shell,.profile-layout,.lesson-layout{padding-left:0;padding-right:0}
 }
+
+
+/* FULL-BLEED LAYOUT + SAFE INNER GUTTER
+   No oversized side frame; every page element keeps a deliberate breathing margin. */
+.site-header,
+main,
+footer{
+  width:100%;
+  max-width:none!important;
+  margin-left:0;
+  margin-right:0;
+}
+.site-header{
+  padding-left:48px!important;
+  padding-right:48px!important;
+}
+main{
+  padding-left:48px!important;
+  padding-right:48px!important;
+}
+footer{
+  padding-left:48px!important;
+  padding-right:48px!important;
+}
+.page{
+  padding-left:0;
+  padding-right:0;
+}
+.hero{
+  width:100%;
+  padding-left:0;
+  padding-right:0;
+}
+.hero-visual{
+  margin-right:0;
+}
+.page-head,
+.section-heading,
+.study-feature,
+.lesson-list,
+.practice-shell,
+.notes-workspace,
+.profile-layout,
+.guide-layout,
+.minitest-layout{
+  margin-left:0;
+  margin-right:0;
+}
+.page-head{
+  padding-left:8px;
+  padding-right:8px;
+}
+@media(max-width:900px){
+  .site-header{padding-left:32px!important;padding-right:32px!important}
+  main{padding-left:32px!important;padding-right:32px!important}
+  footer{padding-left:32px!important;padding-right:32px!important}
+}
+@media(max-width:560px){
+  .site-header{padding-left:20px!important;padding-right:20px!important}
+  main{padding-left:20px!important;padding-right:20px!important}
+  footer{padding-left:20px!important;padding-right:20px!important}
+  .page-head{padding-left:4px;padding-right:4px}
+}
