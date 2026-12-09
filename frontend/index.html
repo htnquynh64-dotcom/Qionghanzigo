@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#F7F1E7">
+<meta name="theme-color" content="#FFFACD">
 <title>Qionghanzigo — 学中文</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,14 @@
   <a class="brand" href="#home" data-route="home" aria-label="Qionghanzigo"><span class="brand-mark">Q</span><span class="brand-name">QIONGHANZIGO</span></a>
   <nav class="main-nav" id="mainNav">
     <a href="#home" data-route="home">Trang chủ</a>
-    <a href="#learn" data-route="learn">Bài học</a>
-    <a href="#study" data-route="study">Luyện tập</a>
+    <a href="#learn" data-route="learn">Học tập</a>
+    <a href="#study" data-route="study">Ôn luyện</a>
+    <a href="#chat" data-route="chat">Luyện nói</a>
+    <a href="#listen" data-route="listen">Luyện nghe</a>
+    <a href="#fill" data-route="fill">Điền từ</a>
     <a href="#practice" data-route="practice">Minitest</a>
-    <a href="#notes" data-route="notes">Take Note</a><a href="#guide" data-route="guide">Hướng dẫn</a><a href="#profile" data-route="profile">Hồ sơ</a>
+    <a href="#notes" data-route="notes">Take Note</a>
+    <a href="#profile" data-route="profile">Hồ sơ</a>
   </nav>
   <div class="account-actions"><a class="account-btn" href="./login.html">Đăng nhập</a><a class="account-btn account-primary" href="./register.html">Đăng ký</a></div>
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu"><i data-lucide="menu"></i></button>
@@ -38,7 +42,15 @@
       <div class="hero-character">学</div>
       <div class="hero-editorial-copy"><b>学中文</b><span>HSK 3.0 · HSK 1</span><p>Một không gian học tiếng Trung được xây dựng theo từng bài, từng kỹ năng và từng bước tiến của người học.</p></div>
       <div class="hero-editorial-bottom"><span>VOCABULARY</span><span>TEXTBOOK</span><span>LISTENING</span><span>SPEAKING</span></div>
-    </div></div><form id="profileForm" class="profile-form"><div><span class="section-label">01 · Avatar</span><div id="avatarChoices" class="avatar-choices"><button type="button" data-avatar="🐱🎀" class="selected" aria-label="Mèo nơ" title="Mèo nơ"><span>🐱🎀</span></button><button type="button" data-avatar="🐶🧢" class="" aria-label="Cún mũ" title="Cún mũ"><span>🐶🧢</span></button><button type="button" data-avatar="🐰🌸" class="" aria-label="Thỏ hoa" title="Thỏ hoa"><span>🐰🌸</span></button><button type="button" data-avatar="🦊🪭" class="" aria-label="Cáo quạt" title="Cáo quạt"><span>🦊🪭</span></button><button type="button" data-avatar="🐻🎓" class="" aria-label="Gấu học" title="Gấu học"><span>🐻🎓</span></button><button type="button" data-avatar="🐼🥟" class="" aria-label="Gấu trúc bánh bao" title="Gấu trúc bánh bao"><span>🐼🥟</span></button><button type="button" data-avatar="🐹🍡" class="" aria-label="Hamster dango" title="Hamster dango"><span>🐹🍡</span></button><button type="button" data-avatar="🐣🌼" class="" aria-label="Gà con hoa" title="Gà con hoa"><span>🐣🌼</span></button><button type="button" data-avatar="🐨🎐" class="" aria-label="Koala chuông gió" title="Koala chuông gió"><span>🐨🎐</span></button><button type="button" data-avatar="🦦🧣" class="" aria-label="Rái cá khăn" title="Rái cá khăn"><span>🦦🧣</span></button><button type="button" data-avatar="🐿️🎀" class="" aria-label="Sóc nơ" title="Sóc nơ"><span>🐿️🎀</span></button><button type="button" data-avatar="🐯🪷" class="" aria-label="Hổ sen" title="Hổ sen"><span>🐯🪷</span></button><button type="button" data-avatar="🐮🌾" class="" aria-label="Bò lúa" title="Bò lúa"><span>🐮🌾</span></button><button type="button" data-avatar="🐷🥮" class="" aria-label="Heo bánh" title="Heo bánh"><span>🐷🥮</span></button><button type="button" data-avatar="🐸🍃" class="" aria-label="Ếch lá" title="Ếch lá"><span>🐸🍃</span></button><button type="button" data-avatar="🐱🧧" class="" aria-label="Mèo lì xì" title="Mèo lì xì"><span>🐱🧧</span></button><button type="button" data-avatar="🐶🌿" class="" aria-label="Cún lá" title="Cún lá"><span>🐶🌿</span></button><button type="button" data-avatar="🐰🪷" class="" aria-label="Thỏ sen" title="Thỏ sen"><span>🐰🪷</span></button><button type="button" data-avatar="🦊🎐" class="" aria-label="Cáo chuông" title="Cáo chuông"><span>🦊🎐</span></button><button type="button" data-avatar="🐻🍵" class="" aria-label="Gấu trà" title="Gấu trà"><span>🐻🍵</span></button></div></div><label>02 · Tên hiển thị<input id="profileDisplayName" maxlength="30" required placeholder="Ví dụ: Quỳnh"></label><div><span class="section-label">03 · Trình độ</span><div class="level-choice"><button type="button" class="selected" data-level="HSK 1"><b>HSK 1</b><small>Đang mở · 15 bài</small></button><button type="button" data-level="HSK 2"><b>HSK 2</b><small>Sắp ra mắt</small></button><button type="button" data-level="HSK 3"><b>HSK 3</b><small>Sắp ra mắt</small></button></div></div><div class="profile-actions"><button class="btn btn-primary" type="submit">Lưu hồ sơ <i data-lucide="check"></i></button><a href="#home" data-route="home" class="btn btn-secondary">Để sau</a></div><p id="profileMessage"></p></form></div></section>
+    </div></div></div><div class="home-quick">
+  <div><span class="section-label">MỘT NƠI · NHIỀU CÁCH HỌC</span><h2>Học, ôn, nghe và nói trong cùng một lộ trình.</h2><p>Qionghanzigo tách từng kỹ năng thành không gian riêng để người học không bị ngợp bởi một trang quá dài.</p></div>
+  <div class="quick-grid">
+    <a href="#learn" data-route="learn"><span>01</span><b>Học tập</b><small>15 bài HSK 1</small><i data-lucide="arrow-up-right"></i></a>
+    <a href="#study" data-route="study"><span>02</span><b>Ôn luyện</b><small>Từ đã học & kỹ năng</small><i data-lucide="arrow-up-right"></i></a>
+    <a href="#chat" data-route="chat"><span>03</span><b>Luyện nói</b><small>Hội thoại rẽ nhánh</small><i data-lucide="arrow-up-right"></i></a>
+    <a href="#notes" data-route="notes"><span>04</span><b>Take Note</b><small>Ghi chú riêng</small><i data-lucide="arrow-up-right"></i></a>
+  </div>
+</div></section>
 <section id="guide" class="page guide-page">
   <div class="page-head"><span class="eyebrow">QIONGHANZIGO · GUIDE</span><h1>Hướng dẫn sử dụng</h1><p class="page-note">Một không gian học tiếng Trung theo HSK 3.0 — chậm rãi, có hệ thống và theo đúng tiến độ của bạn.</p></div>
   <div class="guide-grid">
@@ -98,9 +110,60 @@
     <div id="structuredNotesList" class="structured-list"></div>
   </div>
 </section>
+
+<section id="profile" class="page profile-page">
+  <div class="page-head"><span class="eyebrow">TÀI KHOẢN · TIẾN ĐỘ · THÀNH TÍCH</span><h1>Hồ sơ của tôi</h1><p class="page-note">Thông tin cá nhân, trình độ, XP và các kỹ năng bạn đã thực sự luyện.</p></div>
+  <div class="profile-layout">
+    <aside class="profile-side">
+      <div class="profile-preview"><div id="profileAvatarPreview" class="profile-avatar">🐱</div><div><strong id="profileNamePreview">Bạn</strong><span id="profileLevelPreview">HSK 1 · Người mới bắt đầu</span></div></div>
+      <div class="profile-xp"><span>XP</span><strong id="profileXp">0 XP</strong><small id="profileRank">Level 1</small><div class="xp-bar"><i id="profileXpBar"></i></div></div>
+      <div class="profile-achievements"><span class="section-label">THÀNH TÍCH HỌC TẬP</span><div class="achievement-big"><strong id="profileVocabCount">0 / 500</strong><span>Từ đã học</span></div>
+        <div class="skill-line"><span>Đọc</span><b id="skillReading">0%</b><i><em id="skillReadingBar"></em></i></div>
+        <div class="skill-line"><span>Nghe</span><b id="skillListening">0%</b><i><em id="skillListeningBar"></em></i></div>
+        <div class="skill-line"><span>Nói</span><b id="skillSpeaking">0%</b><i><em id="skillSpeakingBar"></em></i></div>
+        <div class="skill-line"><span>Viết</span><b id="skillWriting">0%</b><i><em id="skillWritingBar"></em></i></div>
+      </div>
+    </aside>
+    <div class="profile-main"><form id="profileForm" class="profile-form"><div><span class="section-label">01 · Avatar</span><div id="avatarChoices" class="avatar-choices"><button type="button" data-avatar="🐱🎀" class="selected" aria-label="Mèo nơ" title="Mèo nơ"><span>🐱🎀</span></button><button type="button" data-avatar="🐶🧢" class="" aria-label="Cún mũ" title="Cún mũ"><span>🐶🧢</span></button><button type="button" data-avatar="🐰🌸" class="" aria-label="Thỏ hoa" title="Thỏ hoa"><span>🐰🌸</span></button><button type="button" data-avatar="🦊🪭" class="" aria-label="Cáo quạt" title="Cáo quạt"><span>🦊🪭</span></button><button type="button" data-avatar="🐻🎓" class="" aria-label="Gấu học" title="Gấu học"><span>🐻🎓</span></button><button type="button" data-avatar="🐼🥟" class="" aria-label="Gấu trúc bánh bao" title="Gấu trúc bánh bao"><span>🐼🥟</span></button><button type="button" data-avatar="🐹🍡" class="" aria-label="Hamster dango" title="Hamster dango"><span>🐹🍡</span></button><button type="button" data-avatar="🐣🌼" class="" aria-label="Gà con hoa" title="Gà con hoa"><span>🐣🌼</span></button><button type="button" data-avatar="🐨🎐" class="" aria-label="Koala chuông gió" title="Koala chuông gió"><span>🐨🎐</span></button><button type="button" data-avatar="🦦🧣" class="" aria-label="Rái cá khăn" title="Rái cá khăn"><span>🦦🧣</span></button><button type="button" data-avatar="🐿️🎀" class="" aria-label="Sóc nơ" title="Sóc nơ"><span>🐿️🎀</span></button><button type="button" data-avatar="🐯🪷" class="" aria-label="Hổ sen" title="Hổ sen"><span>🐯🪷</span></button><button type="button" data-avatar="🐮🌾" class="" aria-label="Bò lúa" title="Bò lúa"><span>🐮🌾</span></button><button type="button" data-avatar="🐷🥮" class="" aria-label="Heo bánh" title="Heo bánh"><span>🐷🥮</span></button><button type="button" data-avatar="🐸🍃" class="" aria-label="Ếch lá" title="Ếch lá"><span>🐸🍃</span></button><button type="button" data-avatar="🐱🧧" class="" aria-label="Mèo lì xì" title="Mèo lì xì"><span>🐱🧧</span></button><button type="button" data-avatar="🐶🌿" class="" aria-label="Cún lá" title="Cún lá"><span>🐶🌿</span></button><button type="button" data-avatar="🐰🪷" class="" aria-label="Thỏ sen" title="Thỏ sen"><span>🐰🪷</span></button><button type="button" data-avatar="🦊🎐" class="" aria-label="Cáo chuông" title="Cáo chuông"><span>🦊🎐</span></button><button type="button" data-avatar="🐻🍵" class="" aria-label="Gấu trà" title="Gấu trà"><span>🐻🍵</span></button></div></div><label>02 · Tên hiển thị<input id="profileDisplayName" maxlength="30" required placeholder="Ví dụ: Quỳnh"></label><div><span class="section-label">03 · Trình độ</span><div class="level-choice"><button type="button" class="selected" data-level="HSK 1"><b>HSK 1</b><small>Đang mở · 15 bài</small></button><button type="button" data-level="HSK 2"><b>HSK 2</b><small>Sắp ra mắt</small></button><button type="button" data-level="HSK 3"><b>HSK 3</b><small>Sắp ra mắt</small></button></div></div><div class="profile-actions"><button class="btn btn-primary" type="submit">Lưu hồ sơ <i data-lucide="check"></i></button><a href="#home" data-route="home" class="btn btn-secondary">Để sau</a></div><p id="profileMessage"></p></form></div>
+  </div>
+</section>
+
+<section id="chat" class="page tool-page">
+  <div class="page-head"><span class="eyebrow">PHẢN XẠ HỘI THOẠI · 0 TOKEN API</span><h1>Luyện nói</h1><p class="page-note">Luyện phản xạ bằng tình huống rẽ nhánh. Không cần gọi AI sinh câu cho từng lượt; nội dung được xây dựng sẵn theo phạm vi HSK 1.</p></div>
+  <div class="tool-layout">
+    <aside class="tool-index"><span>01</span><b>Tình huống</b><small>Gặp giáo viên</small><button class="tool-choice active" data-chat-scenario="teacher">Chào giáo viên</button><button class="tool-choice" data-chat-scenario="classmate">Gặp bạn học</button><button class="tool-choice" data-chat-scenario="goodbye">Tạm biệt</button></aside>
+    <div class="tool-stage">
+      <div class="conversation" id="conversation"><div class="conversation-meta">TÌNH HUỐNG · 01</div><div class="bubble npc"><span>老师</span><p>你好！</p></div><div class="bubble user"><span>Bạn</span><p id="chatPrompt">Chọn câu trả lời bên dưới.</p></div></div>
+      <div class="choice-row" id="chatChoices"><button data-chat-answer="老师，您好！">老师，您好！</button><button data-chat-answer="谢谢！">谢谢！</button><button data-chat-answer="再见！">再见！</button></div>
+      <p class="tool-result" id="chatResult"></p>
+    </div>
+  </div>
+</section>
+
+<section id="listen" class="page tool-page">
+  <div class="page-head"><span class="eyebrow">LISTENING · HSK 1</span><h1>Luyện nghe</h1><p class="page-note">Nghe câu đã học, nhận diện từ khóa và chép lại. TTS dùng ngay trên trình duyệt; không cần API đọc giọng.</p></div>
+  <div class="skill-stage"><div class="skill-stage-head"><span>01 · NGHE & CHÉP</span><strong>大家好！老师，您好！</strong><button class="audio-btn" id="standaloneListenPlay"><i data-lucide="volume-2"></i> Nghe câu</button></div><label class="wide-field">Câu bạn nghe được<input id="standaloneListenAnswer" placeholder="Nhập câu tiếng Trung"></label><div class="tool-actions"><button class="btn btn-primary" id="standaloneListenCheck">Kiểm tra</button><span class="tool-result" id="standaloneListenResult"></span></div></div>
+  <div class="skill-tip"><b>Gợi ý:</b> nghe một lần để hiểu ý, lần hai để bắt từ khóa, lần ba mới chép lại.</div>
+</section>
+
+<section id="fill" class="page tool-page">
+  <div class="page-head"><span class="eyebrow">CONTEXT PRACTICE · HSK 1</span><h1>Điền từ</h1><p class="page-note">Luyện dùng từ đúng trong câu thay vì chỉ nhớ nghĩa rời. Nội dung lấy từ phạm vi đã học.</p></div>
+  <div class="fill-stage"><span class="section-label">BÀI 01 · CÂU MẪU</span><h2>我 ___ 中国人。</h2><p>Chọn từ phù hợp để hoàn thành câu.</p><div class="fill-options"><button data-standalone-fill="是">是</button><button data-standalone-fill="有">有</button><button data-standalone-fill="在">在</button></div><div class="tool-result" id="standaloneFillResult"></div></div>
+  <div class="tool-links"><a href="#study" data-route="study">Ôn thêm từ vựng <i data-lucide="arrow-right"></i></a><a href="#practice" data-route="practice">Làm minitest <i data-lucide="arrow-right"></i></a></div>
+</section>
+
+<section id="policy" class="page policy-page">
+  <div class="page-head"><span class="eyebrow">QIONGHANZIGO · CHÍNH SÁCH</span><h1>Chính sách & quyền riêng tư</h1><p class="page-note">Thông tin cơ bản về cách phiên bản hiện tại lưu dữ liệu học tập.</p></div>
+  <div class="policy-list">
+    <article><span>01</span><h2>Dữ liệu tài khoản</h2><p>Phiên bản hiện tại là bản prototype phía trình duyệt. Tài khoản, hồ sơ, XP, tiến độ và Take Note được lưu trong bộ nhớ cục bộ của trình duyệt trên thiết bị bạn đang sử dụng.</p></article>
+    <article><span>02</span><h2>Dữ liệu giọng nói</h2><p>Qionghanzigo ưu tiên các khả năng có sẵn của trình duyệt cho đọc và nhận diện giọng nói. SpeechRecognition không phải tính năng được mọi trình duyệt hỗ trợ và tùy trình duyệt, nhận diện có thể dùng dịch vụ phía máy chủ; vì vậy không nên xem đây là cam kết “offline tuyệt đối”.</p></article>
+    <article><span>03</span><h2>Không bán dữ liệu</h2><p>Phiên bản hiện tại không có quảng cáo, không bán dữ liệu học tập và không tích hợp hệ thống thanh toán. Khi website chuyển sang backend thật, chính sách sẽ được cập nhật trước khi thu thập dữ liệu máy chủ.</p></article>
+    <article><span>04</span><h2>Nội dung học tập</h2><p>Qionghanzigo xây dựng dữ liệu học tập riêng từ các nguồn được phép sử dụng và đối chiếu tài liệu học tập. Không đăng lại nguyên văn tài liệu có bản quyền khi chưa có quyền sử dụng.</p></article>
+  </div>
+</section>
 </main>
 <div id="lessonDetail" class="page lesson-detail"><div id="lessonDetailContent"></div></div>
-<footer><span>QIONGHANZIGO · 学中文</span><span>© 2026</span></footer>
+<footer><span>QIONGHANZIGO · 学中文</span><span><a href="#guide" data-route="guide">Hướng dẫn</a> · <a href="#policy" data-route="policy">Chính sách</a></span><span>© 2026</span></footer>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="./app.js"></script>
 <script>
