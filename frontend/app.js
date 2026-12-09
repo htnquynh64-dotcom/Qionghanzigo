@@ -5,8 +5,8 @@ const valid=["home","learn","study","chat","listen","fill","practice","notes","g
 let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
 const speak=text=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.85;window.speechSynthesis.speak(u)};
 function renderLessons(){
- $("#lessonList").innerHTML=lessons.map((l,i)=>`<a class="lesson-row ${i===0?"current":""}" href="#lesson-${l[0]}" data-lesson="${l[0]}"><span class="lesson-index">${l[0]}</span><div><b>${l[1]}</b><small>${l[2]} · ${l[3]}</small></div><i data-lucide="arrow-up-right"></i></a>`).join("");
- $$("[data-lesson]").forEach(a=>a.onclick=e=>{e.preventDefault();renderLessonDetail(a.dataset.lesson);location.hash="lesson/"+a.dataset.lesson+"/overview";});
+ const u=currentUser(),p=getProfile()||{},progress=getProgress(),records=u?(progress[u.email]||{}):{};
+ $("#lessonList").innerHTML='<div class="syllabus-head"><div><span class="section-label">CHƯƠNG TRÌNH HSK 3.0</span><h2>HSK 1 · 15 bài học</h2><p>Đi từ Bài 01 đến Bài 15 theo đúng thứ tự chương trình. Bài chưa học vẫn được nhìn thấy nhưng không mở nội dung ngoài phạm vi.</p></div><span class="syllabus-count">15 BÀI</span></div>'+lessons.map((l,i)=>{const r=records[l[0]]||{},status=r.status||"locked";return '<a class="lesson-row '+(i===0?"current ":"")+(status==="completed"?"completed ":"")+'" href="#lesson/'+l[0]+'/overview" data-lesson="'+l[0]+'"><span class="lesson-index">'+l[0]+'</span><div class="lesson-main"><b>'+l[1]+'</b><small>'+l[2]+' · '+l[3]+'</small></div><span class="lesson-status">'+(status==="completed"?"Đã hoàn thành":i===0?"Bắt đầu":"Bài "+l[0])+'</span><span class="lesson-open">→</span></a>';}).join("");
 }
 
 function renderLessonDetail(no){
@@ -35,7 +35,7 @@ function renderLessonDetail(no){
  $$("[data-speak]").forEach(function(b){b.onclick=function(){speak(b.dataset.speak);};});
 }
 
-function addXP(amount,lessonNo){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"🐱",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.xp=(p.xp||0)+amount;const progress=getProgress(),u=currentUser();if(u){progress[u.email]=progress[u.email]||{};progress[u.email][lessonNo]={status:lessonNo&&amount===30?"completed":"learning",xp:p.xp,updatedAt:new Date().toISOString()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}setProfile(p);updateProfilePreview();showToast("+"+amount+" XP · Tiến độ đã lưu.")}
+function addXP(amount,lessonNo){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"cat-bow",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.xp=(p.xp||0)+amount;const progress=getProgress(),u=currentUser();if(u){progress[u.email]=progress[u.email]||{};progress[u.email][lessonNo]={status:lessonNo&&amount===30?"completed":"learning",xp:p.xp,updatedAt:new Date().toISOString()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}setProfile(p);updateProfilePreview();showToast("+"+amount+" XP · Tiến độ đã lưu.")}
 
 function renderLessonModule(no,part){
  const l=lessons.find(function(x){return x[0]===no;})||lessons[0];
@@ -67,8 +67,8 @@ function renderLessonModule(no,part){
  if($("#moduleSpeak"))$("#moduleSpeak").onclick=function(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("#moduleSpeakResult").textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";return;}const r=new R();r.lang="zh-CN";r.onresult=function(e){$("#moduleSpeakResult").textContent="Bạn nói: "+e.results[0][0].transcript;updateSkill("speaking",1);};r.onerror=function(){$("#moduleSpeakResult").textContent="Chưa nghe rõ.";};r.start();$("#moduleSpeakResult").textContent="Đang nghe…";};
 }
 
-function updateSkill(skill,amount=1){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"🐱",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.skills=p.skills||{reading:0,listening:0,speaking:0,writing:0};p.skills[skill]=(p.skills[skill]||0)+amount;setProfile(p);updateProfilePreview()}
-function markVocabLearned(word){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"🐱",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.vocabLearned=Array.isArray(p.vocabLearned)?p.vocabLearned:[];if(!p.vocabLearned.includes(word)){p.vocabLearned.push(word);setProfile(p);updateSkill("reading",1)}updateProfilePreview()}
+function updateSkill(skill,amount=1){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"cat-bow",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.skills=p.skills||{reading:0,listening:0,speaking:0,writing:0};p.skills[skill]=(p.skills[skill]||0)+amount;setProfile(p);updateProfilePreview()}
+function markVocabLearned(word){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"cat-bow",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.vocabLearned=Array.isArray(p.vocabLearned)?p.vocabLearned:[];if(!p.vocabLearned.includes(word)){p.vocabLearned.push(word);setProfile(p);updateSkill("reading",1)}updateProfilePreview()}
 function renderStudy(){
  const c=$("#practiceContext");let title,desc;
  if(selectedSource==="lesson"){title="Bài 01 · AI小语，你好！";desc="12 từ mới · HSK 1"}
@@ -256,11 +256,18 @@ function updateAccountUI(){
  if(window.lucide)lucide.createIcons();
 }
 
-let selectedAvatar="🐱",selectedLevel="HSK 1";
+const avatarSets={
+"cat-bow":["Mèo","cat","#E9A34F","#F7D9B7","#C87944","bow"],"dog-cap":["Cún","dog","#C99068","#F2D4B7","#A9694C","cap"],"rabbit-flower":["Thỏ","rabbit","#F2E6DD","#FFF6E9","#D69BA0","flower"],"fox-fan":["Cáo","fox","#E58C50","#F5D4A6","#B95D3B","fan"],"bear-cap":["Gấu","bear","#A87955","#E9CBAA","#7A4C35","cap"],"panda-bun":["Gấu trúc","panda","#F7F1E5","#FFFFFF","#30302E","bun"],"hamster-dango":["Hamster","hamster","#DFA879","#F4D7B7","#A96F49","dango"],"chick-flower":["Gà con","chick","#F3D86A","#FFF0A9","#C58B38","flower"],"koala-bell":["Koala","koala","#9AA89D","#E7E1D6","#68766C","bell"],"otter-scarf":["Rái cá","otter","#9B765D","#EAD0AE","#6F4A3A","scarf"],"squirrel-bow":["Sóc","squirrel","#B97C4C","#E9C39A","#824C2D","bow"],"tiger-lotus":["Hổ","tiger","#E7A24C","#F8D59D","#9A542E","lotus"],"cow-rice":["Bò","cow","#E7E0D2","#FFFFFF","#6D6256","rice"],"pig-mooncake":["Heo","pig","#E9A6A1","#FFE1D8","#A95D61","mooncake"],"frog-leaf":["Ếch","frog","#8FB87A","#D9E8BF","#4E7450","leaf"],"cat-lucky":["Mèo may mắn","cat","#E9A34F","#F7D9B7","#C87944","lucky"],"dog-leaf":["Cún","dog","#C99068","#F2D4B7","#A9694C","leaf"],"rabbit-lotus":["Thỏ sen","rabbit","#F2E6DD","#FFF6E9","#D69BA0","lotus"],"fox-bell":["Cáo","fox","#E58C50","#F5D4A6","#B95D3B","bell"],"bear-tea":["Gấu trà","bear","#A87955","#E9CBAA","#7A4C35","tea"]};
+function avatarSVG(id){const d=avatarSets[id]||avatarSets["cat-bow"],[name,species,body,face,accent,accessory]=d;
+const ears={cat:`<path d="M27 34L31 17L43 27" fill="${body}"/><path d="M69 34L65 17L53 27" fill="${body}"/>`,dog:`<path d="M27 31Q16 18 23 14Q35 18 39 29" fill="${body}"/><path d="M69 31Q80 18 73 14Q61 18 57 29" fill="${body}"/>`,rabbit:`<path d="M29 31Q21 4 29 4Q40 10 39 31" fill="${body}"/><path d="M67 31Q75 4 67 4Q56 10 57 31" fill="${body}"/>`,fox:`<path d="M26 31L27 12L42 25" fill="${body}"/><path d="M70 31L69 12L54 25" fill="${body}"/>`,tiger:`<path d="M27 34L29 14L43 26" fill="${body}"/><path d="M69 34L67 14L53 26" fill="${body}"/>`}[species]||`<circle cx="29" cy="25" r="12" fill="${body}"/><circle cx="67" cy="25" r="12" fill="${body}"/>`;
+const acc={bow:`<path d="M32 18Q20 7 18 19Q20 27 33 21M40 18Q52 7 54 19Q52 27 39 21" fill="#D77C84" stroke="#7A4C35" stroke-width="1.5"/>`,cap:`<path d="M27 19Q48 7 70 19L72 24H26Z" fill="${accent}"/><path d="M48 10V5" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>`,flower:`<circle cx="48" cy="14" r="5" fill="#E69AA7"/><circle cx="42" cy="11" r="5" fill="#F0B2B9"/><circle cx="54" cy="11" r="5" fill="#F0B2B9"/><circle cx="48" cy="8" r="4" fill="#F0B2B9"/><circle cx="48" cy="14" r="2" fill="#D39A42"/>`,fan:`<path d="M40 20Q50 6 61 18Q51 24 40 20Z" fill="#C96F77"/><path d="M43 19L58 17M46 20L60 14M49 20L61 11" stroke="#F4D9B7" stroke-width="1"/>`,bun:`<ellipse cx="48" cy="10" rx="10" ry="5" fill="#F1D5A4"/><path d="M40 10Q48 3 56 10" fill="none" stroke="#C48D52" stroke-width="2"/>`,dango:`<circle cx="56" cy="10" r="4" fill="#E7A5A6"/><circle cx="56" cy="17" r="4" fill="#F0C68A"/><path d="M56 6V27" stroke="#8A684A" stroke-width="1.5"/>`,bell:`<path d="M51 9Q59 11 57 21H45Q43 11 51 9Z" fill="#D8A64D"/><path d="M48 23H54" stroke="#8A684A" stroke-width="2"/>`,scarf:`<path d="M29 70Q48 78 67 70L64 79Q48 84 32 79Z" fill="#C77B71"/>`,lotus:`<path d="M48 22Q38 17 40 10Q48 14 48 22Q48 14 56 10Q58 17 48 22Z" fill="#D78994"/>`,rice:`<path d="M43 12Q48 6 53 12" fill="none" stroke="#7E9A55" stroke-width="3"/><path d="M48 11V22" stroke="#7E9A55" stroke-width="2"/>`,mooncake:`<circle cx="48" cy="15" r="8" fill="#D9A05E"/><path d="M43 15H53M48 10V20" stroke="#FFF0D0" stroke-width="1.5"/>`,leaf:`<path d="M47 21Q39 12 48 8Q56 14 47 21Z" fill="#739C62"/><path d="M47 21V9" stroke="#55744B" stroke-width="1.5"/>`,lucky:`<rect x="40" y="8" width="16" height="13" rx="2" fill="#C54F4F"/><text x="48" y="18" text-anchor="middle" font-size="9" fill="#FFE7A5">福</text>`,tea:`<path d="M40 14H56V22Q48 27 40 22Z" fill="#D6A15E"/><path d="M44 10Q42 5 45 3M51 10Q49 5 52 3" stroke="#C8A67C" stroke-width="1.5" fill="none"/>`}[accessory]||"";
+return `<svg class="avatar-art" viewBox="0 0 96 96" aria-label="${name}" role="img">${ears}<circle cx="48" cy="48" r="31" fill="${face}" stroke="${accent}" stroke-width="2"/><ellipse cx="36" cy="49" rx="5.5" ry="7" fill="#4A382E"/><ellipse cx="60" cy="49" rx="5.5" ry="7" fill="#4A382E"/><circle cx="38" cy="47" r="2" fill="#FFFDF5"/><circle cx="62" cy="47" r="2" fill="#FFFDF5"/><ellipse cx="29" cy="59" rx="6" ry="3" fill="#E89DA5" opacity=".7"/><ellipse cx="67" cy="59" rx="6" ry="3" fill="#E89DA5" opacity=".7"/><path d="M44 61Q48 65 52 61" fill="none" stroke="#8B5B52" stroke-width="2" stroke-linecap="round"/>${acc}</svg>`;}
+
+let selectedAvatar="cat-bow",selectedLevel="HSK 1";
 function renderProfile(){
  const p=getProfile(),u=currentUser();
  if(!u){
-   selectedAvatar="🐱"; selectedLevel="HSK 1";
+   selectedAvatar="cat-bow"; selectedLevel="HSK 1";
    if($("#profileDisplayName")) $("#profileDisplayName").value="";
    if($("#profileMessage")) $("#profileMessage").innerHTML='Bạn cần <a href="./login.html?next=%23profile">đăng nhập</a> hoặc <a href="./register.html">đăng ký</a> để lưu hồ sơ.';
    updateProfilePreview();
@@ -276,7 +283,7 @@ function updateProfilePreview(){
  const p=getProfile()||{}, name=$("#profileDisplayName")?.value.trim()||p.displayName||currentUser()?.name||"Bạn";
  const avatar=$("#profileAvatarPreview"),nameEl=$("#profileNamePreview"),levelEl=$("#profileLevelPreview"),xpEl=$("#profileXp"),rankEl=$("#profileRank"),bar=$("#profileXpBar");
  if(!avatar)return;
- avatar.textContent=selectedAvatar;nameEl.textContent=name;
+ avatar.innerHTML=avatarSVG(selectedAvatar);nameEl.textContent=name;
  levelEl.textContent=selectedLevel+" · Người mới bắt đầu";
  const xp=p.xp||0,level=Math.floor(xp/100)+1,inside=xp%100;
  xpEl.textContent=xp+" XP";rankEl.textContent="Level "+level;bar.style.width=inside+"%";
