@@ -1,7 +1,7 @@
 const lessons=[["01","AI小语，你好！","Chào bạn!","12 từ mới"],["02","我叫李文","Tôi tên là Lý Văn","15 từ mới"],["03","我是中国人","Tôi là người Trung Quốc","22 từ mới"],["04","我有两个孩子","Tôi có hai người con","21 từ mới"],["05","今天我休息","Hôm nay tôi nghỉ","—"],["06","你的手机号是多少？","Số điện thoại của bạn là bao nhiêu?","—"],["07","我晚上六点半下班","Tôi tan làm lúc 6:30 tối","—"],["08","我爸爸也在医院工作","Bố tôi cũng làm việc ở bệnh viện","—"],["09","我明天上午在学校学习","Sáng mai tôi học ở trường","—"],["10","这儿的苹果真便宜！","Táo ở đây thật rẻ!","—"],["11","我读大学呢","Tôi đang học đại học","—"],["12","昨天下雪了","Hôm qua tuyết rơi","—"],["13","请给我一杯茶","Cho tôi một cốc trà","—"],["14","我看了一个电影","Tôi đã xem một bộ phim","—"],["15","大兴机场见！","Hẹn gặp ở sân bay Đại Hưng!","—"]];
 const topics={daily:{name:"Chào hỏi & làm quen",type:"Giao tiếp"},school:{name:"Trường học",type:"Đời sống"},time:{name:"Thời gian & lịch trình",type:"Hằng ngày"},food:{name:"Đồ ăn & gọi món",type:"Ăn uống"}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const valid=["home","learn","study","practice","notes","guide","profile","lesson"];
+const valid=["home","learn","study","chat","listen","fill","practice","notes","guide","profile","policy","lesson"];
 let selectedTopic="daily",selectedMode="vocab",selectedSource="lesson";
 const speak=text=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.85;window.speechSynthesis.speak(u)};
 function renderLessons(){
@@ -98,6 +98,42 @@ function renderQuiz(){const q=quizzes[qi];$("#quizCount").textContent=`Câu ${qi
 const VK="qionghanzigo_vocab_notes_v1",GK="qionghanzigo_grammar_notes_v1";const load=k=>JSON.parse(localStorage.getItem(k)||"[]"),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 let noteTab="vocab";
 function renderNotes(){const v=load(VK),g=load(GK),a=noteTab==="vocab"?v.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Từ vựng</span><h3>${esc(x.word)}</h3></div><button data-vdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)||"—"}</dd></div><div><dt>Bộ thủ</dt><dd>${esc(x.radical)||"—"}</dd></div></dl></article>`).join(""):g.map((x,i)=>`<article class="note-entry"><div class="note-head"><div><span>Ngữ pháp</span><h3>${esc(x.title)}</h3></div><button data-gdel="${i}" aria-label="Xóa"><i data-lucide="trash-2"></i></button></div><dl><div><dt>Công thức</dt><dd>${esc(x.chinese)||"—"}</dd></div><div><dt>Pinyin</dt><dd>${esc(x.pinyin)||"—"}</dd></div><div><dt>Ý nghĩa</dt><dd>${esc(x.meaning)}</dd></div><div><dt>Cách dùng</dt><dd>${esc(x.usage)}</dd></div><div><dt>Ví dụ</dt><dd>${esc(x.example)||"—"}</dd></div></dl></article>`).join("");$("#structuredNotesList").innerHTML=a||`<div class="empty-note">Chưa có dữ liệu.</div>`;$("[data-vdel]").forEach(b=>b.onclick=()=>{const x=load(VK);x.splice(+b.dataset.vdel,1);save(VK,x);renderNotes()});$("[data-gdel]").forEach(b=>b.onclick=()=>{const x=load(GK);x.splice(+b.dataset.gdel,1);save(GK,x);renderNotes()});if(window.lucide)lucide.createIcons()}
+
+let chatScenario="teacher";
+const chatScripts={
+ teacher:{npc:"老师",line:"你好！",choices:[["老师，您好！","Rất tự nhiên. Bạn đang dùng cách chào lịch sự với giáo viên."],["谢谢！","Đúng mẫu câu nhưng chưa phù hợp ngữ cảnh."],["再见！","Đây là câu tạm biệt; thử chào lại nhé."]]},
+ classmate:{npc:"同学",line:"你好！",choices:[["你好！","Chính xác. Đây là cách đáp lại tự nhiên."],["谢谢！","Cảm ơn chưa phù hợp với lời chào này."],["老师，您好！","Câu này dành cho giáo viên, không phải bạn học."]]},
+ goodbye:{npc:"老师",line:"同学们，再见！",choices:[["老师，再见！","Chính xác. Bạn đang đáp lại lời tạm biệt."],["大家好！","Đây là lời chào, không phải lời tạm biệt."],["谢谢！","Câu này là cảm ơn."]]}
+};
+function renderChat(){
+ const s=chatScripts[chatScenario];
+ const c=$("#conversation"),choices=$("#chatChoices"),prompt=$("#chatPrompt"),result=$("#chatResult");
+ if(!c||!choices)return;
+ c.querySelector(".conversation-meta").textContent="TÌNH HUỐNG · "+(chatScenario==="teacher"?"01":chatScenario==="classmate"?"02":"03");
+ const npc=c.querySelector(".bubble.npc"); if(npc) npc.innerHTML="<span>"+s.npc+"</span><p>"+s.line+"</p>";
+ if(prompt)prompt.textContent="Chọn câu trả lời bên dưới.";
+ choices.innerHTML=s.choices.map(x=>'<button data-chat-answer="'+esc(x[0])+'">'+x[0]+'</button>').join("");
+ $("#chatChoices [data-chat-answer]").forEach(b=>b.onclick=()=>{const found=s.choices.find(x=>x[0]===b.dataset.chatAnswer);if(prompt)prompt.textContent=b.dataset.chatAnswer;if(result)result.textContent=found?found[1]:"";updateSkill("speaking",1);});
+ if(window.lucide)lucide.createIcons();
+}
+function startStandaloneSpeech(targetId,resultId){
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const result=$(resultId);
+ if(!R){if(result)result.textContent="Trình duyệt này chưa hỗ trợ nhận diện giọng nói.";return;}
+ const r=new R();r.lang="zh-CN";r.interimResults=false;r.maxAlternatives=1;
+ r.onstart=()=>{if(result)result.textContent="Đang nghe…";};
+ r.onresult=e=>{const text=e.results[0][0].transcript;if(result)result.textContent="Bạn nói: "+text;updateSkill("speaking",1);};
+ r.onerror=()=>{if(result)result.textContent="Chưa nghe rõ. Hãy thử lại.";};
+ r.start();
+}
+function setupLearningTools(){
+ if($("#chatChoices"))renderChat();
+ $("[data-chat-scenario]").forEach(b=>b.onclick=()=>{chatScenario=b.dataset.chatScenario;$("[data-chat-scenario]").forEach(x=>x.classList.toggle("active",x===b));renderChat();});
+ const lp=$("#standaloneListenPlay"); if(lp)lp.onclick=()=>speak("大家好！老师，您好！");
+ const lc=$("#standaloneListenCheck"); if(lc)lc.onclick=()=>{const ok=($("#standaloneListenAnswer")?.value||"").trim()==="大家好！老师，您好！";const out=$("#standaloneListenResult");if(out)out.textContent=ok?"Chính xác — bạn đã nghe và chép đúng.":"Chưa khớp. Hãy nghe lại rồi thử lần nữa.";if(ok){updateSkill("listening",1);updateSkill("writing",1);}};
+ $("[data-standalone-fill]").forEach(b=>b.onclick=()=>{const out=$("#standaloneFillResult");const ok=b.dataset.standaloneFill==="是";if(out)out.textContent=ok?"Chính xác: 我是中国人。":"Chưa đúng. Câu này cần 是.";if(ok)updateSkill("writing",1);});
+ const chatSpeak=$("#chatSpeak"); if(chatSpeak)chatSpeak.onclick=()=>startStandaloneSpeech("#chatPrompt","#chatResult");
+}
 function route(){
   const raw=(location.hash||"#home").slice(1);
   const parts=raw.split("/").filter(Boolean);
@@ -119,6 +155,7 @@ function route(){
     const page=$("#"+(valid.includes(name)?name:"home"));
     if(page) page.classList.add("active");
     if(name==="home") renderHomeDashboard();
+     if(["chat","listen","fill"].includes(name)) setupLearningTools();
     if(name==="learn" && $("#lessonList")) renderLessons();
     if(name==="profile" && $("#profileForm")) renderProfile();
     if(name==="notes" && $("#structuredNotesList")) renderNotes();
