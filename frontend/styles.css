@@ -857,3 +857,132 @@ main{max-width:1440px;padding:0 64px}
 footer{max-width:1440px;margin:auto;padding:30px 64px;background:rgba(255,239,213,.5)}
 @media(max-width:1100px){main{padding:0 34px}.main-nav{gap:0}.main-nav a{padding-left:6px;padding-right:6px;font-size:11px}.hero{gap:50px}.practice-shell{grid-template-columns:280px 1fr}.mini-category-grid{grid-template-columns:1fr}.mini-type-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:780px){.site-header{padding:0 20px}.main-nav{display:none}.hero{grid-template-columns:1fr;min-height:auto;padding-top:60px}.hero-visual.hero-editorial{height:460px}.hero h1{font-size:88px}.home-quick{grid-template-columns:1fr;gap:45px}.practice-shell{grid-template-columns:1fr}.mode-item{grid-template-columns:54px 1fr 25px}.page{padding-top:62px}.page-head h1{font-size:68px}.mini-workspace{padding:25px 20px}.mini-type-grid{grid-template-columns:1fr}.profile-layout{grid-template-columns:1fr}.profile-main .avatar-choices{grid-template-columns:repeat(5,1fr)}}
+
+/* FINAL UI PASS — generous edges, illustrated mascots, syllabus-first learning */
+:root{
+ --bg:#FFFACD;--paper:#FFFFE0;--paper-2:#FAFAD2;--papaya:#FFEFD5;
+ --ink:#663C13;--muted:#80623F;--accent:#AD7747;--accent-deep:#663C13;
+ --line:#DCCB9A;--soft:#F3E6B8;--max:1580px;
+}
+body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.72}
+.site-header{max-width:1580px;height:84px;padding:0 54px;background:rgba(255,250,205,.98);border-bottom:1px solid rgba(102,60,19,.18)}
+main{max-width:1580px;padding:0 70px}
+.page{min-height:calc(100vh - 84px);padding:92px 0 150px}
+.page-head{max-width:1120px;margin-bottom:58px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.page-head h1{font-size:clamp(68px,6.5vw,104px);line-height:.95;color:var(--ink);margin:12px 0 22px}
+.page-note{font-size:17px;max-width:860px;color:var(--muted);line-height:1.85}
+.eyebrow,.section-label{color:var(--accent);font-size:11px;letter-spacing:.16em}
+.btn{min-height:46px;padding:13px 22px;border-radius:2px}
+.btn-primary{background:var(--ink);border-color:var(--ink)}
+.btn-secondary{background:var(--paper);border-color:#CBB986}
+.hero{min-height:720px;gap:100px}
+.hero h1{font-size:clamp(110px,11vw,180px)}
+.hero-lead{font-size:20px;max-width:620px}
+.hero-visual.hero-editorial{height:620px}
+.home-quick{margin-top:90px;padding:90px 0;gap:100px}
+.home-quick h2{font-size:54px}
+.quick-grid a{min-height:190px;padding:34px}
+.quick-grid b{font-size:34px}
+
+/* profile */
+.profile-layout{display:grid;grid-template-columns:390px minmax(0,1fr);gap:100px;align-items:start}
+.profile-card{padding:36px 38px!important;min-height:210px;border-top:2px solid var(--ink);background:rgba(255,255,224,.52)}
+.profile-card .profile-avatar{width:112px!important;height:112px!important;border:1px solid #CDB98C!important;background:var(--paper)!important;display:grid;place-items:center;border-radius:50%;overflow:hidden}
+.profile-avatar .avatar-art{width:92px;height:92px}
+.profile-card .profile-name{font:500 31px "Cormorant Garamond",serif!important;color:var(--ink)}
+.profile-main{min-width:0}
+.avatar-choices{display:grid!important;grid-template-columns:repeat(5,minmax(100px,1fr));gap:18px!important;margin-top:24px;padding:30px!important;border:1px solid var(--line);background:rgba(255,255,224,.5)}
+.avatar-choices button{min-width:0!important;min-height:136px!important;padding:13px 8px!important;border:1px solid transparent!important;border-radius:8px!important;background:var(--paper)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;color:var(--ink)!important}
+.avatar-choices button:hover{border-color:#CBB986!important;transform:translateY(-2px)}
+.avatar-choices button.selected{border:2px solid var(--accent)!important;background:var(--papaya)!important;box-shadow:0 5px 0 rgba(102,60,19,.07)}
+.avatar-choice-art{display:grid;place-items:center;width:86px;height:86px}
+.avatar-choice-art .avatar-art{width:84px;height:84px;display:block}
+.avatar-choices small{font-size:10px;color:var(--muted);white-space:nowrap}
+.profile-form>div{margin-bottom:38px}
+.profile-form>label{display:grid;gap:10px;max-width:620px;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:38px}
+.profile-form>label input{height:52px;padding:0 16px;border:1px solid #CDB98C;background:var(--paper);color:var(--ink);font-size:15px}
+.level-choice{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14px!important;margin-top:22px}
+.level-choice button{padding:22px!important;min-height:108px!important;border:1px solid var(--line)!important;background:var(--paper)!important;text-align:left!important}
+.level-choice button.selected{border-color:var(--accent)!important;background:var(--papaya)!important}
+.level-choice b{font:500 24px "Cormorant Garamond",serif}
+.level-choice small{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.profile-actions{display:flex;gap:12px;margin-top:30px}
+
+/* 15-lesson syllabus */
+.lesson-layout{grid-template-columns:300px minmax(0,1fr);gap:80px}
+.progress-panel{padding:28px 0}
+.progress-panel strong{font-size:34px}
+.lesson-list{border-top:2px solid var(--ink)}
+.syllabus-head{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.syllabus-head h2{font:500 38px "Cormorant Garamond",serif;margin:8px 0;color:var(--ink)}
+.syllabus-head p{font-size:13px;color:var(--muted);max-width:700px;margin:0}
+.syllabus-count{font-size:10px;letter-spacing:.16em;color:var(--accent);white-space:nowrap}
+.lesson-row{grid-template-columns:58px minmax(0,1fr) 120px 30px;gap:22px;padding:25px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,224,.18)}
+.lesson-row:hover{padding-left:26px;background:var(--papaya)}
+.lesson-row.current{background:rgba(255,239,213,.72);border-left:3px solid var(--accent)}
+.lesson-row.completed{background:rgba(250,250,210,.75)}
+.lesson-index{font:500 14px "Cormorant Garamond",serif;color:var(--accent)}
+.lesson-main b{font:500 25px "Noto Serif SC",serif;color:var(--ink)}
+.lesson-main small{font-size:11px;color:var(--muted);margin-top:4px}
+.lesson-status{font-size:10px;color:var(--muted);text-align:right}
+.lesson-row.current .lesson-status{color:var(--accent);font-weight:700}
+.lesson-open{font-size:20px;color:var(--accent);text-align:right}
+
+/* remove visual dead zones in study + mini test */
+.practice-shell{grid-template-columns:320px minmax(0,1fr);gap:80px}
+.practice-content{border-top:2px solid var(--ink);padding-top:0}
+.practice-context{padding:30px 0}
+.practice-context h2{font-size:38px}
+.mode-item{min-height:105px;padding:18px 8px}
+.mode-icon{width:48px;height:48px;border-radius:50%;background:var(--papaya);border:1px solid #CDB98C}
+.mode-item b{font-size:18px}
+.mode-item small{font-size:11px}
+.practice-session{min-height:340px;margin-top:35px;padding:38px 42px;background:var(--paper);border:1px solid #CDB98C;border-top:3px solid var(--accent);box-shadow:0 12px 30px rgba(102,60,19,.06)}
+.session-top h2{font-size:42px}
+.example{padding:24px;margin-top:34px;background:var(--papaya)}
+.example b{font-size:25px}
+.mini-category-grid{grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-left:0}
+.mini-category{min-height:290px;padding:36px;border-right:1px solid var(--line);background:rgba(255,255,224,.5)}
+.mini-category.active{background:var(--papaya);box-shadow:inset 0 -3px 0 var(--accent)}
+.mini-icon{width:62px;height:62px;border-radius:50%;margin:30px 0 34px}
+.mini-category b{font-size:34px}
+.mini-category small{font-size:12px;max-width:280px}
+.mini-workspace{margin-top:58px;padding:38px 42px;background:rgba(255,255,224,.75);border:1px solid var(--line);border-top:2px solid var(--ink);min-height:390px}
+.mini-workspace-head{font-size:11px;padding-bottom:25px}
+.mini-type-grid{gap:0;border-left:0}
+.mini-type-grid button{min-height:145px;padding:25px;border-right:1px solid var(--line);background:var(--paper)}
+.mini-type-grid button.active{background:var(--papaya);box-shadow:inset 0 -2px 0 var(--accent)}
+.mini-type-grid b{font-size:27px}
+.mini-question{margin-top:38px;padding-top:30px}
+.mini-prompt b{font-size:46px}
+.mini-options button,.order-options button,.drag-line>button{font-size:15px;padding:14px 24px;border-radius:2px}
+
+/* lesson detail */
+.lesson-detail{max-width:1580px;margin:auto;padding:90px 70px 150px}
+.lesson-detail.active{display:block}
+.lesson-module-head h1,.lesson-hero-head h1{font-size:clamp(64px,7vw,110px);line-height:.92}
+.lesson-section{margin-top:70px;padding-top:38px;border-top:2px solid var(--ink)}
+.vocab-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+.vocab-card{min-height:190px;padding:24px;border:1px solid var(--line);background:var(--paper)}
+.vocab-card:hover{background:var(--papaya);transform:translateY(-2px)}
+.text-list{gap:18px}.text-card{padding:30px;background:var(--paper);border:1px solid var(--line)}
+.lesson-modules{grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.lesson-modules a{min-height:160px;padding:25px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.lesson-modules a:hover{background:var(--papaya)}
+@media(max-width:1050px){
+ main{padding:0 42px}.site-header{padding:0 34px}
+ .avatar-choices{grid-template-columns:repeat(4,1fr)!important}
+ .profile-layout,.lesson-layout,.practice-shell{grid-template-columns:1fr;gap:45px}
+ .progress-panel{position:static}.mini-category-grid{grid-template-columns:1fr}
+ .lesson-modules{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ main{padding:0 22px}.site-header{padding:0 20px}
+ .page{padding-top:60px}.page-head h1{font-size:64px}
+ .avatar-choices{grid-template-columns:repeat(2,1fr)!important;padding:20px!important}
+ .level-choice{grid-template-columns:1fr!important}
+ .lesson-row{grid-template-columns:42px 1fr 25px}.lesson-status{display:none}
+ .mini-workspace{padding:25px 20px}.mini-type-grid{grid-template-columns:1fr!important}
+ .lesson-detail{padding:60px 22px 100px}.vocab-grid{grid-template-columns:1fr 1fr}
+ .lesson-modules{grid-template-columns:1fr}
+}
