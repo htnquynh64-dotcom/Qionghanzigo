@@ -134,6 +134,31 @@ function setupLearningTools(){
  $("[data-standalone-fill]").forEach(b=>b.onclick=()=>{const out=$("#standaloneFillResult");const ok=b.dataset.standaloneFill==="是";if(out)out.textContent=ok?"Chính xác: 我是中国人。":"Chưa đúng. Câu này cần 是.";if(ok)updateSkill("writing",1);});
  const chatSpeak=$("#chatSpeak"); if(chatSpeak)chatSpeak.onclick=()=>startStandaloneSpeech("#chatPrompt","#chatResult");
 }
+
+const miniQuestions={
+ matching:{title:"Nối từ",html:'<div class="mini-prompt"><b>你好</b><span>Nối với nghĩa đúng</span></div><div class="mini-options"><button data-mini-answer="Xin chào">Xin chào</button><button data-mini-answer="Cảm ơn">Cảm ơn</button><button data-mini-answer="Tạm biệt">Tạm biệt</button></div>',answer:"Xin chào"},
+ cloze:{title:"Đục lỗ",html:'<div class="mini-prompt"><b>我 ___ 中国人。</b><span>Chọn từ còn thiếu</span></div><div class="mini-options"><button data-mini-answer="是">是</button><button data-mini-answer="有">有</button><button data-mini-answer="在">在</button></div>',answer:"是"},
+ drag:{title:"Kéo chữ",html:'<div class="mini-prompt"><b>Kéo từ vào ô trống</b><span>我 ___ 中国人。</span></div><div class="drag-line"><div class="drop-zone" data-drop-zone>THẢ VÀO ĐÂY</div><button draggable="true" data-drag-word="是">是</button><button draggable="true" data-drag-word="有">有</button></div>',answer:"是"},
+ order:{title:"Xếp chữ",html:'<div class="mini-prompt"><b>Sắp xếp thành câu đúng</b><span>Chọn theo thứ tự</span></div><div class="order-options"><button data-order-word="好">好</button><button data-order-word="你">你</button><button data-order-word="！">！</button></div><div class="order-answer" id="orderAnswer"></div>',answer:"你好！"},
+ listen:{title:"Nghe chọn",html:'<div class="mini-prompt"><b>Nghe câu rồi chọn</b><span>Nghe và nhận diện</span></div><button class="audio-btn mini-audio" id="miniListen"><span>◉</span> Nghe câu</button><div class="mini-options"><button data-mini-answer="大家好！">大家好！</button><button data-mini-answer="谢谢！">谢谢！</button><button data-mini-answer="再见！">再见！</button></div>',answer:"大家好！"},
+ meaning:{title:"Hán tự · nghĩa",html:'<div class="mini-prompt"><b>谢谢</b><span>Chọn nghĩa</span></div><div class="mini-options"><button data-mini-answer="Cảm ơn">Cảm ơn</button><button data-mini-answer="Không có gì">Không có gì</button><button data-mini-answer="Xin chào">Xin chào</button></div>',answer:"Cảm ơn"}
+};
+function renderMiniType(type){
+ const q=miniQuestions[type]||miniQuestions.matching, box=$("#miniWorkspace");
+ if(!box)return;
+ box.innerHTML='<div class="mini-question-head"><span class="section-label">'+q.title+'</span><span>HSK 1 · trong phạm vi đã học</span></div>'+q.html+'<p class="mini-feedback" id="miniFeedback"></p>';
+ $("[data-mini-answer]").forEach(b=>b.onclick=()=>{const ok=b.dataset.miniAnswer===q.answer;$("#miniFeedback").textContent=ok?"Chính xác — tiếp tục nhé.":"Chưa đúng — thử lại từ nội dung bài đã học.";if(ok)updateSkill("reading",1);});
+ $("[data-order-word]").forEach(b=>b.onclick=()=>{const out=$("#orderAnswer");out.textContent=(out.textContent+" "+b.dataset.orderWord).trim();if(out.textContent==="你好！"){$("#miniFeedback").textContent="Chính xác — câu đã được xếp đúng.";updateSkill("writing",1);}});
+ const audio=$("#miniListen");if(audio)audio.onclick=()=>speak("大家好！");
+ $("[data-drag-word]").forEach(b=>{b.ondragstart=e=>e.dataTransfer.setData("text/plain",b.dataset.dragWord);});
+ const dz=$("[data-drop-zone]");if(dz){dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();const w=e.dataTransfer.getData("text/plain");dz.textContent=w;if(w===q.answer){$("#miniFeedback").textContent="Chính xác.";updateSkill("writing",1)}else $("#miniFeedback").textContent="Chưa đúng — thử lại.";};}
+}
+function setupMiniTests(){
+ const cats=$("[data-mini-category]"), label=$("#miniCategoryLabel");
+ cats.forEach(b=>b.onclick=()=>{cats.forEach(x=>x.classList.toggle("active",x===b));const names={lesson:"Ôn theo bài",mock:"Luyện đề thi thử",types:"Các dạng bài tập"};if(label)label.textContent=names[b.dataset.miniCategory]||"Dạng luyện";});
+ $("[data-mini-type]").forEach(b=>b.onclick=()=>{ $("[data-mini-type]").forEach(x=>x.classList.toggle("active",x===b));renderMiniType(b.dataset.miniType);});
+ if($("[data-mini-type]")){$("[data-mini-type]").classList.add("active");renderMiniType($("[data-mini-type]").dataset.miniType);}
+}
 function route(){
   const raw=(location.hash||"#home").slice(1);
   const parts=raw.split("/").filter(Boolean);
@@ -161,6 +186,7 @@ function route(){
     if(name==="notes" && $("#structuredNotesList")) renderNotes();
     if(name==="study" && $("#studyPanel")) renderStudy();
     if(name==="practice" && $("#quizBody")) renderQuiz();
+    if(name==="practice") setupMiniTests();
   }
 
   $$("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===name));
