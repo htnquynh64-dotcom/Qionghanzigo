@@ -154,10 +154,26 @@ function renderMiniType(type){
  const dz=$("[data-drop-zone]");if(dz){dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();const w=e.dataTransfer.getData("text/plain");dz.textContent=w;if(w===q.answer){$("#miniFeedback").textContent="Chính xác.";updateSkill("writing",1)}else $("#miniFeedback").textContent="Chưa đúng — thử lại.";};}
 }
 function setupMiniTests(){
- const cats=$("[data-mini-category]"), label=$("#miniCategoryLabel");
- cats.forEach(b=>b.onclick=()=>{cats.forEach(x=>x.classList.toggle("active",x===b));const names={lesson:"Ôn theo bài",mock:"Luyện đề thi thử",types:"Các dạng bài tập"};if(label)label.textContent=names[b.dataset.miniCategory]||"Dạng luyện";});
- $("[data-mini-type]").forEach(b=>b.onclick=()=>{ $("[data-mini-type]").forEach(x=>x.classList.toggle("active",x===b));renderMiniType(b.dataset.miniType);});
- if($("[data-mini-type]")){$("[data-mini-type]").classList.add("active");renderMiniType($("[data-mini-type]").dataset.miniType);}
+ const cats=$$("[data-mini-category]"),label=$("#miniCategoryLabel"),grid=$("#miniTypeGrid"),workspace=$("#miniWorkspace");
+ const typeMarkup=`<button data-mini-type="matching"><span>01</span><b>Nối từ</b><small>Nối Hán tự với nghĩa</small></button><button data-mini-type="cloze"><span>02</span><b>Đục lỗ</b><small>Chọn từ còn thiếu</small></button><button data-mini-type="drag"><span>03</span><b>Kéo chữ</b><small>Kéo từ vào vị trí đúng</small></button><button data-mini-type="order"><span>04</span><b>Xếp chữ</b><small>Sắp xếp thành câu</small></button><button data-mini-type="listen"><span>05</span><b>Nghe chọn</b><small>Nghe rồi chọn đáp án</small></button><button data-mini-type="meaning"><span>06</span><b>Hán tự · nghĩa</b><small>Nhận diện nhanh</small></button>`;
+ const mockMarkup=`<div class="mock-overview"><span class="section-label">ĐỀ THỬ HSK 1</span><h3>Đề tổng hợp · phạm vi đã học</h3><p>Đề sẽ chỉ lấy từ vựng, mẫu câu và kỹ năng mà bạn đã mở. Khi dữ liệu HSK 1 hoàn thiện, đề sẽ mở rộng theo cấu trúc đầy đủ.</p><div class="mock-parts"><span><b>01</b> Từ vựng</span><span><b>02</b> Ngữ pháp</span><span><b>03</b> Đọc · nghe</span></div><button class="btn btn-primary" id="startMock">Bắt đầu đề thử</button></div>`;
+ function bindTypes(){ $$("[data-mini-type]").forEach(b=>b.onclick=()=>{$$("[data-mini-type]").forEach(x=>x.classList.toggle("active",x===b));renderMiniType(b.dataset.miniType);}); }
+ cats.forEach(b=>b.onclick=()=>{
+   cats.forEach(x=>x.classList.toggle("active",x===b));
+   const category=b.dataset.miniCategory;
+   if(category==="mock"){
+     if(label)label.textContent="Luyện đề thi thử";
+     if(grid)grid.innerHTML=mockMarkup;
+     if(workspace){workspace.innerHTML='<div class="mini-question-head"><span class="section-label">SẴN SÀNG</span><span>HSK 1 · theo phạm vi đã học</span></div><div class="mini-question"><div class="mini-prompt"><b>Đề thử HSK 1</b><span>Chọn Bắt đầu đề thử để vào bài.</span></div></div>';}
+     if($("#startMock"))$("#startMock").onclick=()=>{if(grid)grid.innerHTML=typeMarkup;bindTypes();if(label)label.textContent="Các dạng trong đề";renderMiniType("matching");};
+   }else{
+     if(label)label.textContent=category==="types"?"Các dạng bài tập":"Ôn theo bài";
+     if(grid)grid.innerHTML=typeMarkup;
+     bindTypes();
+     renderMiniType("matching");
+   }
+ });
+ if(cats[0])cats[0].click();
 }
 function route(){
   const raw=(location.hash||"#home").slice(1);
@@ -275,7 +291,7 @@ function renderProfile(){
    updateProfilePreview();
    return;
  }
- selectedAvatar=p?.avatar||"cat-bow"; selectedLevel=p?.level||"HSK 1";
+ selectedAvatar=(p?.avatar&&avatarSets[p.avatar])?p.avatar:"cat-bow"; selectedLevel=p?.level||"HSK 1";
  hydrateAvatarChoices();
  $("#profileDisplayName").value=p?.displayName||u.name||"";
  $$(".avatar-choices button").forEach(b=>b.classList.toggle("selected",b.dataset.avatar===selectedAvatar));
