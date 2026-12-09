@@ -264,16 +264,19 @@ const acc={bow:`<path d="M32 18Q20 7 18 19Q20 27 33 21M40 18Q52 7 54 19Q52 27 39
 return `<svg class="avatar-art" viewBox="0 0 96 96" aria-label="${name}" role="img">${ears}<circle cx="48" cy="48" r="31" fill="${face}" stroke="${accent}" stroke-width="2"/><ellipse cx="36" cy="49" rx="5.5" ry="7" fill="#4A382E"/><ellipse cx="60" cy="49" rx="5.5" ry="7" fill="#4A382E"/><circle cx="38" cy="47" r="2" fill="#FFFDF5"/><circle cx="62" cy="47" r="2" fill="#FFFDF5"/><ellipse cx="29" cy="59" rx="6" ry="3" fill="#E89DA5" opacity=".7"/><ellipse cx="67" cy="59" rx="6" ry="3" fill="#E89DA5" opacity=".7"/><path d="M44 61Q48 65 52 61" fill="none" stroke="#8B5B52" stroke-width="2" stroke-linecap="round"/>${acc}</svg>`;}
 
 let selectedAvatar="cat-bow",selectedLevel="HSK 1";
+function hydrateAvatarChoices(){ $(".avatar-choices button").forEach(b=>{const box=b.querySelector(".avatar-choice-art");if(box)box.innerHTML=avatarSVG(b.dataset.avatar);}); }
 function renderProfile(){
  const p=getProfile(),u=currentUser();
  if(!u){
    selectedAvatar="cat-bow"; selectedLevel="HSK 1";
+   hydrateAvatarChoices();
    if($("#profileDisplayName")) $("#profileDisplayName").value="";
    if($("#profileMessage")) $("#profileMessage").innerHTML='Bạn cần <a href="./login.html?next=%23profile">đăng nhập</a> hoặc <a href="./register.html">đăng ký</a> để lưu hồ sơ.';
    updateProfilePreview();
    return;
  }
- selectedAvatar=p?.avatar||"🐱"; selectedLevel=p?.level||"HSK 1";
+ selectedAvatar=p?.avatar||"cat-bow"; selectedLevel=p?.level||"HSK 1";
+ hydrateAvatarChoices();
  $("#profileDisplayName").value=p?.displayName||u.name||"";
  $$(".avatar-choices button").forEach(b=>b.classList.toggle("selected",b.dataset.avatar===selectedAvatar));
  $$(".level-choice button").forEach(b=>b.classList.toggle("selected",b.dataset.level===selectedLevel));
@@ -292,7 +295,7 @@ function updateProfilePreview(){
  const vc=$("#profileVocabCount");if(vc)vc.textContent=vocabCount+" / 500";
  setSkill("reading","#skillReading","#skillReadingBar");setSkill("listening","#skillListening","#skillListeningBar");setSkill("speaking","#skillSpeaking","#skillSpeakingBar");setSkill("writing","#skillWriting","#skillWritingBar");
 }
-$$(".avatar-choices button").forEach(b=>b.onclick=()=>{selectedAvatar=b.dataset.avatar;$$(".avatar-choices button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()});
+$(".avatar-choices button").forEach(b=>b.onclick=()=>{selectedAvatar=b.dataset.avatar;$$(".avatar-choices button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()});
 $(".level-choice button").forEach(b=>{b.onclick=()=>{if(b.dataset.level!=="HSK 1"){showToast("HSK 2 và HSK 3 đang được hoàn thiện.","error");return}selectedLevel=b.dataset.level;$(".level-choice button").forEach(x=>x.classList.toggle("selected",x===b));updateProfilePreview()}});
 if($("#profileDisplayName"))$("#profileDisplayName").oninput=updateProfilePreview;
 if($("#profileForm"))$("#profileForm").onsubmit=e=>{e.preventDefault();const u=currentUser();if(!u)return;const old=getProfile()||{};setProfile({displayName:$("#profileDisplayName").value.trim(),avatar:selectedAvatar,level:selectedLevel,xp:old.xp||0,skills:old.skills||{reading:0,listening:0,speaking:0,writing:0},vocabLearned:old.vocabLearned||[],createdAt:old.createdAt||new Date().toISOString()});const a=authLoad(),i=a.findIndex(x=>x.email===u.email);if(i>=0){a[i].name=$("#profileDisplayName").value.trim();localStorage.setItem(AUTH_KEY,JSON.stringify(a));setSession(a[i])}updateAccountUI();showToast("Hồ sơ đã được lưu.");location.hash="profile"};
@@ -303,6 +306,6 @@ if($("#quizBody"))renderQuiz();
 if($("#structuredNotesList"))renderNotes();
 if($("#studyPanel"))renderStudy();
 updateAccountUI();
-if($("#profileForm"))renderProfile();
+if($("#profileForm")){hydrateAvatarChoices();renderProfile();}
 route();
 if(window.lucide)lucide.createIcons();
