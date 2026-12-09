@@ -38,33 +38,84 @@ function renderLessonDetail(no){
 function addXP(amount,lessonNo){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"cat-bow",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.xp=(p.xp||0)+amount;const progress=getProgress(),u=currentUser();if(u){progress[u.email]=progress[u.email]||{};progress[u.email][lessonNo]={status:lessonNo&&amount===30?"completed":"learning",xp:p.xp,updatedAt:new Date().toISOString()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}setProfile(p);updateProfilePreview();showToast("+"+amount+" XP · Tiến độ đã lưu.")}
 
 function renderLessonModule(no,part){
- const l=lessons.find(function(x){return x[0]===no;})||lessons[0];
+ const l=lessons.find(x=>x[0]===no)||lessons[0];
  const titles={overview:"Tổng quan",vocab:"Từ vựng",grammar:"Ngữ pháp",listen:"Luyện nghe",speak:"Luyện nói",test:"Mini test"};
+ const words=no==="01"?[
+  ["你好","nǐ hǎo","xin chào"],["好","hǎo","tốt, khỏe, hay"],["您","nín","ngài, ông/bà"],["你们","nǐ men","các bạn"],["们","men","hậu tố số nhiều"],["大家","dà jiā","mọi người"],["老师","lǎo shī","thầy giáo, cô giáo"],["学生","xué sheng","học sinh, học viên"],["同学","tóng xué","bạn học"],["谢谢","xiè xie","cảm ơn"],["不客气","bú kè qi","không có gì"],["再见","zài jiàn","tạm biệt"]
+ ]:[];
  let body="";
  if(part==="vocab"){
-  const words=[["你好","nǐ hǎo","xin chào"],["好","hǎo","tốt, khỏe, hay"],["您","nín","ngài, ông/bà"],["你们","nǐ men","các bạn"],["们","men","hậu tố số nhiều"],["大家","dà jiā","mọi người"],["老师","lǎo shī","thầy giáo, cô giáo"],["学生","xué sheng","học sinh, học viên"],["同学","tóng xué","bạn học"],["谢谢","xiè xie","cảm ơn"],["不客气","bú kè qi","không có gì"],["再见","zài jiàn","tạm biệt"]];
-  body='<div class="module-vocab-grid">'+words.map(function(v,i){return '<button class="module-word" type="button" data-mword="'+v[0]+'"><span>'+String(i+1).padStart(2,"0")+'</span><strong>'+v[0]+'</strong><small>'+v[1]+' · '+v[2]+'</small><i data-lucide="volume-2"></i></button>';}).join("")+'</div><div class="module-tip"><b>Mẹo học:</b> nghe → nhìn chữ → đọc thành tiếng → tự đặt một câu ngắn.</div>';
+  body='<div class="module-intro"><span class="section-label">HỌC TỪNG TỪ</span><h2>Nhìn chữ · nghe âm · nhớ nghĩa</h2><p>Nhấn vào từng từ để nghe phát âm. Sau khi nhớ, đánh dấu từ đã học.</p></div><div class="module-vocab-grid">'+(words.length?words.map((v,i)=>'<article class="module-word-card"><button class="module-word" type="button" data-mword="'+v[0]+'"><span>'+String(i+1).padStart(2,"0")+'</span><strong>'+v[0]+'</strong><small>'+v[1]+'</small><em>'+v[2]+'</em><i data-lucide="volume-2"></i></button><button class="word-learn" type="button" data-learn-word="'+v[0]+'">Tôi nhớ</button></article>').join(""):'<div class="lesson-data-state"><strong>Nội dung bài học đang được chuẩn hóa.</strong><p>Khung học đã sẵn sàng; dữ liệu chỉ được mở khi đã được đối chiếu với giáo trình.</p></div>')+'</div>';
  }else if(part==="grammar"){
-  body='<div class="grammar-board"><article><span>01</span><h3>Chào hỏi</h3><b>你 / 您 / 你们 / 大家 + 好</b><p>你好！<br>老师，您好！<br>大家好！</p></article><article><span>02</span><h3>Hậu tố số nhiều</h3><b>Danh từ chỉ người + 们</b><p>学生 → 学生们<br>同学 → 同学们</p></article><article><span>03</span><h3>Cảm ơn & đáp lời</h3><b>谢谢 → 不客气</b><p>谢谢！<br>不客气！</p></article></div>';
+  body='<div class="module-intro"><span class="section-label">NGỮ PHÁP</span><h2>Cấu trúc trọng tâm</h2></div>'+(no==="01"?'<div class="grammar-board"><article><span>01</span><h3>Chào hỏi</h3><b>你 / 您 / 你们 / 大家 + 好</b><p>你好！<br>老师，您好！<br>大家好！</p></article><article><span>02</span><h3>Hậu tố số nhiều</h3><b>Danh từ chỉ người + 们</b><p>学生 → 学生们<br>同学 → 同学们</p></article><article><span>03</span><h3>Cảm ơn & đáp lời</h3><b>谢谢 → 不客气</b><p>谢谢！<br>不客气！</p></article></div>':'<div class="lesson-data-state"><strong>Chưa mở nội dung ngoài phạm vi dữ liệu đã kiểm chứng.</strong><p>Bài này đã có trong chương trình HSK 1; phần ngữ pháp sẽ được đưa vào khi dữ liệu nguồn được đối chiếu.</p></div>');
  }else if(part==="listen"){
-  body='<div class="module-listen"><div class="listen-quote">“大家好！老师，您好！”</div><button class="audio-btn" id="modulePlay"><i data-lucide="volume-2"></i> Nghe câu mẫu</button><label>Nghe xong, chép lại câu<input id="moduleListenAnswer" placeholder="Nhập câu tiếng Trung"></label><button class="btn btn-secondary" id="moduleListenCheck">Kiểm tra</button><p id="moduleListenResult"></p></div>';
+  body='<div class="exercise-workspace"><div class="exercise-prompt"><span class="section-label">NGHE · 01</span><h2>Nghe và chép lại</h2><p>Nghe câu mẫu, sau đó nhập đúng câu tiếng Trung.</p></div><div class="exercise-stage"><button class="audio-btn audio-large" id="modulePlay"><i data-lucide="volume-2"></i><span>Nghe câu</span></button><div class="listen-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><label class="exercise-field">Câu trả lời<input id="moduleListenAnswer" autocomplete="off" placeholder="Nhập câu tiếng Trung"></label><div class="exercise-actions"><button class="btn btn-primary" id="moduleListenCheck">Kiểm tra</button><span id="moduleListenResult" class="exercise-feedback"></span></div></div></div>';
  }else if(part==="speak"){
-  body='<div class="module-speak"><div><span class="section-label">Tình huống</span><h2>Gặp giáo viên đầu buổi học</h2><p>Hãy nói: “老师，您好！”</p></div><button class="voice-btn" id="moduleSpeak"><i data-lucide="mic-2"></i> Bắt đầu nói</button><p id="moduleSpeakResult"></p></div>';
+  body='<div class="exercise-workspace"><div class="exercise-prompt"><span class="section-label">NÓI · 01</span><h2>Phản xạ bằng câu đã học</h2><p>Tình huống: gặp giáo viên đầu buổi học.</p></div><div class="speech-stage"><div class="speech-target"><small>Hãy nói</small><strong>老师，您好！</strong><em>lǎo shī, nín hǎo</em></div><button class="voice-btn voice-large" id="moduleSpeak"><i data-lucide="mic-2"></i><span>Bắt đầu nói</span></button><p id="moduleSpeakResult" class="exercise-feedback"></p></div></div>';
  }else if(part==="test"){
-  body='<div class="module-test"><p>Mini test của bài sẽ kiểm tra từ vựng, mẫu câu và nhận diện bài khóa.</p><a class="btn btn-primary" href="#practice">Mở khu luyện tập <i data-lucide="arrow-right"></i></a></div>';
+  if(no==="01"){
+   body='<div class="exercise-workspace test-workspace"><div class="test-top"><div><span class="section-label">MINI TEST · BÀI 01</span><h2>Kiểm tra trước khi sang bài mới</h2><p>5 câu · từ vựng và mẫu câu trong Bài 01.</p></div><strong id="lessonTestCount">01 / 05</strong></div><div id="lessonTestBody"></div><div class="exercise-actions"><span id="lessonTestFeedback" class="exercise-feedback"></span><button class="btn btn-primary" id="lessonTestNext">Kiểm tra</button></div></div>';
+  }else{
+   body='<div class="lesson-data-state"><span class="section-label">MINI TEST</span><strong>Chưa mở đề ngoài phạm vi dữ liệu đã kiểm chứng.</strong><p>Bài '+l[0]+' vẫn có đầy đủ cấu trúc học: từ vựng → bài khóa → ngữ pháp → nghe → nói → kiểm tra.</p></div>';
+  }
  }else{
-  body='<div class="module-overview"><div class="module-time"><span>Thời lượng gợi ý</span><strong>20–30 phút</strong></div><div><h2>'+l[1]+'</h2><p>Đi theo đúng mạch: từ vựng → bài khóa → ngữ pháp → kỹ năng → mini test.</p></div></div>';
+  body='<div class="module-overview"><div class="module-time"><span>THỜI LƯỢNG GỢI Ý</span><strong>20–30 phút</strong></div><div><span class="section-label">LỘ TRÌNH BÀI '+l[0]+'</span><h2>'+l[1]+'</h2><p>Đi theo đúng mạch: học nội dung → luyện từng kỹ năng → làm mini test → ghi nhận tiến độ.</p></div></div><div class="module-overview-list"><a href="#lesson/'+l[0]+'/vocab"><b>01</b><span><strong>Từ vựng</strong><small>Nhận diện · phát âm · nghĩa</small></span><i data-lucide="arrow-right"></i></a><a href="#lesson/'+l[0]+'/grammar"><b>02</b><span><strong>Ngữ pháp</strong><small>Cấu trúc trọng tâm</small></span><i data-lucide="arrow-right"></i></a><a href="#lesson/'+l[0]+'/listen"><b>03</b><span><strong>Luyện nghe</strong><small>Nghe · chép · kiểm tra</small></span><i data-lucide="arrow-right"></i></a><a href="#lesson/'+l[0]+'/speak"><b>04</b><span><strong>Luyện nói</strong><small>Phản xạ bằng câu đã học</small></span><i data-lucide="arrow-right"></i></a><a href="#lesson/'+l[0]+'/test"><b>05</b><span><strong>Mini test</strong><small>Kiểm tra trước khi sang bài</small></span><i data-lucide="arrow-right"></i></a></div>';
  }
- const step=part==="overview"?"00":({"vocab":"01","grammar":"02","listen":"03","speak":"04","test":"05"}[part]);
+ const step=part==="overview"?"00":({vocab:"01",grammar:"02",listen:"03",speak:"04",test:"05"}[part]);
  const next=part==="overview"?"vocab":part==="vocab"?"grammar":part==="grammar"?"listen":part==="listen"?"speak":part==="speak"?"test":null;
  const action=part==="test"?"Hoàn thành bài học":part==="overview"?"Vào từ vựng":"Sang "+titles[next].toLowerCase();
- $("#lessonDetailContent").innerHTML='<div class="lesson-module-head"><div><span class="eyebrow">HSK 1 · BÀI '+l[0]+' · '+titles[part]+'</span><h1>'+titles[part]+'</h1><p>'+l[1]+' · '+l[2]+'</p></div><div class="lesson-module-progress"><span>'+step+'</span></div></div><div class="lesson-mini-nav">'+Object.keys(titles).map(function(k){return '<a class="'+(k===part?"active":"")+'" href="#lesson/'+l[0]+'/'+k+'">'+titles[k]+'</a>';}).join("")+'</div><section class="lesson-module-body">'+body+'</section><div class="lesson-step-footer"><button class="btn btn-primary" id="completeLessonStep">'+action+' <i data-lucide="arrow-right"></i></button><a class="btn btn-secondary" href="#learn">Danh sách bài</a></div>';
+ $("#lessonDetailContent").innerHTML='<div class="lesson-module-head"><div><span class="eyebrow">HSK 1 · BÀI '+l[0]+' · '+titles[part]+'</span><h1>'+titles[part]+'</h1><p>'+l[1]+' · '+l[2]+'</p></div><div class="lesson-module-progress"><span>'+step+'</span><small>05</small></div></div><nav class="lesson-mini-nav" aria-label="Các phần của bài">'+Object.keys(titles).map(k=>'<a class="'+(k===part?"active":"")+'" href="#lesson/'+l[0]+'/'+k+'">'+titles[k]+'</a>').join("")+'</nav><section class="lesson-module-body">'+body+'</section><div class="lesson-step-footer"><button class="btn btn-primary" id="completeLessonStep">'+action+' <i data-lucide="arrow-right"></i></button><a class="btn btn-secondary" href="#learn">Danh sách bài</a></div>';
  if(window.lucide)lucide.createIcons();
- if($("#completeLessonStep"))$("#completeLessonStep").onclick=function(){if(part==="overview"){location.hash="lesson/"+l[0]+"/vocab";return;}addXP(part==="test"?30:10,l[0]);if(next){location.hash="lesson/"+l[0]+"/"+next;}else{const following=lessons.find(function(x){return x[0]===String(Number(l[0])+1).padStart(2,"0");});location.hash=following?"lesson/"+following[0]+"/overview":"home";}};
- $$("[data-mword]").forEach(function(b){b.onclick=function(){speak(b.dataset.mword);b.classList.toggle("heard");};});
- if($("#modulePlay"))$("#modulePlay").onclick=function(){speak("大家好！老师，您好！");};
- if($("#moduleListenCheck"))$("#moduleListenCheck").onclick=function(){const v=$("#moduleListenAnswer").value.trim();$("#moduleListenResult").textContent=v==="大家好！老师，您好！"?"Chính xác.":"Hãy nghe lại và thử thêm một lần.";};
- if($("#moduleSpeak"))$("#moduleSpeak").onclick=function(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("#moduleSpeakResult").textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";return;}const r=new R();r.lang="zh-CN";r.onresult=function(e){$("#moduleSpeakResult").textContent="Bạn nói: "+e.results[0][0].transcript;updateSkill("speaking",1);};r.onerror=function(){$("#moduleSpeakResult").textContent="Chưa nghe rõ.";};r.start();$("#moduleSpeakResult").textContent="Đang nghe…";};
+
+ $$( "[data-mword]" ).forEach(b=>b.onclick=()=>speak(b.dataset.mword));
+ $$("[data-learn-word]").forEach(b=>b.onclick=()=>{markVocabLearned(b.dataset.learnWord);b.textContent="Đã ghi nhớ";b.disabled=true;});
+ if($("#modulePlay"))$("#modulePlay").onclick=()=>speak("大家好！老师，您好！");
+ if($("#moduleListenCheck"))$("#moduleListenCheck").onclick=()=>{
+   const v=$("#moduleListenAnswer").value.trim().replace(/\\s+/g," ");
+   const ok=v==="大家好！老师，您好！";
+   $("#moduleListenResult").textContent=ok?"Chính xác · +1 nghe +1 viết":"Chưa khớp · hãy nghe lại";
+   if(ok){updateSkill("listening",1);updateSkill("writing",1);}
+ };
+ if($("#moduleSpeak"))$("#moduleSpeak").onclick=()=>{
+   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!R){$("#moduleSpeakResult").textContent="Trình duyệt chưa hỗ trợ nhận diện giọng nói.";return;}
+   const r=new R();r.lang="zh-CN";r.interimResults=false;
+   r.onresult=e=>{$("#moduleSpeakResult").textContent="Bạn nói: "+e.results[0][0].transcript;updateSkill("speaking",1);};
+   r.onerror=()=>$("#moduleSpeakResult").textContent="Chưa nghe rõ · thử lại";
+   r.start();$("#moduleSpeakResult").textContent="Đang nghe…";
+ };
+
+ if($("#lessonTestBody")){
+   const qs=[
+    ["“你好” có nghĩa là gì?",["Cảm ơn","Xin chào","Tạm biệt","Không có gì"],1],
+    ["Cách gọi lịch sự “ngài / ông / bà” trong Bài 01 là:",["你","您","你们","们"],1],
+    ["“谢谢！” đáp lại tự nhiên là:",["再见！","你好！","不客气！","大家好！"],2],
+    ["Danh từ chỉ người + “们” tạo dạng số nhiều. “同学” thành:",["同学好","同学们","同学您","同学不"],1],
+    ["Câu “老师，再见！” dùng để:",["Chào giáo viên","Cảm ơn giáo viên","Tạm biệt giáo viên","Giới thiệu giáo viên"],2]
+   ];
+   let ti=0,score=0,answered=false;
+   const draw=()=>{
+    const q=qs[ti];$("#lessonTestCount").textContent=String(ti+1).padStart(2,"0")+" / 05";
+    $("#lessonTestBody").innerHTML='<div class="test-question"><span>CÂU '+String(ti+1).padStart(2,"0")+'</span><h3>'+q[0]+'</h3><div class="test-options">'+q[1].map((o,i)=>'<button type="button" data-test-answer="'+i+'">'+String.fromCharCode(65+i)+'<span>'+o+'</span></button>').join("")+'</div></div>';
+    answered=false;$("#lessonTestFeedback").textContent="";$("#lessonTestNext").textContent="Kiểm tra";
+    $$("[data-test-answer]").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=+b.dataset.testAnswer===q[2];if(ok)score++;b.classList.add(ok?"correct":"wrong");$("#lessonTestFeedback").textContent=ok?"Chính xác.":"Chưa đúng. Đáp án đúng: "+q[1][q[2]];$$("[data-test-answer]").forEach(x=>{if(+x.dataset.testAnswer===q[2])x.classList.add("correct")});$("#lessonTestNext").textContent=ti<qs.length-1?"Câu tiếp theo":"Xem kết quả";});
+   };
+   draw();
+   $("#lessonTestNext").onclick=()=>{
+     if(!answered){$("#lessonTestFeedback").textContent="Hãy chọn một đáp án.";return;}
+     if(ti<qs.length-1){ti++;draw();}else{
+       $("#lessonTestBody").innerHTML='<div class="test-result"><span class="section-label">KẾT QUẢ</span><strong>'+score+' / 5</strong><p>'+(score>=4?"Rất tốt. Bạn có thể sang bài tiếp theo.":"Hãy ôn lại phần từ vựng và bài khóa rồi thử lại.")+'</p></div>';
+       $("#lessonTestFeedback").textContent="";$("#lessonTestNext").textContent="Hoàn tất";
+       $("#lessonTestNext").onclick=()=>{if(score>=4){addXP(30,no);const following=lessons.find(x=>x[0]===String(Number(no)+1).padStart(2,"0"));location.hash=following?"#lesson/"+following[0]+"/overview":"#home";}else{$("#lessonTestFeedback").textContent="Cần đạt ít nhất 4/5 để hoàn thành bài.";}}; 
+     }
+   };
+ }
+ if($("#completeLessonStep"))$("#completeLessonStep").onclick=()=>{
+   if(part==="overview"){location.hash="#lesson/"+l[0]+"/vocab";return;}
+   if(part==="test"){$("#lessonTestNext")?.click();return;}
+   addXP(10,l[0]);
+   if(next)location.hash="#lesson/"+l[0]+"/"+next;
+ };
 }
 
 function updateSkill(skill,amount=1){const p=getProfile()||{displayName:currentUser()?.name||"",avatar:"cat-bow",level:"HSK 1",xp:0,skills:{reading:0,listening:0,speaking:0,writing:0},vocabLearned:[]};p.skills=p.skills||{reading:0,listening:0,speaking:0,writing:0};p.skills[skill]=(p.skills[skill]||0)+amount;setProfile(p);updateProfilePreview()}
@@ -190,7 +241,8 @@ function route(){
     const part=["overview","vocab","grammar","listen","speak","test"].includes(parts[2])?parts[2]:"overview";
     if(detail){
       detail.classList.add("active");
-      renderLessonModule(no,part);
+      if(part==="overview") renderLessonDetail(no);
+      else renderLessonModule(no,part);
     }
   }else{
     const page=$("#"+(valid.includes(name)?name:"home"));
