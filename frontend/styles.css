@@ -1095,3 +1095,82 @@ footer{
   footer{padding-left:20px!important;padding-right:20px!important}
   .page-head{padding-left:4px;padding-right:4px}
 }
+
+
+/* LESSON / EXERCISE WORKSPACE — real working area, not empty cards */
+.lesson-detail{width:100%;max-width:none!important;margin:0;padding:0 48px 120px!important}
+.lesson-detail-content{width:100%}
+.lesson-module-head{grid-template-columns:minmax(0,1fr) 90px!important;gap:50px!important;padding:78px 8px 34px!important}
+.lesson-module-progress{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;color:var(--accent)}
+.lesson-module-progress span{font:500 58px/1 "Cormorant Garamond","Noto Serif SC",serif}
+.lesson-module-progress small{font-size:10px;letter-spacing:.12em}
+.lesson-mini-nav{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 8px;overflow:auto}
+.lesson-mini-nav a{padding:18px 22px 17px;font-size:12px;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
+.lesson-mini-nav a:first-child{padding-left:0}
+.lesson-mini-nav a.active{color:var(--ink);border-color:var(--accent);font-weight:700}
+.lesson-module-body{padding:58px 8px 20px;min-height:430px}
+.module-intro{max-width:760px;margin-bottom:32px}
+.module-intro h2,.exercise-prompt h2{font:500 42px/1.08 "Cormorant Garamond","Noto Serif SC",serif;margin:8px 0 12px}
+.module-intro p,.exercise-prompt p{font-size:15px;color:var(--muted);max-width:650px}
+.module-vocab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.module-word-card{background:var(--paper);min-height:220px;display:flex;flex-direction:column}
+.module-word{position:relative;display:flex;flex:1;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:transparent;padding:27px;gap:7px;color:var(--ink)}
+.module-word span{font-size:10px;color:var(--accent);letter-spacing:.12em}
+.module-word strong{font:500 48px/1.05 "Noto Serif SC",serif;margin-top:8px}
+.module-word small{font-size:12px;color:var(--muted)}
+.module-word em{font-style:normal;font-size:13px;color:var(--ink)}
+.module-word i{position:absolute;right:22px;top:25px;color:var(--accent)}
+.word-learn{border:0;border-top:1px solid var(--line);background:var(--paper-2);color:var(--accent);text-align:left;padding:12px 27px;font-size:11px;font-weight:700}
+.word-learn:disabled{opacity:.55}
+.lesson-data-state{max-width:760px;padding:36px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.lesson-data-state strong{display:block;font:500 30px/1.2 "Cormorant Garamond","Noto Serif SC",serif;margin:8px 0 12px}
+.lesson-data-state p{color:var(--muted);font-size:14px;max-width:620px}
+.exercise-workspace{max-width:920px}
+.exercise-prompt{margin-bottom:36px}
+.exercise-stage,.speech-stage{background:var(--paper-2);padding:56px 58px;border-top:2px solid var(--ink);min-height:320px}
+.audio-large,.voice-large{min-width:210px;min-height:64px;justify-content:center;font-size:13px}
+.listen-wave{height:48px;display:flex;align-items:center;gap:5px;margin:32px 0}
+.listen-wave span{width:2px;height:var(--h,18px);background:var(--accent);display:block}
+.listen-wave span:nth-child(1){--h:12px}.listen-wave span:nth-child(2){--h:28px}.listen-wave span:nth-child(3){--h:42px}.listen-wave span:nth-child(4){--h:23px}.listen-wave span:nth-child(5){--h:35px}
+.exercise-field{display:block;max-width:680px;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.exercise-field input{display:block;width:100%;margin-top:10px;padding:17px 18px;border:1px solid var(--line);background:var(--paper);font-size:16px;color:var(--ink);outline:none}
+.exercise-field input:focus{border-color:var(--accent)}
+.exercise-actions{display:flex;align-items:center;gap:18px;margin-top:24px;min-height:42px}
+.exercise-feedback{font-size:12px;color:var(--accent)}
+.speech-target{display:flex;flex-direction:column;gap:8px;margin-bottom:34px}
+.speech-target small{font-size:10px;letter-spacing:.14em;color:var(--accent)}
+.speech-target strong{font:500 52px/1.15 "Noto Serif SC",serif}
+.speech-target em{font-style:normal;color:var(--muted);font-size:13px}
+.test-workspace{max-width:980px}
+.test-top{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:34px}
+.test-top h2{font:500 40px/1.1 "Cormorant Garamond","Noto Serif SC",serif;margin:7px 0}
+.test-top p{color:var(--muted);margin:0}
+.test-top>strong{font:500 24px "Cormorant Garamond",serif;color:var(--accent)}
+.test-question{border-top:2px solid var(--ink);padding-top:32px}
+.test-question>span{font-size:10px;color:var(--accent);letter-spacing:.14em}
+.test-question h3{font:500 32px/1.25 "Cormorant Garamond","Noto Serif SC",serif;margin:14px 0 25px;max-width:800px}
+.test-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.test-options button{min-height:64px;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;gap:16px;text-align:left;padding:15px 18px;color:var(--ink)}
+.test-options button:first-letter{color:var(--accent)}
+.test-options button:hover{border-color:var(--accent);background:var(--paper-2)}
+.test-options button.correct{border-color:#6F8A59;background:#EEF2E7}
+.test-options button.wrong{border-color:#A85A4A;background:#F6EAE6}
+.test-options button>span{font-size:14px}
+.test-result{padding:55px 0;border-top:2px solid var(--ink)}
+.test-result strong{display:block;font:500 86px/1 "Cormorant Garamond",serif;color:var(--accent);margin:15px 0}
+.test-result p{font-size:15px;color:var(--muted)}
+.module-overview{display:grid;grid-template-columns:260px minmax(0,720px);gap:70px;padding:38px 0 50px;border-top:2px solid var(--ink)}
+.module-time{display:flex;flex-direction:column;gap:7px}
+.module-time span{font-size:10px;letter-spacing:.13em;color:var(--accent)}
+.module-time strong{font:500 30px "Cormorant Garamond",serif}
+.module-overview h2{font:500 52px/1.05 "Cormorant Garamond","Noto Serif SC",serif;margin:8px 0 14px}
+.module-overview p{font-size:15px;color:var(--muted);max-width:620px}
+.module-overview-list{max-width:980px;border-top:1px solid var(--line)}
+.module-overview-list a{display:grid;grid-template-columns:55px 1fr 30px;align-items:center;gap:20px;padding:21px 0;border-bottom:1px solid var(--line)}
+.module-overview-list a:hover{padding-left:10px;background:linear-gradient(90deg,var(--paper-2),transparent)}
+.module-overview-list b{font:500 25px "Cormorant Garamond",serif;color:var(--accent)}
+.module-overview-list strong{display:block;font-size:14px}.module-overview-list small{color:var(--muted);font-size:11px}
+.lesson-step-footer{display:flex;gap:12px;align-items:center;padding:28px 8px 0;border-top:1px solid var(--line)}
+@media(max-width:1000px){.lesson-detail{padding-left:34px!important;padding-right:34px!important}.module-vocab-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.lesson-detail{padding-left:20px!important;padding-right:20px!important}.lesson-module-head{grid-template-columns:1fr!important}.lesson-module-progress{justify-content:flex-start}.module-vocab-grid{grid-template-columns:1fr 1fr}.module-overview{grid-template-columns:1fr;gap:28px}.test-options{grid-template-columns:1fr}.exercise-stage,.speech-stage{padding:32px 24px}.speech-target strong{font-size:38px}.module-word strong{font-size:38px}.lesson-step-footer{padding-left:0;padding-right:0}}
+@media(max-width:480px){.module-vocab-grid{grid-template-columns:1fr}.lesson-mini-nav a{padding-right:15px}.lesson-module-body{padding-left:0;padding-right:0}}
