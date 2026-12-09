@@ -996,3 +996,39 @@ main{max-width:1580px;padding:0 70px}
 .avatar-art{display:block;width:100%;height:100%;overflow:visible}
 .profile-card .avatar-art{width:100%;height:100%}
 @media(max-width:650px){.mock-parts{grid-template-columns:1fr}.mock-overview h3{font-size:32px}}
+
+
+/* FINAL SPACING PASS — no outer frame, generous inner breathing room */
+html,body{border:0!important;outline:0!important}
+body{background:var(--bg)}
+.site-header{border-left:0!important;border-right:0!important;border-top:0!important}
+main{border:0!important;outline:0!important}
+.page{border:0!important;outline:0!important}
+footer{border-left:0!important;border-right:0!important;border-bottom:0!important}
+
+/* Keep content away from the inner edge instead of touching the frame */
+.page-head{padding-inline:28px!important}
+.notes-page .page-head,.notes-page .notes-tabs,.notes-page .notes-workspace{padding-left:32px;padding-right:32px}
+.notes-page .page-head{max-width:none}
+.notes-page .notes-tabs{margin-top:8px}
+.notes-page .notes-workspace{max-width:1280px;gap:64px}
+.notes-page .note-form{padding:28px 30px 30px;background:rgba(255,255,224,.42);border-top:2px solid var(--ink)}
+.notes-page .structured-list{padding:0 8px}
+.notes-page .note-entry{padding:28px 20px}
+.notes-page .form-grid{gap:16px;margin:24px 0 26px}
+.notes-page .form-grid input,.notes-page .form-grid textarea{padding:13px 15px;line-height:1.7}
+.notes-page .notes-tab{padding:0 4px 13px}
+
+/* Never let text sit against a decorative/container edge */
+.lesson-detail,.practice-shell,.profile-layout,.lesson-layout{padding-left:14px;padding-right:14px}
+.lesson-row{padding-left:24px;padding-right:24px}
+.practice-content,.practice-nav{padding-left:8px;padding-right:8px}
+
+@media(max-width:650px){
+ main{padding-left:20px!important;padding-right:20px!important}
+ .page-head{padding-inline:10px!important}
+ .notes-page .page-head,.notes-page .notes-tabs,.notes-page .notes-workspace{padding-left:10px;padding-right:10px}
+ .notes-page .note-form{padding:24px 18px}
+ .notes-page .note-entry{padding:24px 10px}
+ .lesson-detail,.practice-shell,.profile-layout,.lesson-layout{padding-left:0;padding-right:0}
+}
